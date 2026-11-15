@@ -63,7 +63,7 @@ Numeración correlativa, nunca se reutiliza. Si una decisión se revierte, **no 
 | D-038 | 2026-10-07 | Análisis exploratorios X4 a X6: QSVM, auditoría y búsqueda de ventaja, con protocolo simétrico | X4–X6 | Firme | §6.x, §7 |
 | D-039 | 2026-10-07 | El Spearman del M8 se reporta como descriptivo: por subconjunto, con su distribución exacta para n = 5 | M8 | Firme | §3.4, §4.10, §6.x |
 | D-040 | 2026-10-07 | Contenido del M8: OE-6 medido (qubits, shots en el embedding y en el kernel) y referencia con los descriptores del radiólogo | M8 | Firme (validada por el autor el 2026-10-12) | §4.10, §6.x, §7, OE-6 |
-| D-041 | 2026-10-15 | Pregunta de investigación y objetivos reformulados en el reporte final, con cambio mínimo | reporte | **Provisional**: pendiente de confirmar con los directores | §1.2, §1.4, §1.5 |
+| D-041 | 2026-10-15 | Pregunta de investigación y objetivos reformulados en el reporte final (reescritos el 2026-11-13 a petición del Dr. Yaljá) | reporte | Firme | §1.2, §1.4, §1.5 |
 | D-042 | 2026-10-18 | Las 200 lesiones siguen como análisis principal del M6, justificadas por el protocolo físico; X9 se reporta como robustez | M6 | Firme (elegida por el autor) | §5.2, §5.8, §6.2, §7 |
 | D-043 | 2026-10-21 | Experimento X10: árboles de decisión, *random forest* y XGBoost sobre C1–C5, y sensibilidad con 3 folds; se mantienen 5 folds | X10, M7 | Firme (validada por el autor el 2026-10-24; protocolo fijado antes de correr) | §5.6, §5.9, §5.11, §6.3, §8 |
 | D-044 | 2026-10-23 | Experimento X11: curva de transición entre las etiquetas del diagnóstico y las diseñadas según Huang et al., con tres kernels cuánticos | X11 | Firme (validada por el autor el 2026-10-24; protocolo fijado antes de correr) | §5.11, §6.4, §7 |
@@ -131,6 +131,10 @@ Numeración correlativa, nunca se reutiliza. Si una decisión se revierte, **no 
 | H-056 | 2026-10-21 | Con árboles, *random forest* y XGBoost ninguna representación cuántica supera a C1 con el mismo clasificador; con 3 folds la conclusión del M7 no cambia | Responde a la revisión del sinodal; en masas los ensambles dejan la brecha sin significancia porque leen mejor los ⟨Zᵢ⟩; revisado por el autor el 2026-10-24; entra en la línea principal de la defensa |
 | H-057 | 2026-10-23 | La ventaja cuántica aparece cuando entre el 40 y el 70 % de las etiquetas sigue la geometría del kernel cuántico; el diagnóstico real está en el 0 % | Responde «¿en qué caso habría ventaja?»; el umbral depende de *g*; revisado por el autor el 2026-10-24; sustituye al control positivo en la defensa |
 | H-058 | 2026-11-09 | Leer más del mismo estado (⟨ZᵢZⱼ⟩, tres bases, Kernel PCA del kernel de fidelidad) recupera parte de lo que pierden los 12 ⟨Zᵢ⟩, pero ninguna lectura alcanza a C1 | Extiende H-044 con una escala intermedia; las correlaciones gratuitas aportan poco; la predicción sobre Q falló; exploratorio, posterior a la entrega; pendiente de revisión del autor |
+| H-059 | 2026-11-13 | Con c* calibrada como el ancho del RBF la concentración desaparece y lo cuántico alcanza a C1 sin superarlo; el kernel coincide con el de un mapa sin xᵢxⱼ | Responde a la observación B5 del Dr. Yaljá; la conclusión no depende de c = 1; pendiente de revisión del autor |
+| H-060 | 2026-11-13 | El mapa de C4 deja los qubits casi máximamente entrelazados (Q ≈ 0.97) y cada qubit queda casi en el centro de la esfera de Bloch; en heavy-hex el circuito duplica sus CX | Descriptivo; explica H-031 y H-037; pendiente de revisión del autor |
+| H-061 | 2026-11-13 | Con intervalos, la separabilidad cuántica no aumenta en ninguna métrica; en calcificaciones queda por debajo y en masas casi todas las diferencias contienen el cero; estandarizar no cambia la conclusión | Responde a B6 y B8 del Dr. Yaljá; el bootstrap con reemplazo está sesgado para kernels concentrados; pendiente de revisión del autor |
+| H-062 | 2026-11-13 | El conjunto de prueba se usó en seis análisis del reporte; con Holm sobre la familia con sensibilidad, C5 − C1 en masas deja de ser significativa | Responde a la observación B7 del Dr. Yaljá; ninguna diferencia a favor de lo cuántico; pendiente de decisión del autor |
 
 ### Preguntas abiertas
 
@@ -841,7 +845,7 @@ Es un análisis de robustez: k = 12 sigue siendo el punto de operación (D-013).
 ---
 
 ### D-041 · Pregunta de investigación y objetivos reformulados en el reporte final
-**Fecha:** 2026-10-15 · **Módulo:** reporte · **Estado:** Provisional (decidido por el autor; pendiente de confirmar con los directores si los objetivos registrados en TT1 pueden reformularse) · **→ Reporte:** §1.2, §1.4, §1.5
+**Fecha:** 2026-10-15, actualizada el 2026-11-13 · **Módulo:** reporte · **Estado:** Firme (los directores pidieron reformular; texto aprobado por el autor el 2026-11-13) · **→ Reporte:** §1.2, §1.4, §1.5
 
 **Contexto.**
 - La pregunta y los objetivos de TT1 presuponen una mejora: «qué impacto tiene dicha mejora» y «si la mejora en separabilidad observada en OE-3 se traduce en una mejora» (auditoría T3, `Docs/insumos/auditoria_s1_s2.md`, corrección prioritaria 8).
@@ -874,6 +878,12 @@ Es un análisis de robustez: k = 12 sigue siendo el punto de operación (D-013).
 - El texto está en `Docs/capitulos/1_Panorama_General/1.2_planteamiento.tex` y `1.4_objetivos.tex`. La cabecera de `1.4_objetivos.tex` resume los cambios.
 - Si los directores piden conservar los objetivos registrados, se restaura el texto de TT1 (`Technical_Report.tex`, l. 635–658) y se añade una nota con lo que cambió en la ejecución. La pregunta reformulada puede mantenerse en cualquier caso.
 - §1.5 se alinea con la nueva pregunta. Además declara las codificaciones evaluadas y las excluidas: sin entrelazamiento, su kernel es clásico por construcción (H-045, §5.7).
+
+**Actualización 2026-11-13 (revisión del Dr. Yaljá).**
+- Los directores sí pidieron reformular. En el reporte anotado (p. 27), el Dr. Yaljá escribió «Revisar "cómo se redactan objetivos" y reescribirlos». En la presentación dijo que el general y los específicos son demasiado largos, y que el OE-5 y el OE-6 siguen siendo válidos.
+- Se reescribieron el objetivo general y los OE-1 a OE-4 con un solo verbo y sin detalles de método; OE-5 y OE-6 no cambian. El autor aprobó el texto el 2026-11-13. La propuesta, con una tabla que dice dónde queda cada elemento retirado, está en `Other/verificacion/propuesta_objetivos.md`.
+- La pregunta y el objetivo general cambian «transformaciones cuánticas variacionales» por «transformaciones cuánticas con capa de parámetros fijos» (observación B1 del Dr. Yaljá, p. 24: «La parte variacional no se usa como transformación y lo que se mide es una capa de parámetros fijos»). §1.2 explica por qué el título conserva «variacional».
+- El estado pasa a **Firme** para la pregunta y los objetivos.
 
 ---
 
@@ -2716,6 +2726,83 @@ AUC en el test (bootstrap por paciente, las mismas 2,000 réplicas del M7; la di
 - Figura: `Docs/Figures/X12_readouts.png`.
 - Lecturas y predicciones: `Data/processed/x12/`.
 - La primera corrida falló 4 verificaciones por 4–6×10⁻¹⁵: los ⟨Zᵢ⟩ se calcularon con un producto de matrices, que suma en otro orden que el producto fila por fila del M5. Se corrigió para calcularlos igual que el M5; los AUC no cambiaron.
+
+---
+
+### H-059 · Con la escala c* calibrada como el ancho del RBF, la concentración desaparece y lo cuántico alcanza a C1 sin superarlo; el kernel coincide con el de un mapa sin el término xᵢxⱼ
+**Fecha:** 2026-11-13 · **→ Reporte:** §5.8, §6.2, §7.3 · *responde a la observación B5 del Dr. Yaljá (reporte anotado, p. 101); extiende D-029 y H-031* · Pendiente de revisión del autor
+
+**Pregunta.** El RBF recibe un ancho de banda ajustado a los datos (D-027) y los kernels cuánticos usaron c = 1 fijo. ¿Cambia la conclusión si c se calibra con una regla equivalente y no supervisada?
+
+**Regla (fijada antes de correr).** Para cada subconjunto y mapa, c* iguala la mediana fuera de la diagonal de K_Q(c*·x) a la del RBF sobre las 200 lesiones del M6. Solo usa x.
+
+**Resultados** (X15; c* de 0.0176 a 0.0187):
+
+| | c* | Exceso de KTA (c = 1 → c*) | RBF | d_eff en c* | g en c* | AUC de CV (c = 1 → c*) | C1 |
+|---|---|---|---|---|---|---|---|
+| Masas, C4 | 0.0181 | 0.0030 → 0.0438 | 0.0491 | 3.7 | 2.26 | 0.565 → 0.633 | 0.652 |
+| Masas, C5 | 0.0176 | 0.0051 → 0.0441 | 0.0491 | 3.6 | 2.25 | 0.563 → 0.644 | 0.652 |
+| Calcificaciones, C4 | 0.0187 | 0.0062 → 0.1453 | 0.1515 | 3.2 | 2.17 | 0.640 → 0.740 | 0.742 |
+| Calcificaciones, C5 | 0.0184 | 0.0066 → 0.1460 | 0.1515 | 3.2 | 2.17 | 0.667 → 0.747 | 0.742 |
+
+**Lecturas.**
+1. **La concentración desaparece**, pero en c* el kernel de C4 coincide con el de un mapa sin el término de producto xᵢxⱼ: correlación de 0.99998 (masas) y 0.99999 (calcificaciones), frente a 0.70 y 0.69 en c = 1. Confirma H-031.
+2. **El kernel cuántico queda cerca del RBF sin superarlo** en exceso de KTA, y g (2.2–2.3) sigue muy por debajo de √N ≈ 14.
+3. **Los ⟨Zᵢ⟩ en c* alcanzan a C1 sin superarlo.** Diferencias de AUC de CV frente a C1, pareadas por fold: de −0.020 a +0.005, con 1 o 3 de 5 folds positivos. Frente a c = 1, C4 y C5 mejoran de +0.068 a +0.100 en los 5 folds.
+4. **Ninguna ventaja aparente frente a C1 en las métricas de embeddings es significativa** (bootstrap B = 2,000). Las mejoras puntuales de Davies-Bouldin en masas con vectores crudos (C4s − C1 = −0.72 [−1.80, +0.004]) cambian de signo al estandarizar; con vectores estandarizados, C1 tiene un DB significativamente menor en calcificaciones (C4s − C1 = +1.19 [0.49, 2.08]; C5s − C1 = +0.82 [0.29, 1.32]).
+
+**Impacto.** La conclusión del M6 y del M7 no depende de la asimetría c = 1 contra el RBF calibrado. Con la escala que iguala la similitud típica del RBF, lo cuántico se vuelve tan bueno como lo clásico porque deja de usar la interacción entre características. El análisis principal sigue siendo c = 1, fijado antes de ver resultados. No usa el conjunto de prueba.
+
+**Datos.** `Code/experiments/X15_Calibrated_Scale.ipynb` (worker Gemini W2 y W2b, verificado por el coordinador: c* y la KTA de C4 en masas recalculadas aparte, iguales a 10⁻¹⁵); `Code/results/X15_*.csv` (53 de 53 verificaciones); `Docs/Figures/X15_mediana_vs_c.png`; embeddings en `Data/processed/x15/` (solo train).
+
+---
+
+### H-060 · El mapa de C4 deja los qubits casi máximamente entrelazados, por eso cada qubit queda casi en el centro de la esfera de Bloch; en un chip heavy-hex el circuito duplica sus CX
+**Fecha:** 2026-11-13 · **→ Reporte:** §5.11, §6.6 · *responde a la recomendación de revisar métricas de los circuitos (presentación del 10 nov) y a la petición de una vista en la esfera de Bloch* · Pendiente de revisión del autor
+
+**Resultados** (X13; solo train):
+1. **Recursos.** Con conectividad completa, el mapa de C4 usa 132 CX y el circuito completo 143; en un chip heavy-hex de 19 qubits (`CouplingMap.from_heavy_hex(3)`, nivel de optimización 3) necesitan 239 y 294, y la profundidad del circuito completo pasa de 86 a 243. El circuito compute-uncompute de cada elemento del kernel: 262 y 537 CX. La capa de parámetros fijos (cadena entre vecinos) se coloca sin costo.
+2. **Entrelazamiento (Meyer-Wallach).** Mapa de C4: 0.965 (masas) y 0.976 (calcificaciones) de un máximo de 1. Mapa de C5: 0.428 y 0.443. Con la capa de parámetros fijos: 0.985 (C4, masas) y 0.902 (C5, masas).
+3. **Esfera de Bloch.** Longitud media del vector de Bloch del qubit 1: 0.054 y 0.037 en C4; 0.693 y 0.681 en C5. Q de Meyer-Wallach = 1 − media de |r_k|², verificado en las 200 lesiones (< 10⁻¹⁴). Es coherente con H-037: los ⟨Zᵢ⟩ de C4 se dispersan unas tres veces menos que los de C5.
+4. **Concentración contra el número de qubits.** Pendiente de log₁₀ de la varianza fuera de la diagonal: −0.30 (C4, masas), −0.33 (C4, calcificaciones), −0.26 y −0.24 (C5); la varianza se reduce aproximadamente a la mitad por qubit.
+5. **Expresividad.** Fidelidad media entre lesiones reales: 16.8/N y 17.6/N en C4, 12.1/N y 14.4/N en C5 (N = 4,096). R = E[F²]/E_Haar[F²]: 498 y 459 (C4), 1,741 y 2,377 (C5): cola de pares parecidos. La KL con 75 intervalos de Sim et al. no discrimina con N = 4,096 (la masa de Haar cae en el primer intervalo) y no se usa para comparar.
+
+**Impacto.** Descriptivo: no cambia ninguna conclusión. Explica con una sola cantidad (el entrelazamiento) dos hallazgos previos: la concentración del kernel (H-031; Thanasilp et al. citan el entrelazamiento como una de sus fuentes) y la poca dispersión de los ⟨Zᵢ⟩ de C4 (H-037). Da a la defensa una imagen para la esfera de Bloch y el costo en un chip real.
+
+**Datos.** `Code/experiments/X13_Circuit_Metrics.ipynb` (worker Gemini W3, verificado por el coordinador: Meyer-Wallach de C4 en masas, CX en heavy-hex y con conectividad completa recalculados aparte, idénticos); `Code/results/X13_*.csv` (51 de 51); `Docs/Figures/X13_bloch.png`, `X13_concentracion_n.png`, `X13_expresividad.png`. Fuentes: fichas `Sim2019Expressibility` y `Meyer2002Entanglement`.
+
+---
+
+### H-061 · Con intervalos, la separabilidad cuántica no aumenta en ninguna métrica: en calcificaciones queda por debajo, en masas casi todas las diferencias contienen el cero; estandarizar no cambia la conclusión
+**Fecha:** 2026-11-13 · **→ Reporte:** §5.8, §6.2 (Tablas nuevas `x14_diferencias_embeddings`, `x14_separabilidad_estandarizada`, `x14_diferencias_kernels`) · *responde a las observaciones B6 y B8 del Dr. Yaljá (reporte anotado, pp. 102 y 119)* · Pendiente de revisión del autor
+
+**Embeddings, bootstrap de 2,000 remuestreos estratificados (vectores crudos, Tabla 11).**
+- Calcificaciones: C4 y C5 significativamente peores que C1 en Davies-Bouldin (+4.50 [1.59, 9.10] y +3.86 [1.46, 6.61]) y en KTA lineal (−0.151 [−0.237, −0.065] y −0.140 [−0.239, −0.044]); C4 también en Fisher (−0.885 [−1.822, −0.206]).
+- Masas: solo el Davies-Bouldin de C5 es significativamente peor (+9.04 [0.79, 12.06]). Fisher de C5 − C1 = −0.001 [−0.717, +0.668]: la frase «las clásicas superaron a las cuánticas en todas las métricas» era demasiado fuerte y se corrigió en §6.2 («no aumentó en ninguna métrica»).
+
+**Vectores estandarizados por coordenada (como los recibe el MLP).** Fisher no cambia (invariante afín; verificado < 10⁻⁸). C1 conserva el mejor Davies-Bouldin y la mejor KTA lineal en los dos subconjuntos; en calcificaciones C4 y C5 siguen significativamente por debajo; en masas, sus diferencias con C1 no son significativas. C1 y C2 dejan de coincidir (la estandarización por coordenada no conserva la rotación del PCA).
+
+**Kernels.** El bootstrap con reemplazo está sesgado para kernels concentrados: cada lesión duplicada añade un par con similitud 1 (KTA centrada de C4 0.0735 → IC bootstrap [0.097, 0.108], que no la contiene; d_eff 184 → [54, 68]). Se reemplazó por diferencias emparejadas en las 20 submuestras independientes de X9: el exceso de KTA de C4 y C5 queda por debajo del RBF en 20 de 20 submuestras en los dos subconjuntos (de −0.121 a −0.017 en masas; de −0.177 a −0.052 en calcificaciones).
+
+**Datos.** `Code/experiments/X14_Separability_Inference.ipynb` (worker Gemini W1; sin cuota antes de terminar; el coordinador añadió la sección 8° y volvió a ejecutar el notebook completo: los CSV anteriores quedaron idénticos); `Code/results/X14_*.csv` (18 de 18 verificaciones); `Docs/Figures/X14_bootstrap_diferencias.png` (sus paneles de kernels usan el bootstrap sesgado: no usar esa parte).
+
+---
+
+### H-062 · El conjunto de prueba se usó en seis análisis del reporte; con Holm sobre la familia que incluye la sensibilidad, C5 − C1 en masas deja de ser significativa
+**Fecha:** 2026-11-13 · **→ Reporte:** §6.0, §6.3 · *responde a la observación B7 del Dr. Yaljá (reporte anotado, p. 109)* · Pendiente de decisión del autor
+
+**Inventario** (detalle en `Other/verificacion/noche_1113/salidas/REPORTE_W4.md`): M7 principal (14 comparaciones), sensibilidad del M7 con reps = 2 y k = 8 (30), X4 (22), X6 (2), X8 (8), X10 (122) y X12 (24, fuera del reporte). Cada modelo se evaluó una sola vez (D-018), pero la prueba como conjunto se usó en siete análisis, la mayoría diseñados después del M7.
+
+**Holm** (α = 0.05; p bilateral bootstrap = 2·min(s, 1 − s), con piso 1/2,000):
+- Familia de las 4 diferencias cuánticas frente a C1 (la del reporte): las cuatro siguen siendo significativas (p ajustados de 0.002 a 0.044).
+- Esa familia más las 8 comparaciones frente a C1 de la sensibilidad (12): se mantienen C4 en masas (0.021) y C4 y C5 en calcificaciones (0.009 y 0.006); **C5 en masas pasa a 0.092**.
+- Las 14 del M7 principal: 5 de 7 sobreviven; pierden C5 − C1 y C4 − C3 en masas.
+- Las 222 comparaciones de todos los análisis: **no se puede interpretar**. Con B = 2,000, el menor p posible ajustado es 0.0005 × 222 = 0.11, así que ninguna diferencia podía sobrevivir.
+- **Ninguna diferencia a favor de una condición cuántica es significativa en ninguna familia.**
+
+**Impacto.** La conclusión principal no cambia. §6.0 declara los usos de la prueba y separa el M7 principal (confirmatorio) de los análisis posteriores (exploratorios); §6.3 añade la familia con sensibilidad. Queda para el autor decidir si además pasa la sensibilidad del M7 solo a validación cruzada, como sugirió el director.
+
+**Datos.** `Code/tools/inventario_test.py` (worker Gemini W4; el coordinador verificó el caso de prueba de Holm y que la salida se regenera idéntica) y `Code/results/uso_test_holm.csv`.
 
 ---
 

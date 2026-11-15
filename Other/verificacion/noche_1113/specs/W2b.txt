@@ -1,0 +1,12 @@
+TAREA W2b (continuación de W2) · Intervalos de las diferencias frente a C1 con c*
+(Mismas reglas: Other/verificacion/noche_1113/specs/common.txt. Clave de archivos: W2b.)
+
+Buen trabajo con X15; el coordinador verificó c* y la KTA de C4 en masas de forma independiente. Falta inferencia: con c*, varias métricas de embeddings de C4s/C5s quedan iguales o mejores que C1 (DB masas 3.58 vs 4.30; Fisher calcificaciones 1.49 vs 1.28; KTA lineal masas 0.0805 vs 0.0702) y el AUC de CV de C5s en calcificaciones (0.747) supera en estimación puntual al de C1 (0.742). Sin intervalos no se puede afirmar nada.
+
+Añade al FINAL de Code/experiments/X15_Calibrated_Scale.ipynb (no cambies las celdas existentes; vuelve a ejecutar el notebook completo y confirma que los CSV previos no cambian bit a bit — compáralos con una copia temporal fuera del repo antes de re-ejecutar):
+1° Bootstrap de diferencias de las métricas de embeddings sobre la submuestra de 200: B = 2000 remuestreos estratificados por clase con np.random.default_rng(42) (mismo esquema que W1/X14: índices con reemplazo dentro de cada clase); métricas DB, Fisher J y KTA lineal; comparaciones C4s−C1, C5s−C1, C4s−C4, C5s−C5; variantes raw y standardized (media y desviación por coordenada ajustadas con todo el train del subconjunto, sin reajustar en cada remuestreo). Columnas: finding_type, variant, metric, comparison, point, boot_mean, ci_low, ci_high, share_above_0, B → Code/results/X15_bootstrap_embedding.csv.
+2° Diferencias de AUC en la validación cruzada, pareadas por fold (los 5 folds de M4 son los mismos para todas las condiciones): para C4s−C1, C5s−C1, C4s−C4, C5s−C5, la media de las 5 diferencias, su desviación estándar, el mínimo y el máximo, y cuántos folds son positivos → Code/results/X15_cv_diferencias.csv. No hagas pruebas de significancia con 5 folds; solo describe.
+3° Verificaciones nuevas en X15_verificaciones.csv: la estimación puntual del bootstrap con índices identidad = los valores de X15_embedding_metricas.csv (< 1e-12); los CSV previos no cambiaron.
+4° Añade a REPORTE_W2.md una sección «Continuación W2b» con las tablas resumidas (solo cifras de los CSV) y crea Other/verificacion/noche_1113/salidas/DONE_W2b. Luego worker_done.
+
+Salidas permitidas: Code/experiments/X15_Calibrated_Scale.ipynb; Code/results/X15_*.csv; Other/verificacion/noche_1113/salidas/REPORTE_W2.md y DONE_W2b.

@@ -34,6 +34,11 @@ duplicados exactos que PyRadiomics produce en 2D, como \texttt{Energy} y \texttt
 variables casi idénticas, que harían que varios qubits codificaran el mismo valor. Sin ella, la
 selección en masas no incluía ninguna característica de textura. Con ella, las doce características
 de masas combinan intensidad, forma y textura (4, 5 y 3), y las de calcificaciones también (2, 3 y 7).
+La selección es el único paso de la cadena que usa las etiquetas: el estadístico $F$ se calcula con
+las clases del conjunto de entrenamiento. Las cinco transformaciones del M5 no las usan, pero todas
+reciben un vector elegido por su relación con el diagnóstico. Como ese vector es el mismo para las
+cinco condiciones, la selección no favorece a ninguna; lo que es no supervisado es la transformación,
+no la cadena completa.
 
 \textbf{Escalado angular.} Cada característica seleccionada, con valor radiómico $r_i$, se transforma
 mediante su función de distribución empírica en entrenamiento, $\hat F_i$:
@@ -66,12 +71,12 @@ sino de cuántas lesiones y pacientes quedan en cada \textit{fold}. Con más
 se parece más al modelo final, que entrena con todo; a cambio, cada \textit{fold} de validación es más
 pequeño, su AUC es más ruidoso y la agrupación por paciente dificulta equilibrar las clases, porque los
 pacientes son bloques indivisibles: en calcificaciones hay uno con 24 lesiones, todas benignas. La
-figura~\ref{fig:balance_folds} cuantifica ese compromiso con la misma regla de elección de semilla, que
-solo usa las etiquetas. Con cinco \textit{folds}, cada modelo entrena con el 80\,\% del entrenamiento, la
+Figura~\ref{fig:balance_folds} cuantifica ese compromiso con la misma regla de elección de semilla, que
+solo usa las etiquetas. Con cinco \textit{folds}, cada modelo entrena con el 80\% del entrenamiento, la
 proporción de malignas de cada \textit{fold} se aparta como mucho 0.011 (masas) y 0.019 (calcificaciones)
 de la global, y el \textit{fold} más pobre conserva 122 y 96 lesiones malignas. Con diez, esa desviación
 sube a 0.044 y 0.045, el \textit{fold} más pobre baja a 57 y 49 malignas, y el paciente más grande ocupa
-el 17\,\% de su \textit{fold}. Con tres, el equilibrio mejora (desviación de 0.003), pero cada modelo
+el 17\% de su \textit{fold}. Con tres, el equilibrio mejora (desviación de 0.003), pero cada modelo
 entrena con dos tercios del entrenamiento y la dispersión entre \textit{folds} se estima con solo tres
 valores. Cinco es el mayor número de \textit{folds} con el que la desviación queda por debajo de 0.02 en
 ambos subconjuntos.

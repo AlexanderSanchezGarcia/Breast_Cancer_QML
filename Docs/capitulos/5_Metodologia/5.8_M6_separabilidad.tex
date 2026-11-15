@@ -13,12 +13,12 @@ la misma submuestra: 200 lesiones del conjunto de entrenamiento por subconjunto,
 estratificadas por clase y elegidas con la semilla 42; el conjunto de prueba no interviene.
 El tamaño se fijó antes de ver los datos por el coste del protocolo físico: en un equipo cuántico,
 cada entrada del kernel es un circuito \textit{compute-uncompute} distinto, de modo que una matriz de
-200 lesiones requiere 19\,900 circuitos, frente a cerca de 0.87 y 1.19 millones con todas las masas y
+200 lesiones requiere 19{,}900 circuitos, frente a cerca de 0.87 y 1.19 millones con todas las masas y
 todas las calcificaciones de entrenamiento. En simulación, el cálculo a partir de los vectores de estado
 hace viable el conjunto completo; por ello, el experimento X9 (sección~\ref{sec:experimentos_complementarios})
 repite las métricas sobre otras 19 submuestras y sobre todo el entrenamiento como análisis de robustez.
 Los kernels cuánticos se evalúan de forma exacta a partir de los vectores de estado, y la
-significancia de cada métrica que usa las etiquetas se estima con 1\,000 permutaciones de las etiquetas que
+significancia de cada métrica que usa las etiquetas se estima con 1{,}000 permutaciones de las etiquetas que
 conservan el número de lesiones de cada clase.
 
 \textbf{Métricas sobre kernels.} El kernel cuántico de fidelidad
@@ -53,6 +53,23 @@ Sin regularización, la cantidad mide sobre todo el condicionamiento de $K_C$ y 
 Como análisis de sensibilidad, los kernels cuánticos se recalculan con los ángulos escalados,
 $\mathbf{x}\to c\,\mathbf{x}$, para $c \in \{1, 0.5, 0.2, 0.1, 0.05, 0.02\}$. Así se mide cómo cambia la
 geometría cuando las rotaciones son menores.
+
+La escala $c = 1$ quedó fijada en el diseño, mientras que el RBF recibe un ancho de banda ajustado a
+los datos. Para que la comparación no dependa de esa asimetría, se añade una escala calibrada con una
+regla equivalente y no supervisada (X15): para cada subconjunto y mapa, $c^{*}$ es el valor con el que
+la mediana fuera de la diagonal del kernel cuántico sobre las 200 lesiones iguala la del RBF sobre las
+mismas lesiones. Como la heurística de la mediana, la regla solo usa $\mathbf{x}$ y nunca las
+etiquetas. Con $c^{*}$ se recalculan las métricas de kernel y de \textit{embeddings}, y la
+validación cruzada del clasificador, sin tocar el conjunto de prueba. El análisis principal sigue
+siendo $c = 1$, fijado antes de ver resultados.
+
+Las diferencias entre condiciones se acompañan de una medida de su variabilidad (X14). Para las
+métricas de \textit{embeddings}, un intervalo \textit{bootstrap} del 95\% con 2{,}000 remuestreos de las
+200 lesiones, estratificados por clase. Para las métricas de kernel, el rango de las diferencias
+emparejadas en las 20 submuestras independientes del experimento X9, porque el remuestreo con reemplazo
+duplica lesiones y, en un kernel concentrado, cada duplicado añade un par con similitud 1. Además, las
+métricas de \textit{embeddings} se repiten con los vectores estandarizados por coordenada, que son los que
+recibe el clasificador.
 
 \textbf{Métricas sobre los \textit{embeddings}.} El índice de Davies-Bouldin, la razón de
 Fisher multivariante (ecuación~\eqref{eq:fisher_multivariate}) y el alineamiento del kernel lineal se

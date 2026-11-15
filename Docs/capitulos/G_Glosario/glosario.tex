@@ -10,7 +10,7 @@
 \begin{description}
   \item[Ansatz.] Subcircuito cuántico parametrizado $W(\boldsymbol{\theta})$ que aplica una transformación variacional sobre el estado generado por el mapa de características. En este reporte se utiliza \texttt{real\_amplitudes}: una capa de rotaciones $R_Y$ seguida de bloques con una cadena de CNOT entre qubits vecinos y nuevas rotaciones $R_Y$; sus 24 parámetros se fijan con una semilla y no se entrenan (sección~3.2, ec.~\ref{eq:real_amplitudes}).
 
-  \item[Árbol de decisión (\textit{decision tree}).] Clasificador que divide el espacio de entrada con preguntas sucesivas sobre una sola variable (``¿la entrada $j$ supera el umbral $t$?'') hasta llegar a una hoja, cuya proporción de casos positivos es la predicción. Su crecimiento se detiene por profundidad máxima, por pureza del nodo o por poda (experimento X10; tabla~\ref{tab:clasificadores}, sección~\ref{sec:rendimiento_clasificacion}).
+  \item[Árbol de decisión (\textit{decision tree}).] Clasificador que divide el espacio de entrada con preguntas sucesivas sobre una sola variable (``¿la entrada $j$ supera el umbral $t$?'') hasta llegar a una hoja, cuya proporción de casos positivos es la predicción. Su crecimiento se detiene por profundidad máxima, por pureza del nodo o por poda (experimento X10; Tabla~\ref{tab:clasificadores}, sección~\ref{sec:rendimiento_clasificacion}).
 
   \item[AUC-ROC (\textit{Area Under the Receiver Operating Characteristic Curve} / área bajo la curva ROC).] Métrica de evaluación para clasificación binaria que cuantifica la probabilidad de que el clasificador asigne una puntuación mayor a una instancia positiva seleccionada al azar que a una negativa, evaluada a través de todos los posibles umbrales de decisión (sección~3.4, ec.~\ref{eq:auc_roc}).
 
@@ -24,7 +24,7 @@
 
   \item[Características morfológicas (\textit{shape features} / descriptores de forma).] Descriptores radiómicos bidimensionales extraídos a partir de la máscara binaria de la lesión que cuantifican propiedades geométricas del contorno y área del tumor, tales como área, perímetro, elongación y diámetro máximo (secciones~\ref{sec:radiomica}, \ref{sec:modulo3}).
 
-  \item[CBIS-DDSM (\textit{Curated Breast Imaging Subset of DDSM}).] Conjunto de datos público y estandarizado de mamografía digital compuesto por 1\,566 pacientes y 3\,568 registros con imágenes desglosadas en masas y calcificaciones, máscaras binarias de segmentación del ROI y confirmación histopatológica binaria benigno/maligno (secciones~\ref{sec:trabajos_cbis_ddsm}, \ref{sec:eda}).
+  \item[CBIS-DDSM (\textit{Curated Breast Imaging Subset of DDSM}).] Conjunto de datos público y estandarizado de mamografía digital compuesto por 1{,}566 pacientes y 3{,}568 registros con imágenes desglosadas en masas y calcificaciones, máscaras binarias de segmentación del ROI y confirmación histopatológica binaria benigno/maligno (secciones~\ref{sec:trabajos_cbis_ddsm}, \ref{sec:eda}).
 
   \item[Circuito cuántico parametrizado (\textit{Parameterized Quantum Circuit}, PQC).] Circuito cuántico compuesto por secuencias de compuertas unitarias fijas y compuertas gobernadas por parámetros continuos ajustables, denotado por $U(\boldsymbol{\theta}, \mathbf{x}) = W(\boldsymbol{\theta})U_\Phi(\mathbf{x})$, que implementa el mapeo del espacio de entrada a estados cuánticos y su transformación variacional (sección~3.2, ec.~\ref{eq:vqc_state}).
 
@@ -69,7 +69,7 @@
 
   \item[IBSI (\textit{Image Biomarker Standardisation Initiative}).] Consorcio internacional dedicado a la estandarización de las definiciones matemáticas y requerimientos de reproducibilidad para la extracción de biomarcadores radiómicos en imagen médica computacional (secciones~\ref{sec:radiomica}, \ref{sec:modulo2}).
 
-  \item[Incrustación cuántica (\textit{quantum embedding}).] Vector real de $k$ dimensiones $\mathbf{z}(\mathbf{x}) = (\langle Z_1 \rangle, \dots, \langle Z_k \rangle)^\top \in [-1, 1]^k$ resultante de medir los valores esperados de los operadores de Pauli $Z$ sobre cada qubit tras la evolución cuántica, el cual alimenta directamente a los clasificadores clásicos (sección~\ref{sec:quantum_embedding}, ec.~\ref{eq:embedding_vector}).
+  \item[Incrustación cuántica (\textit{quantum embedding}).] Vector real de $k$ dimensiones, $\mathbf{z}(\mathbf{x}) = (\langle Z_1 \rangle, \dots, \langle Z_k \rangle)^\top\allowbreak \in [-1, 1]^k$ resultante de medir los valores esperados de los operadores de Pauli $Z$ sobre cada qubit tras la evolución cuántica, el cual alimenta directamente a los clasificadores clásicos (sección~\ref{sec:quantum_embedding}, ec.~\ref{eq:embedding_vector}).
 
   \item[Índice Davies-Bouldin.] Métrica de validación de agrupamiento no supervisada que evalúa la separación entre clases computando el cociente máximo entre la suma de dispersiones internas de dos conglomerados y la distancia euclidiana entre sus centroides (sección~\ref{sec:metricas}, ec.~\ref{eq:davies_bouldin}).
 
@@ -109,20 +109,20 @@
 
   \item[PyRadiomics.] Biblioteca especializada de código abierto en Python diseñada para la extracción analítica reproducible y conforme al estándar IBSI de descriptores radiómicos a partir de pares de imagen médica y máscara de segmentación (secciones~\ref{sec:radiomica}, \ref{sec:modulo3}).
 
-  \item[QSVM (\textit{Quantum Support Vector Machine} / máquina de vectores de soporte cuántica).] Clasificador supervisado de vectores de soporte cuya matriz de Gram clásica es reemplazada por el kernel de fidelidad cuántico $|\langle \Phi(\mathbf{x}_i)|\Phi(\mathbf{x}_j)\rangle|^2$, desacoplando el análisis de separabilidad de la medición local de observables (secciones~\ref{sec:qsvm}, \ref{sec:qsvm_ventaja}).
+  \item[QSVM (\textit{Quantum Support Vector Machine} / máquina de soporte vectorial cuántica).] Clasificador supervisado de vectores de soporte cuya matriz de Gram clásica es reemplazada por el kernel de fidelidad cuántico $|\langle \Phi(\mathbf{x}_i)|\Phi(\mathbf{x}_j)\rangle|^2$, desacoplando el análisis de separabilidad de la medición local de observables (secciones~\ref{sec:qsvm}, \ref{sec:qsvm_ventaja}).
 
   \item[Qubit (\textit{quantum bit} / bit cuántico).] Unidad básica de información cuántica cuyo estado $|\psi\rangle$ se define como un vector bidimensional normalizado en $\mathbb{C}^2$, expresable mediante la superposición lineal $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$ con $|\alpha|^2 + |\beta|^2 = 1$ (sección~3.1, ec.~\ref{eq:qubit}).
 
 
   \item[Radiómica (\textit{radiomics}).] Enfoque bioinformático orientado a la extracción masiva, objetiva y reproducible de descriptores cuantitativos de alta dimensión a partir de imágenes médicas, con el fin de cuantificar patrones histológicos y morfológicos del tumor (secciones~\ref{sec:radiomica}, \ref{sec:modulo3}).
 
-  \item[\textit{Random forest} (bosque aleatorio).] Conjunto de árboles de decisión, cada uno entrenado sobre una muestra \textit{bootstrap} del entrenamiento y con un subconjunto aleatorio de variables en cada corte, cuyas predicciones se promedian para reducir la varianza de un árbol individual (experimentos X1 y X10; tabla~\ref{tab:clasificadores}).
+  \item[\textit{Random forest} (bosque aleatorio).] Conjunto de árboles de decisión, cada uno entrenado sobre una muestra \textit{bootstrap} del entrenamiento y con un subconjunto aleatorio de variables en cada corte, cuyas predicciones se promedian para reducir la varianza de un árbol individual (experimentos X1 y X10; Tabla~\ref{tab:clasificadores}).
 
   \item[Razón multivariante de Fisher (\textit{Fisher's multivariate discriminant ratio}).] Métrica de separabilidad de clases linealmente invariante ante transformaciones afines invertibles, definida como la distancia de Mahalanobis al cuadrado entre los vectores de medias muestrales de las clases normalizada por la covarianza combinada (sección~\ref{sec:metricas}, ec.~\ref{eq:fisher_multivariate}).
 
   \item[Región de interés (ROI, \textit{Region of Interest}).] Área espacial delimitada de la mamografía que encierra la patología tumoral, extraída a resolución espacial original con un marco perimetral contextual de 20 píxeles para garantizar el cálculo radiómico reproducible (sección~\ref{sec:modulo2}; sección~\ref{sec:eda}, fig.~\ref{fig:roi_overlays}).
 
-  \item[SelectKBest.] Algoritmo de selección supervisada univariada implementado en Scikit-Learn que evalúa y jerarquiza descriptores radiómicos en función de su estadístico de prueba $F$ de ANOVA, utilizado en M4 para aislar las $k=12$ variables más discriminativas (sección~\ref{sec:modulo4}, tabla~\ref{tab:m4_seleccion}).
+  \item[SelectKBest.] Algoritmo de selección supervisada univariada implementado en Scikit-Learn que evalúa y jerarquiza descriptores radiómicos en función de su estadístico de prueba $F$ de ANOVA, utilizado en M4 para aislar las $k=12$ variables más discriminativas (sección~\ref{sec:modulo4}, Tabla~\ref{tab:m4_seleccion}).
 
   \item[Sensibilidad / exhaustividad (\textit{recall} / sensibilidad diagnóstica).] Tasa de verdaderos positivos respecto al universo de lesiones malignas reales ($\mathrm{TP} / (\mathrm{TP} + \mathrm{FN})$), determinante para cuantificar la capacidad de omisión de casos positivos en cribado oncológico (sección~3.4, ec.~\ref{eq:recall}).
 
@@ -132,14 +132,14 @@
 
   \item[Superposición cuántica (\textit{quantum superposition}).] Principio cuántico por el cual un estado puro puede existir simultáneamente en una combinación lineal ponderada de múltiples estados base, formalizada en un qubit por $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$ con coeficientes complejos no nulos (sección~3.1, ec.~\ref{eq:qubit}).
 
-  \item[SVM (\textit{Support Vector Machine} / máquina de vectores de soporte).] Modelo de clasificación discriminativo que determina el hiperplano óptimo de separación con margen máximo entre clases mediante la optimización de multiplicadores de Lagrange sobre un problema dual acoplado a productos de kernel (sección~\ref{sec:svm}, ec.~\ref{eq:svm_dual}).
+  \item[SVM (\textit{Support Vector Machine} / máquina de soporte vectorial).] Modelo de clasificación discriminativo que determina el hiperplano óptimo de separación con margen máximo entre clases mediante la optimización de multiplicadores de Lagrange sobre un problema dual acoplado a productos de kernel (sección~\ref{sec:svm}, ec.~\ref{eq:svm_dual}).
 
 
   \item[Transpilación (\textit{transpilation}).] Etapa de compilación y optimización que descompone las compuertas de un circuito cuántico abstracto en el conjunto de compuertas elementales nativas del hardware o backend objetivo, adaptando el circuito a su topología de acoplamiento (secciones~\ref{sec:modulo5}, \ref{sec:lecciones_implementacion}).
 
   \item[t-SNE (\textit{t-Distributed Stochastic Neighbor Embedding}).] Algoritmo no lineal de reducción de dimensionalidad que transforma distancias euclidianas entre muestras en probabilidades condicionales para proyectar la estructura geométrica multidimensional en planos bidimensionales interpretables (sección~\ref{sec:metricas}; sección~\ref{sec:separabilidad_representaciones}, fig.~\ref{fig:m6_tsne}).
 
-  \item[Validación cruzada estratificada por grupos (\textit{StratifiedGroupKFold}).] Estrategia de validación en 5 pliegues que asegura la partición disjunta a nivel de paciente entre pliegues de entrenamiento y validación, previniendo fuga de información correlacionada y manteniendo equilibradas las proporciones de malignidad (sección~\ref{sec:modulo4}, tabla~\ref{tab:anexo_m4_folds}).
+  \item[Validación cruzada estratificada por grupos (\textit{StratifiedGroupKFold}).] Estrategia de validación en 5 pliegues que asegura la partición disjunta a nivel de paciente entre pliegues de entrenamiento y validación, previniendo fuga de información correlacionada y manteniendo equilibradas las proporciones de malignidad (sección~\ref{sec:modulo4}, Tabla~\ref{tab:anexo_m4_folds}).
 
   \item[Valor esperado (\textit{expectation value}).] Valor medio estadístico obtenido al evaluar un operador hermítico observable $M$ sobre un ensamble de estados cuánticos $|\psi\rangle$, denotado por $\langle M \rangle = \langle \psi|M|\psi\rangle$; en el reporte se leen observables de Pauli $Z_i$ sobre cada qubit (sección~3.1, ec.~\ref{eq:expectation}; sección~\ref{sec:quantum_embedding}).
 
@@ -147,7 +147,7 @@
 
   \item[Ventaja cuántica (\textit{quantum advantage}).] Superioridad empírica o teórica demostrable de un algoritmo cuántico frente a cualquier alternativa clásica óptima en términos de complejidad o precisión; en el reporte se delimita su viabilidad sobre datos clásicos reales mediante barridos de kernels y cotas de diferencia geométrica (secciones~\ref{sec:limites_ventaja}, \ref{sec:qsvm_ventaja}).
 
-  \item[XGBoost (\textit{gradient boosting}).] Implementación de \textit{gradient boosting}: suma de árboles de decisión poco profundos en la que cada árbol se ajusta a los errores de los anteriores. Admite restricciones de interacción, que en el experimento X10 se usan para obtener un modelo aditivo, sin interacciones entre variables (tabla~\ref{tab:clasificadores}, sección~\ref{sec:rendimiento_clasificacion}).
+  \item[XGBoost (\textit{gradient boosting}).] Implementación de \textit{gradient boosting}: suma de árboles de decisión poco profundos en la que cada árbol se ajusta a los errores de los anteriores. Admite restricciones de interacción, que en el experimento X10 se usan para obtener un modelo aditivo, sin interacciones entre variables (Tabla~\ref{tab:clasificadores}, sección~\ref{sec:rendimiento_clasificacion}).
 
   \item[\texttt{zz\_feature\_map}.] Función de Qiskit~2.x que construye el mapa de características de segundo orden que codifica productos cruzados de pares de características clásicas mediante interacciones de compuertas $R_{ZZ}$ precedidas de compuertas Hadamard, asignado a la condición C4 (sección~\ref{sec:zzfeaturemap}, ec.~\ref{eq:zzfeaturemap}).
 \end{description}

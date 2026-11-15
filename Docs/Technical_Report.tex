@@ -14,7 +14,7 @@
 % Codificación y lenguaje
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish]{babel}
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}  % punto decimal y «Tabla» (observaciones de Yaljá, nov. 2026)
 \usepackage{amsmath}
 \usepackage{amssymb}
 
@@ -202,6 +202,13 @@
 % ------------------------------------------------------------
 % INICIO DEL DOCUMENTO
 % ------------------------------------------------------------
+% Márgenes de línea (observación C4 del Dr. Yaljá, nov. 2026): el código en \texttt puede partirse
+% después de un guion bajo, los párrafos tienen más holgura y las etiquetas del glosario se parten.
+\usepackage{enumitem}
+\setlist[description]{style=unboxed}
+\setlength{\emergencystretch}{3em}
+\AtBeginDocument{\let\oldunderscore\_\renewcommand{\_}{\oldunderscore\allowbreak}}
+
 \begin{document}
 
 % ============================================================
@@ -241,11 +248,12 @@
   {\fontsize{12}{14}\selectfont \textit{Presenta}}\\[0.4em]
   {\fontsize{12}{14}\selectfont \textbf{Miguel Alexander Sánchez García}}\\[3em]
 
-  % Directores en orden alfabético por apellido (formato CATT).
+  % Directores: primero la directora de ESCOM; el director externo va a la
+  % derecha (formato CATT; observación de los directores, nov. 2026).
   {\fontsize{12}{14}\selectfont \textit{Directores}}\\[0.6em]
-  {\fontsize{12}{14}\selectfont \textbf{\textit{Dr. Jesús Yaljá Montiel Pérez}}
+  {\fontsize{12}{14}\selectfont \textbf{\textit{Dra. Ana María Winfield Reyes}}
   \hspace{2em}
-  \textbf{\textit{Dra. Ana María Winfield Reyes}}}
+  \textbf{\textit{Dr. Jesús Yaljá Montiel Pérez}}}
 \end{center}
 
 \vfill
@@ -296,8 +304,8 @@
   \textbf{Miguel Alexander Sánchez García}\footnote{msanchezg1904@alumno.ipn.mx}\\[0.25cm]
   \textit{Directores}\\[0.15cm]
   \begin{tabular}{p{7cm} p{7cm}}
-    \centering\textbf{\textit{Dr. Jesús Yaljá Montiel Pérez}} &
-    \centering\textbf{\textit{Dra. Ana María Winfield Reyes}}
+    \centering\textbf{\textit{Dra. Ana María Winfield Reyes}} &
+    \centering\textbf{\textit{Dr. Jesús Yaljá Montiel Pérez}}
   \end{tabular}
 \end{center}
 

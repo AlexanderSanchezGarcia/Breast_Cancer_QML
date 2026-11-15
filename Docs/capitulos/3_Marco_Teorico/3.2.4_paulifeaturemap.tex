@@ -26,12 +26,12 @@ términos no conmutan, como $Y$ y $ZZ$, el bloque es un producto de exponenciale
 sola exponencial: en C5 se aplica primero $\exp\bigl(-i\sum_i x_i Y_i\bigr)$ y después
 $\exp\bigl(-i\sum_{i<j}(\pi-x_i)(\pi-x_j)Z_iZ_j\bigr)$.
 En el presente trabajo, la condición experimental C5 se define formalmente como
-\texttt{pauli\_feature\_map(paulis=['Y', 'ZZ'], reps=1)}, manteniendo el mismo número
+\texttt{pauli\_feature\_map(paulis=['Y',} \texttt{'ZZ'], reps=1)}, manteniendo el mismo número
 de qubits ($k = 12$) e idéntica conectividad de entrelazamiento de segundo orden
 ($ZZ$) que el mapa C4 (\texttt{zz\_feature\_map}). La
 comparación entre C4 y C5 aísla con precisión el efecto de sustituir el eje de rotación
 de la codificación de primer orden (eje $Z$ frente a eje $Y$), preservando
-inalterada la estructura del entrelazamiento de dos cuerpos.
+la estructura del entrelazamiento de dos cuerpos.
 
 La elección de operadores de Pauli en la codificación de un solo qubit tiene consecuencias
 geométricas sobre la esfera de Bloch:

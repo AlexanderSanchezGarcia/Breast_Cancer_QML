@@ -19,14 +19,14 @@ en formato de 16 bits y los metadatos clínicos relevantes:
 \texttt{PatientID}, \texttt{Modality},
 \texttt{Rows}, \texttt{Columns}, \texttt{BitsStored} y
 \texttt{PhotometricInterpretation}. El análisis exploratorio
-confirmó que la totalidad de las imágenes del dataset
+confirmó que todas las imágenes del dataset
 utilizan la convención fotométrica \texttt{MONOCHROME2},
 donde los valores altos corresponden al blanco (tejido
 denso) y los valores bajos al negro (fondo), lo que
 elimina la necesidad de inversión de píxeles en el
 preprocesamiento.
 
-Ninguna de las 3\,103 mamografías incluye las etiquetas \texttt{PixelSpacing},
+Ninguna de las 3{,}103 mamografías incluye las etiquetas \texttt{PixelSpacing},
 \texttt{ImagerPixelSpacing} ni \texttt{Manufacturer}. Sin un espaciado físico, las características de
 forma se expresan en píxeles, y no es posible distinguir el digitalizador de origen.
 
@@ -56,14 +56,14 @@ las máscaras presentan exactamente dos valores únicos
 (0 y 255) mientras que las imágenes recortadas presentan
 cientos de valores distintos.
 
-La descarga inicial resultó incompleta, lo que dejaba la cobertura en el 97.6\,\%.
+La descarga inicial resultó incompleta, lo que dejaba la cobertura en el 97.6\%.
 Las 84 series faltantes se recuperaron mediante la API REST de TCIA, solicitando
 cada serie por su identificador, después de que el NBIA Data Retriever rechazara
-un manifiesto reconstruido. Con ello la cobertura alcanza los 3\,568 registros.
-Estos corresponden a 3\,103 mamografías distintas, porque varias lesiones
+un manifiesto reconstruido. Con ello la cobertura alcanza los 3{,}568 registros.
+Estos corresponden a 3{,}103 mamografías distintas, porque varias lesiones
 comparten la misma imagen.
 
 La salida de este módulo es un DataFrame unificado con
-3\,568 registros, con rutas resueltas a los archivos DICOM
+3{,}568 registros, con rutas resueltas a los archivos DICOM
 correspondientes y etiquetas binarias validadas, que sirve
 como base para todos los módulos posteriores.

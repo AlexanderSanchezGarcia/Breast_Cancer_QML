@@ -1,0 +1,29 @@
+% Generado por Code/tools/tablas_latex.py desde X14_metricas_estandarizadas.csv. No editar a mano: volver a correr el script.
+\begin{table}[H]
+\centering
+\small
+\caption{Separabilidad en la familia de embeddings con los vectores crudos y estandarizados por coordenada, como los recibe el MLP (X14): 200 lesiones de entrenamiento por subconjunto.}
+\label{tab:x14_estandarizada}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l r r r r r}
+\toprule
+Condición & DB crudo & DB estandarizado $\downarrow$ & Fisher $J$ & KTA lineal cruda & KTA lineal estandarizada $\uparrow$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Masas}} \\
+\quad C1 & 4.301 & \textbf{4.301} & 0.669 & 0.070 & \textbf{0.070} \\
+\quad C2 & 4.301 & 8.236 & 0.669 & 0.070 & 0.043 \\
+\quad C3 & 5.564 & 7.821 & 0.781 & 0.059 & 0.052 \\
+\quad C4 & 5.898 & 6.821 & 0.449 & 0.041 & 0.046 \\
+\quad C5 & 13.346 & 8.564 & 0.668 & 0.012 & 0.038 \\
+\multicolumn{6}{l}{\textit{Calcificaciones}} \\
+\quad C1 & 2.387 & \textbf{2.387} & 1.284 & 0.181 & \textbf{0.181} \\
+\quad C2 & 2.387 & 6.028 & 1.284 & 0.181 & 0.073 \\
+\quad C3 & 2.995 & 6.360 & 1.390 & 0.161 & 0.070 \\
+\quad C4 & 6.890 & 10.180 & 0.399 & 0.031 & 0.024 \\
+\quad C5 & 6.247 & 8.544 & 0.753 & 0.041 & 0.033 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip
+\parbox{0.95\linewidth}{\footnotesize La estandarización usa la media y la desviación de cada coordenada en todo el entrenamiento. Fisher $J$ no cambia porque es invariante a transformaciones afines; C1 y C2 dejan de coincidir porque la estandarización por coordenada no conserva la rotación del PCA. En negritas, el mejor valor estandarizado de cada subconjunto.}
+\end{table}

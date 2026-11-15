@@ -1,0 +1,26 @@
+TAREA W1 · X14 — Separabilidad: embeddings estandarizados e intervalos bootstrap de las diferencias
+(Clave para archivos: W1. Primero lee y cumple specs/common.txt de esta misma carpeta: Other/verificacion/noche_1113/specs/common.txt.)
+
+Por qué. El director observó dos cosas sobre el M6 (Code/6_Separability.ipynb):
+(a) El MLP del M7 recibe los embeddings estandarizados por coordenada, pero el Cuadro 11 (Davies-Bouldin, razón de Fisher J, KTA lineal) se calculó sobre los embeddings crudos. C4 tiene una desviación media por coordenada de ~0.058 frente a ~0.90 de C1. Davies-Bouldin y la KTA lineal son invariantes a un reescalado UNIFORME pero no a uno POR COORDENADA; Fisher J (forma multivariante Δμᵀ S_W⁻¹ Δμ) es invariante a cualquier transformación afín invertible. Pide recalcular el Cuadro 11 con vectores estandarizados.
+(b) Faltan intervalos de las DIFERENCIAS de separabilidad entre condiciones en los Cuadros 10 y 11.
+
+Entradas (solo lectura): Data/processed/m5/kernels_{mass,calcification}.npz (claves: case_id, label, gamma, K_C, K_Q_C4_c1.0, K_Q_C5_c1.0, ...; son las 200 lesiones de la submuestra de train, D-028), Data/processed/m5/emb_{ft}.parquet (columnas C1_01..C5_12, split), Data/processed/m4/x_{ft}.parquet, y los CSV Code/results/6_metricas_embedding.csv, 6_alineamiento_kernel.csv, 6_dimension_efectiva.csv, 6_diferencia_geometrica_resumen.csv. Copia literalmente de Code/6_Separability.ipynb la carga de datos (celda de código 1) y las funciones: label_permutations, alignment_with_null (y lo que use), effective_dimension, davies_bouldin_score (sklearn), fisher_ratio, linear_alignment, sym, normalize_trace, psd_sqrt, top_eigenvalue, geometric_difference, classical_suite, closest, y las constantes N_PERM, SEED, LAMBDAS, MULTIPLIERS, EXTENDED. Lee el notebook entero antes de empezar.
+
+Qué calcular (notebook Code/experiments/X14_Separability_Inference.ipynb):
+1° Reproducción. Recalcula con las funciones copiadas, sobre la submuestra (n = 200) y c = 1: DB, Fisher J y KTA lineal crudos de C1–C5; KTA centrada de K_C, C4 y C5; dimensión efectiva; g_min regularizada (malla 'paper'). Deben coincidir con los CSV del M6 (criterios A1–A3).
+2° Estandarización. Para cada subconjunto y condición, media y desviación por coordenada ajustadas con TODAS las lesiones de train del subconjunto (emb_train del M6, split == 'train'); aplícalas a la submuestra. Recalcula DB, Fisher J y KTA lineal con sus nulos de 1,000 permutaciones (las mismas permutaciones del M6: label_permutations(y01, N_PERM, SEED)), igual que la celda de código 10 del M6, para 'subsample' y 'full train'. Tabla: Code/results/X14_metricas_estandarizadas.csv con las mismas columnas que 6_metricas_embedding.csv más una columna 'variant' ∈ {raw, standardized}.
+3° Bootstrap de las diferencias, familia de embeddings (Cuadro 11). B = 2000 remuestreos bootstrap estratificados por clase de los índices de la submuestra (np.random.default_rng(SEED)); en cada uno, DB, Fisher J y KTA lineal de C1–C5 en las dos variantes (la estandarización NO se reajusta: usa la del paso 2°). Diferencias: C2−C1, C3−C1, C4−C1, C5−C1, C4−C3, C5−C3, C5−C4. Para cada diferencia: estimación puntual (sobre la submuestra original), media bootstrap, IC 95 % percentil, share_above_0 (fracción de remuestreos con diferencia > 0, como en Code/results/7_test_diferencias.csv). → Code/results/X14_bootstrap_embedding.csv (finding_type, variant, metric, comparison, point, boot_mean, ci_low, ci_high, share_above_0, B).
+4° Bootstrap, familia de kernels (Cuadro 10), c = 1. Con los mismos índices bootstrap (submatriz K[idx][:, idx]): KTA centrada y dimensión efectiva de K_C, K_Q_C4_c1.0 y K_Q_C5_c1.0; diferencias C4−RBF, C5−RBF, C5−C4. Además g_min regularizada (malla 'paper', mismo protocolo del M6: suite clásica calculada sobre x[idx]) para C4 y C5 y la diferencia C5−C4, con los primeros B_g = 200 remuestreos (es más caro); si tarda más de 2 h, baja B_g y dilo. → Code/results/X14_bootstrap_kernel.csv con las mismas columnas. Nota en el notebook: el remuestreo con reemplazo duplica lesiones (filas idénticas de K); documenta cómo afecta a la dimensión efectiva.
+5° Figura Docs/Figures/X14_bootstrap_diferencias.png: por subconjunto, diferencias Cq − C1 con su IC para cada métrica de embeddings (raw y standardized lado a lado) y para la familia de kernels.
+6° Verificaciones → Code/results/X14_verificaciones.csv. 7° Reading.
+
+Criterios de aceptación (todos en X14_verificaciones.csv):
+A1. DB, Fisher J y KTA lineal crudos (sample == 'subsample') = 6_metricas_embedding.csv con |dif| < 1e-9.
+A2. KTA centrada (c = 1) = 6_alineamiento_kernel.csv (< 1e-9); dimensión efectiva = 6_dimension_efectiva.csv (< 1e-6); g_min (malla paper, c = 1) = 6_diferencia_geometrica_resumen.csv (< 1e-6).
+A3. p de los nulos crudos = p_db, p_fisher, p_kta_linear de 6_metricas_embedding.csv (exacto).
+A4. Fisher J estandarizado = Fisher J crudo para cada condición (< 1e-8), y Fisher J(C1 std) = Fisher J(C2 std) (< 1e-8).
+A5. La «estimación puntual» del bootstrap con los índices identidad reproduce los valores del paso 1° (< 1e-12).
+A6. Cada IC contiene su media bootstrap; B correcto en cada fila.
+
+Salidas permitidas: Code/experiments/X14_Separability_Inference.ipynb; Code/results/X14_*.csv; Docs/Figures/X14_*.png; Other/verificacion/noche_1113/salidas/REPORTE_W1.md y DONE_W1.

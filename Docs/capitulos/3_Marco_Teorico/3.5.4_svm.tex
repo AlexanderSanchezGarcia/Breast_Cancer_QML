@@ -3,10 +3,10 @@
 % Implementación: sklearn.svm.SVC(kernel='precomputed', C=1, class_weight='balanced').
 % ---
 
-\subsubsection{Máquina de vectores de soporte (SVM)}
+\subsubsection{Máquina de soporte vectorial (SVM)}
 \label{sec:svm}
 
-La máquina de vectores de soporte (SVM) separa dos clases con el hiperplano de margen máximo, admitiendo errores con una penalización $C$ \cite{CortesVapnik1995}. En su forma dual, la función de decisión solo depende de los datos a través de un kernel:
+La máquina de soporte vectorial (SVM) separa dos clases con el hiperplano de margen máximo, admitiendo errores con una penalización $C$ \cite{CortesVapnik1995}. En su forma dual, la función de decisión solo depende de los datos a través de un kernel:
 \begin{equation}
   f(\mathbf{x}) = \sum_{i=1}^{n} \alpha_i\, y_i\, k(\mathbf{x}_i, \mathbf{x}) + b,
   \qquad 0 \le \alpha_i \le C_{y_i},

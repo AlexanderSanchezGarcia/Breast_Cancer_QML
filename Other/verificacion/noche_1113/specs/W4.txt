@@ -1,0 +1,21 @@
+TAREA W4 · Inventario del uso del conjunto de prueba y corrección por comparaciones múltiples
+(Clave para archivos: W4. Primero lee y cumple Other/verificacion/noche_1113/specs/common.txt. En esta tarea SÍ lees CSV de prueba ya existentes; no calculas nada nuevo sobre el test.)
+
+Por qué. El director pidió: «Listar las evaluaciones sobre la prueba. Reportar los análisis de sensibilidad solo en validación cruzada, o incluirlos en la corrección por comparaciones múltiples.» El test oficial del CBIS-DDSM debía usarse una sola vez por modelo (D-018), pero varios experimentos posteriores también evaluaron en él.
+
+1° Inventario. Recorre Code/*.ipynb, Code/experiments/*.ipynb y Code/benchmark/*.ipynb y encuentra TODAS las celdas que usan filas con split == 'test' (busca 'test', "split ==", "'test'", test_table, patient_bootstrap, etc.). Para cada uso: notebook y celda, qué modelos o condiciones se evaluaron, cuántas comparaciones se hicieron, qué CSV guarda el resultado (Code/results/*_test*.csv), fecha y decisión de la bitácora que lo motivó (Other/bitacora_decisiones.md: D-018, D-037, D-038, D-045, …), si se decidió antes o después de ver resultados de test anteriores, y dónde se reporta en el documento (busca el ID del experimento o las cifras en Docs/capitulos/**/*.tex). Copia el texto, no lo parafrasees, cuando cites la bitácora.
+2° Valores p. Los CSV *_test_diferencias.csv tienen la columna share_above_0 (fracción de remuestreos bootstrap por paciente con diferencia > 0). Valor p bilateral bootstrap: p = min(1, 2·min(s, 1 − s)), con piso 1/B (lee B del notebook que generó el CSV y anótalo). Si algún experimento con test no tiene un CSV de diferencias, dilo; no recalcules.
+3° Holm-Bonferroni (α = 0.05), en tres familias:
+   F1 · principal: Code/results/7_test_diferencias.csv, group == 'main', comparaciones de C2, C3, C4 y C5 frente a C1, en masas y calcificaciones (8 pruebas; si el CSV tiene otras filas 'main', inclúyelas también y dilo).
+   F2 · principal + sensibilidad: F1 más las filas group == 'sensitivity' de 7_test_diferencias.csv.
+   F3 · todas: F2 más todas las comparaciones de test de los demás experimentos (X3, X4, X8, X10, X12 y cualquier otro que encuentres).
+   Para cada prueba: p bruto, p ajustado de Holm, significativa antes y después.
+Implementa el inventario y la corrección en un script Code/tools/inventario_test.py (sin notebooks) que escriba Code/results/uso_test_holm.csv (family, experiment, csv, finding_type, comparison, mean_difference, ci_low, ci_high, share_above_0, B, p_raw, p_holm, sig_raw, sig_holm). El inventario del paso 1° lo escribes tú, a mano, en el reporte.
+4° Reporte Other/verificacion/noche_1113/salidas/REPORTE_W4.md: (a) tabla del inventario; (b) resumen por familia: cuántas diferencias eran significativas antes y después de Holm, y cuáles cambian; (c) qué conclusiones del documento dependen de una diferencia que deja de ser significativa (cita el archivo .tex y la frase).
+
+Criterios de aceptación:
+A1. El script corre sin errores y su salida se regenera idéntica en una segunda ejecución.
+A2. Holm implementado a mano y verificado contra un caso de prueba: p = [0.01, 0.04, 0.03, 0.005] → ajustados [0.03, 0.06, 0.06, 0.02]; si está instalado statsmodels, compáralo además con multipletests(method='holm').
+A3. Cada fila del inventario cita notebook y celda reales (compruébalo abriéndolos).
+
+Salidas permitidas: Code/tools/inventario_test.py; Code/results/uso_test_holm.csv; Other/verificacion/noche_1113/salidas/REPORTE_W4.md y DONE_W4.

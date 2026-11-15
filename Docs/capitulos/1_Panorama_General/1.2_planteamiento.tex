@@ -90,13 +90,23 @@ A partir de lo anterior, el problema de investigación del presente trabajo se f
 siguiente manera:
 
 \begin{quote}
-  ¿En qué medida las transformaciones cuánticas variacionales implementadas mediante
+  ¿En qué medida las transformaciones cuánticas con capa de parámetros fijos implementadas mediante
   \textit{ZZFeatureMap} y \textit{PauliFeatureMap} en Qiskit modifican la separabilidad de clases
   benigno/maligno de características radiómicas extraídas de mamografías del CBIS-DDSM, y hasta qué
   punto esa diferencia se refleja en la capacidad de clasificación de una misma red neuronal
   clásica, en comparación con representaciones clásicas construidas a partir del mismo vector de
   características?
 \end{quote}
+
+Se habla de transformaciones con capa de parámetros fijos, y no de transformaciones variacionales
+en sentido estricto, porque en el diseño principal los parámetros $\boldsymbol\theta$ de la capa
+RealAmplitudes se sortean una sola vez y no se entrenan (Arquitectura~B,
+sección~\ref{sec:integracion_hibrida}). La capa conserva la estructura de un circuito variacional,
+pero con $\boldsymbol\theta$ fijo actúa como una rotación fija de la base de medición: hace visibles
+en los valores esperados $\langle Z_i\rangle$ las fases que imprime el mapa de características
+(sección~\ref{sec:ansatz}). El título del trabajo conserva el adjetivo variacional porque designa la
+familia de circuitos empleada, y la versión en que $\boldsymbol\theta$ sí se entrena se evaluó como
+experimento complementario (X8, sección~\ref{sec:experimentos_complementarios}).
 
 La pregunta tiene tres dimensiones, que se abordan de forma integrada. La primera es la de la
 representación: si la separabilidad de clases cambia al pasar de las representaciones clásicas a

@@ -10,16 +10,16 @@
 En la evaluación del kernel cuántico de fidelidad a escala nominal ($c = 1$) sobre la submuestra
 estratificada de 200 lesiones de entrenamiento por subconjunto, las matrices de similitud resultaron
 cercanas a la identidad. En masas, la mediana fuera de la diagonal fue de 0.0022 en C4 (con percentil 95
-de 0.011 y 23\,\% de pares con fidelidad inferior a $10^{-3}$) y de 0.000032 en C5 (con 80\,\% de pares
-por debajo de $10^{-3}$ y 26\,\% por debajo de $10^{-6}$). En calcificaciones, la mediana fue de 0.0029
-en C4 (percentil 95 de 0.014 y 16\,\% bajo $10^{-3}$) y de 0.000031 en C5 (76\,\% bajo $10^{-3}$ y 28\,\%
+de 0.011 y 23\% de pares con fidelidad inferior a $10^{-3}$) y de 0.000032 en C5 (con 80\% de pares
+por debajo de $10^{-3}$ y 26\% por debajo de $10^{-6}$). En calcificaciones, la mediana fue de 0.0029
+en C4 (percentil 95 de 0.014 y 16\% bajo $10^{-3}$) y de 0.000031 en C5 (76\% bajo $10^{-3}$ y 28\%
 bajo $10^{-6}$). En contraste, el kernel clásico gaussiano RBF con parámetro $\gamma$ determinado por la
-heurística de la mediana registró una mediana fuera de la diagonal de 0.607 en ambos subconjuntos (figura~\ref{fig:m5_kernel_concentration}).
+heurística de la mediana registró una mediana fuera de la diagonal de 0.607 en ambos subconjuntos (Figura~\ref{fig:m5_kernel_concentration}).
 
 % fuente: H-037; X3_comparacion_k8_k12.csv (family «B, embeddings (full train)», k = 12).
 % Corregido el 2026-10-19 (auditoría A2-2): 0.056 de 5a_resumen.csv es sobre las 1,696 masas
 % (entrenamiento y prueba); sobre el entrenamiento es 0.058, como en la tabla de esta sección.
-Sobre todas las lesiones del conjunto de entrenamiento (1\,318 masas y 1\,546 calcificaciones),
+Sobre todas las lesiones del conjunto de entrenamiento (1{,}318 masas y 1{,}546 calcificaciones),
 la desviación estándar media por dimensión de los valores esperados $\langle Z_i \rangle$ fue de 0.058
 en masas y 0.048 en calcificaciones para C4, mientras que en C5 ascendió a 0.180 en masas y 0.178 en
 calcificaciones. En C4 las compuertas aplicadas tras la capa inicial de Hadamard son diagonales, por lo
@@ -36,7 +36,7 @@ patrones fundamentales: en primer lugar, la concentración con el número de qub
 a \texttt{reps} = 1 de $0.0837 \pm 0.0131$ con $k = 8$ a $0.0417 \pm 0.0068$ con $k = 12$ y a $0.0363 \pm 0.0090$ con $k = 16$,
 comportamiento característico del crecimiento exponencial del espacio de Hilbert y precursor de las mesetas áridas (\textit{barren plateaus}).
 En segundo lugar, la concentración con la profundidad del circuito no es monótona en el rango analizado: para $k = 12$, la dispersión
-se incrementa en un 30\,\% al pasar de \texttt{reps} = 1 a \texttt{reps} = 2 ($0.0417 \pm 0.0068$ frente a $0.0544 \pm 0.0036$),
+se incrementa en un 30\% al pasar de \texttt{reps} = 1 a \texttt{reps} = 2 ($0.0417 \pm 0.0068$ frente a $0.0544 \pm 0.0036$),
 descendiendo a $0.0305 \pm 0.0044$ con \texttt{reps} = 3. En tercer lugar, la variabilidad entre distintos sorteos del vector $\boldsymbol\theta$
 colapsa con la profundidad: a $k = 16$, la desviación entre sorteos se reduce de 0.0090 a 0.0043 y finalmente a 0.0023, reflejando
 una pérdida progresiva de sensibilidad respecto a los parámetros del circuito que es indicativa del régimen de meseta árida.
@@ -57,11 +57,11 @@ Tabla~\ref{tab:m6_kernels}, calculados sobre la submuestra de entrenamiento con 
 \input{tablas/m6_separabilidad_kernels}
 
 % fuente: H-038, H-039; 6_alineamiento_kernel.csv
-El exceso de alineamiento centrado (\textit{kernel-target alignment}, KTA) sobre la media de 1\,000
+El exceso de alineamiento centrado (\textit{kernel-target alignment}, KTA) sobre la media de 1{,}000
 permutaciones de etiquetas fue en masas de 0.049 ($p < 0.001$) para el kernel clásico RBF, frente a 0.003
 ($p = 0.002$) en C4 y 0.005 ($p = 0.003$) en C5. En calcificaciones, el exceso del kernel RBF fue de 0.151
 ($p < 0.001$), frente a 0.006 ($p < 0.001$) en C4 y 0.007 ($p = 0.003$) en C5. Aunque el exceso en los
-kernels cuánticos resultó estadísticamente significativo, representó únicamente entre el 4\,\% y el 10\,\%
+kernels cuánticos resultó estadísticamente significativo, representó únicamente entre el 4\% y el 10\%
 del exceso clásico. Los valores absolutos de la KTA centrada \cite{Cortes2012} en C4 y C5 ($0.073$ a $0.077$) apenas
 superan el valor de $1/\sqrt{N-1} \approx 0.071$ que da la ecuación~\eqref{eq:kta_identity_floor} para una
 matriz identidad con $N = 200$, con cualquier etiquetado.
@@ -83,7 +83,7 @@ se cumple de forma consistente la condición $g \ll \sqrt{N}$, bajo la cual el m
 con cualquier vector de etiquetas. En la batería clásica extendida con gaussianos estrechos, el valor mínimo
 se reduce a 1.31 en C4 y 1.48 en C5 para masas, y a 1.38 en C4 y 1.70 en C5 para calcificaciones. Por el contrario,
 el cálculo de $g$ sin regularizar genera valores entre 306 y 388 (próximos a la cota teórica de $K_Q = I$,
-$1/\sqrt{\lambda_{\min}(K_C)} \approx 410$), producto del condicionamiento numérico de la matriz clásica invertida (figuras~\ref{fig:m6_kernel_metrics} y~\ref{fig:m6_geometric_difference}).
+$1/\sqrt{\lambda_{\min}(K_C)} \approx 410$), producto del condicionamiento numérico de la matriz clásica invertida (Figuras~\ref{fig:m6_kernel_metrics} y~\ref{fig:m6_geometric_difference}).
 
 \begin{figure}[htbp]
 \centering
@@ -109,8 +109,9 @@ se presenta en la Tabla~\ref{tab:m6_embeddings}.
 \input{tablas/m6_separabilidad_embeddings}
 
 % fuente: H-040; 6_metricas_embedding.csv
-En la submuestra de 200 lesiones, las tres representaciones clásicas (C1, C2 y C3) superaron a las
-cuánticas (C4 y C5) en todas las métricas evaluadas. En masas, el índice de Davies--Bouldin fue de 4.301 en C1
+En la submuestra de 200 lesiones, ninguna representación cuántica aumentó la separabilidad respecto a
+las clásicas en ninguna métrica, aunque no todas las diferencias son significativas
+(Tabla~\ref{tab:x14_dif_embeddings}). En masas, el índice de Davies--Bouldin fue de 4.301 en C1
 y C2 frente a 5.898 en C4 y 13.346 en C5 ($p = 0.41$); la razón de Fisher $J$ fue de 0.669 en C1 y C2 (y 0.781 en C3)
 frente a 0.449 en C4 ($p = 0.05$) y 0.668 en C5; y el alineamiento lineal fue de 0.070 en C1 y C2 frente a 0.041 en C4
 y 0.012 en C5 ($p = 0.41$). En calcificaciones, Davies--Bouldin fue de 2.387 en C1 y C2 frente a 6.890 en C4 y 6.247
@@ -119,7 +120,32 @@ alineamiento lineal fue de 0.181 en C1 y C2 frente a 0.031 en C4 y 0.041 en C5. 
 con discrepancias numéricas del orden del límite de precisión ($< 10^{-14}$), lo cual concuerda con la invarianza
 teórica de las distancias y dispersiones ante rotaciones ortogonales bajo la condición de control nulo.
 Al evaluar la razón de Fisher sobre la totalidad del conjunto de entrenamiento, la ventaja clásica se mantuvo:
-C1 obtuvo 0.45 en masas y 1.06 en calcificaciones, frente a 0.13 y 0.42 en C4, y 0.21 y 0.31 en C5 (figuras~\ref{fig:m6_embedding_metrics} y~\ref{fig:m6_tsne}).
+C1 obtuvo 0.45 en masas y 1.06 en calcificaciones, frente a 0.13 y 0.42 en C4, y 0.21 y 0.31 en C5 (Figuras~\ref{fig:m6_embedding_metrics} y~\ref{fig:m6_tsne}).
+
+% fuente: H-061; X14_bootstrap_embedding.csv, X14_metricas_estandarizadas.csv, 5a_resumen.csv
+\textbf{Inferencia sobre las diferencias.} La Tabla~\ref{tab:x14_dif_embeddings} da el intervalo
+\textit{bootstrap} del 95\% de cada diferencia (X14). En calcificaciones, C4 y C5 quedan
+significativamente por debajo de C1 en Davies-Bouldin y en alineamiento lineal, y C4 también en la razón
+de Fisher. En masas, la única diferencia significativa frente a C1 es el Davies-Bouldin de C5; las demás
+tienen intervalos que contienen el cero. En particular, la razón de Fisher de C5 en masas (0.668) es
+prácticamente la de C1 (0.669). La separabilidad no aumentó en ninguna métrica; en masas tampoco puede
+afirmarse que disminuyera, salvo en ese índice.
+
+\input{tablas/x14_diferencias_embeddings}
+
+\textbf{Vectores estandarizados.} El clasificador del M7 recibe cada coordenada estandarizada, y las
+escalas de las condiciones son muy distintas: la desviación media por coordenada es de 0.902 en C1 y de
+0.056 en C4 en masas (0.905 y 0.048 en calcificaciones). Davies-Bouldin y el alineamiento lineal no
+cambian con un reescalado uniforme, pero sí con uno por coordenada; la razón de Fisher no cambia con
+ninguno, porque es invariante a cualquier transformación afín invertible. La
+Tabla~\ref{tab:x14_estandarizada} repite la Tabla~\ref{tab:m6_embeddings} con los vectores
+estandarizados con la media y la desviación del entrenamiento. La conclusión no cambia: C1 conserva el
+mejor Davies-Bouldin y el mejor alineamiento lineal en los dos subconjuntos; en calcificaciones, C4 y C5
+siguen significativamente por debajo de C1 en esas dos métricas, y en masas sus diferencias frente a C1
+no son significativas. C1 y C2 dejan de coincidir porque la estandarización por coordenada no conserva la
+rotación del PCA, así que con estos vectores C2 deja de ser un control nulo para esas dos métricas.
+
+\input{tablas/x14_separabilidad_estandarizada}
 
 \begin{figure}[htbp]
 \centering
@@ -147,7 +173,7 @@ calcificaciones, superó al mayor exceso cuántico, 0.011 y 0.014. La diferencia
 mantuvo entre 1.31 y 2.87, a lo sumo 0.20 veces $\sqrt{N}$, y la dimensión efectiva de C4 y C5, entre
 0.82 y 0.95 veces $N$. En las representaciones vectoriales, la mejor condición clásica (C1 o C3) superó
 a las dos cuánticas en las 20 submuestras y en las tres métricas. Sobre todo el entrenamiento
-(1\,318 masas y 1\,546 calcificaciones), el exceso de KTA fue de 0.055 para el RBF frente a 0.006 (C4)
+(1{,}318 masas y 1{,}546 calcificaciones), el exceso de KTA fue de 0.055 para el RBF frente a 0.006 (C4)
 y 0.009 (C5) en masas, y de 0.148 frente a 0.018 y 0.020 en calcificaciones, con $p = 0.001$ en todos
 los casos; $g$ se ubicó entre 2.95 y 3.25, frente a $\sqrt{N}$ de 36.3 y 39.3. El exceso cuántico
 crece con $N$ porque en un kernel concentrado la señal de clase reside en los $N(N-1)$ pares fuera de
@@ -181,6 +207,19 @@ se ilustra en la Figura~\ref{fig:x2_pair_auc_sweep}.
 \caption{Evolución del AUC de pares en función del factor de escala angular $c$ para kernels cuánticos y clásico.}
 \label{fig:x2_pair_auc_sweep}
 \end{figure}
+
+% fuente: H-061; X14_diferencias_kernel_submuestras.csv, X9_familia_a.csv
+\textbf{Variabilidad de las métricas de kernel.} Para la familia de kernels no se usa un
+\textit{bootstrap} con reemplazo: con un kernel concentrado, cada lesión duplicada crea un par artificial
+con similitud 1, que infla el alineamiento y reduce la dimensión efectiva. En su lugar, la
+Tabla~\ref{tab:x14_dif_kernels} empareja las diferencias dentro de cada una de las 20 submuestras
+independientes de 200 lesiones del experimento X9. El exceso de KTA de C4 y C5 quedó por debajo del RBF
+en las 20 submuestras de los dos subconjuntos, y su dimensión efectiva por encima en todas. Entre los dos
+mapas cuánticos, el exceso de KTA de C5 superó al de C4 en 19 de 20 submuestras en masas y en 14 de 20 en
+calcificaciones, por milésimas (de $-0.002$ a $+0.008$). La $g$ de C5 superó a la de C4 en 17 y en 20 de
+las 20 submuestras, siempre muy por debajo de $\sqrt{N}$.
+
+\input{tablas/x14_diferencias_kernels}
 
 % fuente: D-029, H-031, H-037, H-039; 8_oe6_shots_kernel.csv, 5b_concentracion_kernel.csv, 6_alineamiento_kernel.csv, 6_dimension_efectiva.csv, 6_diferencia_geometrica.csv
 Al contraer los ángulos de rotación mediante el factor de escala $\mathbf{x} \to c\mathbf{x}$ con

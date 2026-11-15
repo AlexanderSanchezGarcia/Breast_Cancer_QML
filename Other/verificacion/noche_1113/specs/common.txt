@@ -1,0 +1,24 @@
+REGLAS COMUNES (TT 2026-B039, tesis de licenciatura; turno nocturno del 13 nov 2026)
+
+Proyecto: /Users/alexander_san/TT. Lee primero CLAUDE.md (contexto y reglas no negociables). Trabajas sin supervisión: no preguntes, decide dentro de estas reglas y documenta tus decisiones en tu reporte.
+
+Entorno
+- Python: /opt/anaconda3/envs/qml_cancer/bin/python (Qiskit 2.x, qiskit-machine-learning, numpy, pandas, scikit-learn, torch, matplotlib, PyMuPDF). No instales paquetes.
+- Notebooks: kernel "qml_cancer" (display name "QML Cancer"). Ejecútalos completos con
+  /opt/anaconda3/envs/qml_cancer/bin/jupyter nbconvert --to notebook --execute --inplace <nb> --ExecutePreprocessor.timeout=-1
+- Datos de entrada en Data/processed/ (no versionado). NUNCA los modifiques ni los borres.
+
+Lo que puedes escribir: SOLO las rutas que tu tarea lista en «Salidas». Prohibido: editar notebooks, CSV o figuras existentes; editar Docs/ (salvo que tu tarea lo diga), CLAUDE.md, Other/bitacora_decisiones.md; git commit, git push, git reset, git checkout de archivos ajenos, borrar cualquier cosa. Al terminar ejecuta `git status --short` y confirma en tu reporte que solo aparecen tus salidas.
+
+Estilo de los notebooks (imita Code/experiments/X12_Richer_Readouts.ipynb): en inglés; celda 1 título «## **XNN**: TT - <título>»; secciones «#### **1° …**»; celdas de código cortas; semilla SEED = 42; rutas absolutas desde ROOT = Path('/Users/alexander_san/TT'); CSV de resultados en Code/results/XNN_*.csv; figuras en Docs/Figures/XNN_*.png (dpi 200); una celda de verificaciones que escribe Code/results/XNN_verificaciones.csv con columnas check,value,passed e imprime «Checks passed: k/n»; última celda markdown «#### **N° Reading**» con lo que dicen los números, citando solo valores de tus CSV.
+
+Reglas científicas
+- Simulación exacta con vector de estado (Statevector o FidelityStatevectorKernel). Nada de ruido ni shots salvo que la tarea lo pida.
+- El conjunto de prueba oficial (split == 'test') NO se usa en ninguna tarea de esta noche, salvo leer CSV de prueba ya existentes en la tarea W4.
+- Reutiliza las funciones de los notebooks existentes copiándolas literalmente (cita en un comentario de qué notebook y celda vienen). No reimplementes una métrica con otra fórmula.
+- Cada cifra de tu reporte sale de un CSV que tu notebook escribió. No redondees a mano, no inventes, no "mejores" resultados. Si un criterio de aceptación falla, NO lo maquilles: dilo en el reporte, explica la causa probable y marca la tarea como fallida en worker_done si no lo pudiste resolver.
+
+Al terminar
+1. Escribe Other/verificacion/noche_1113/salidas/REPORTE_<CLAVE>.md en español: qué hiciste, archivos producidos, tabla de criterios de aceptación con su valor y pasó/no pasó, decisiones que tomaste, dudas y limitaciones. Breve y factual; sin afirmaciones que no estén en tus CSV.
+2. Crea el archivo vacío Other/verificacion/noche_1113/salidas/DONE_<CLAVE> (touch).
+3. Envía worker_done con un resumen de 3–5 líneas.

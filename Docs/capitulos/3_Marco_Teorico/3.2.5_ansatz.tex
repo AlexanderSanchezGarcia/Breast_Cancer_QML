@@ -4,6 +4,7 @@
 % ---
 
 \subsubsection{El \textit{ansatz} variacional: RealAmplitudes}
+\label{sec:ansatz}
 
 El bloque variacional $W(\boldsymbol{\theta})$ introduce capas de rotaciones
 parametrizadas y compuertas de entrelazamiento destinadas a manipular las amplitudes
@@ -28,7 +29,7 @@ parámetros angulares $\boldsymbol{\theta} \in \mathbb{R}^{24}$. $R_Y$ y CNOT so
 
 El \textit{ansatz} no puede suprimirse. En C4 (\texttt{zz\_feature\_map}), la codificación
 aplica Hadamard seguido de compuertas diagonales ($Z$ y $ZZ$). Las compuertas
-diagonales modifican las fases relativas pero preservan inalteradas las magnitudes de las
+diagonales modifican las fases relativas pero preservan las magnitudes de las
 amplitudes complejas $|c_j| = 2^{-n/2}$. En consecuencia, medir el valor de expectativa
 en la base $Z$ directamente tras el mapa de características produciría
 $\langle Z_i \rangle = 0$ para cualquier entrada $\mathbf{x}$. La información reside
@@ -38,3 +39,24 @@ $\langle Z_i\rangle = -\sin(2x_i)$: cada valor dependería de una sola caracter�
 del acoplamiento $ZZ$ seguirían sin verse. El \textit{ansatz} $W(\boldsymbol{\theta})$ mezcla los
 qubits y convierte parte de las diferencias de fase en diferencias de probabilidad medibles en
 $\langle Z_i \rangle$.
+
+\textbf{Qué hace la capa cuando $\boldsymbol{\theta}$ queda fijo.} Con $\boldsymbol{\theta}$ fijo,
+$W(\boldsymbol{\theta})$ es una sola matriz unitaria, la misma para todas las lesiones. Medir $Z_i$
+después de aplicarla equivale a medir el observable $O_i = W(\boldsymbol{\theta})^\dagger Z_i
+W(\boldsymbol{\theta})$ sobre el estado codificado $|\phi(\mathbf{x})\rangle$:
+\begin{equation}
+  \langle \psi(\mathbf{x},\boldsymbol{\theta})|Z_i|\psi(\mathbf{x},\boldsymbol{\theta})\rangle
+  = \langle \phi(\mathbf{x})|W(\boldsymbol{\theta})^\dagger Z_i W(\boldsymbol{\theta})|\phi(\mathbf{x})\rangle
+  = \langle \phi(\mathbf{x})|O_i|\phi(\mathbf{x})\rangle .
+  \label{eq:observable_rotado}
+\end{equation}
+Por eso, en el diseño principal la capa no es una transformación que aprenda de los datos: elige
+doce observables, es decir, una base de medición fija en la que se leen las fases del mapa de
+características. El adjetivo variacional describe la estructura del bloque, no su uso en este
+diseño. La elección responde a tres razones (sección~\ref{sec:integracion_hibrida}): deja la
+transformación sin acceso a las etiquetas, igual que C2 y C3; aísla el efecto del mapa de
+características, que es lo que pregunta el trabajo; y evita el costo del entrenamiento por
+\textit{parameter-shift}. Su costo es que el resultado depende del sorteo de $\boldsymbol{\theta}$:
+en diez sorteos, el déficit de C4 y C5 frente a C1 varió entre 0.03 y 0.18 de AUC (X7). Entrenar
+$\boldsymbol{\theta}$ junto con la red ganó de 0.00 a 0.05 de AUC en validación cruzada, con
+intervalos que contienen el cero, y no alcanzó a C1 (X8, sección~\ref{sec:experimentos_complementarios}).

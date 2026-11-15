@@ -6,6 +6,9 @@ Uso:
 """
 import re
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from formato_numeros import formatear_tabla  # coma de miles y \% sin espacio (observaciones de Yaljá, nov. 2026)
 import pandas as pd
 import numpy as np
 
@@ -58,7 +61,7 @@ def write_table(name, source, caption, label, colspec, header, body, note=None):
         lines += [r'\par\smallskip', f'\\parbox{{0.95\\linewidth}}{{\\footnotesize {note}}}']
     lines += [r'\end{table}', '']
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f'{name}.tex').write_text('\n'.join(lines), encoding='utf-8')
+    (OUT / f'{name}.tex').write_text(formatear_tabla('\n'.join(lines)), encoding='utf-8')
     print(f'{name}.tex  <-  {source}')
 
 
@@ -483,6 +486,7 @@ def tabla_e_decisiones():
         s = s.replace('__ESCAPED_PIPE__', '|')
         s = s.replace(r'|r|', r'$|r|$').replace(r'\|r\|', r'$|r|$')
         s = s.replace('&', r'\&').replace('%', r'\%')
+        s = s.replace('⟨ZᵢZⱼ⟩', r'$\langle Z_iZ_j\rangle$').replace('⟨Zᵢ⟩', r'$\langle Z_i\rangle$')  # Unicode que pdflatex no acepta
         s = re.sub(r'\*([^*]+)\*', r'\\textit{\1}', s)
         # replace `code`
         parts = s.split('`')
@@ -509,12 +513,12 @@ def tabla_e_decisiones():
         r'\begin{longtable}{@{}llp{8.4cm}p{3.0cm}@{}}',
         r'\caption{Índice cronológico de decisiones metodológicas documentadas en la bitácora.}\label{tab:anexo_decisiones} \\',
         r'\toprule',
-        r'Identificador & Estado & Título de la decisión & Sección en reporte \\',
+        r'Identificador & Estado & Título de la decisión & Sección \\',
         r'\midrule',
         r'\endfirsthead',
         r'\multicolumn{4}{c}{\tablename\ \thetable\ -- \textit{continuación de la página anterior}} \\',
         r'\toprule',
-        r'Identificador & Estado & Título de la decisión & Sección en reporte \\',
+        r'Identificador & Estado & Título de la decisión & Sección \\',
         r'\midrule',
         r'\endhead',
         r'\midrule',
@@ -564,7 +568,7 @@ def tabla_e_decisiones():
     lines.append(r'\end{longtable}')
     lines.append('')
     
-    (OUT / 'anexo_e_decisiones.tex').write_text('\n'.join(lines), encoding='utf-8')
+    (OUT / 'anexo_e_decisiones.tex').write_text(formatear_tabla('\n'.join(lines)), encoding='utf-8')
     print('anexo_e_decisiones.tex  <-  Other/bitacora_decisiones.md')
 
 

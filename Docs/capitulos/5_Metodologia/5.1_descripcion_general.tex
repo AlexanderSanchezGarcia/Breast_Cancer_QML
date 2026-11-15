@@ -153,7 +153,7 @@ clasificación: ambas consumen la salida de M5, y su relación es precisamente l
 El diseño principal usa un solo clasificador, el perceptrón multicapa de M7, para que las cinco
 condiciones se comparen con el mismo modelo. Los experimentos complementarios
 (sección~\ref{sec:experimentos_complementarios}) emplean otros clasificadores para comprobar que la
-conclusión no depende de esa elección. La tabla~\ref{tab:clasificadores} los reúne: cómo decide cada uno,
+conclusión no depende de esa elección. La Tabla~\ref{tab:clasificadores} los reúne: cómo decide cada uno,
 su configuración en este trabajo y dónde se usa.
 
 \begin{table}[htbp]
@@ -169,7 +169,7 @@ su configuración en este trabajo y dónde se usa.
 Perceptrón multicapa (MLP) & Combina las entradas en capas de neuronas con activación ReLU; los pesos se aprenden por descenso de gradiente & $12 \to 32 \to 16 \to 1$, Adam, parada temprana; el mismo modelo en C1--C5 & M7; referencia en X7, X8 y X10 \\
 MLP con $\boldsymbol\theta$ entrenado & El mismo perceptrón, que ajusta además los parámetros del \textit{ansatz} & MLP de M7 y los 24 parámetros de \texttt{real\_amplitudes} & X8 \\
 Regresión logística & Combinación lineal de las entradas seguida de una sigmoide & Pesos por clase balanceados & X1; descriptores del radiólogo (M8) \\
-Máquina de vectores de soporte (SVM) & Frontera de máximo margen en el espacio que define un kernel de similitud entre lesiones (sección~\ref{sec:svm}) & Kernels lineal, polinomiales y gaussianos; $C = 1$ & X4, X6 y X11 \\
+Máquina de soporte vectorial (SVM) & Frontera de máximo margen en el espacio que define un kernel de similitud entre lesiones (sección~\ref{sec:svm}) & Kernels lineal, polinomiales y gaussianos; $C = 1$ & X4, X6 y X11 \\
 SVM con kernel cuántico (QSVM) & La misma frontera, con la similitud medida por el circuito: la fidelidad entre estados o el kernel proyectado (sección~\ref{sec:qsvm}) & Kernels de C4 y C5, mapas ZZ y kernel proyectado; $C = 1$ & X4, X6 y X11 \\
 Árbol de decisión & Preguntas sucesivas del tipo ``¿la entrada $j$ supera el umbral $t$?'' hasta una hoja, que da la proporción de malignas de su región & Detenido por profundidad, por pureza del nodo o por poda de costo-complejidad & X10 \\
 \textit{Random forest} & Promedia muchos árboles, cada uno entrenado sobre una muestra \textit{bootstrap} y con un subconjunto aleatorio de entradas en cada corte & 500 árboles & X1 y X10 \\

@@ -7,6 +7,9 @@ basta con volver a correr el script. Usa booktabs, float y adjustbox, que ya car
 Uso: python Code/tools/tablas_latex.py
 """
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from formato_numeros import formatear_tabla  # coma de miles y \% sin espacio (observaciones de Yaljá, nov. 2026)
 
 import numpy as np
 import pandas as pd
@@ -62,7 +65,7 @@ def write(name, source, caption, label, colspec, header, body, note=None):
     if note:
         lines += [r'\par\smallskip', f'\\parbox{{0.95\\linewidth}}{{\\footnotesize {note}}}']
     lines += [r'\end{table}', '']
-    (OUT / f'{name}.tex').write_text('\n'.join(lines), encoding='utf-8')
+    (OUT / f'{name}.tex').write_text(formatear_tabla('\n'.join(lines)), encoding='utf-8')
     print(f'{name}.tex  <-  {source}')
 
 
@@ -408,8 +411,76 @@ def x11_transicion():
           r'del 95\,\% por encima de cero; $^{\dagger}$ por debajo. $\alpha^{*}$: menor $\alpha$ con el intervalo por encima de cero. '
           r'$g$: \textit{geometric difference} regularizada sobre las 200 lesiones del M6. En negritas, las diferencias con ventaja cuántica significativa y el umbral.')
 
+def x14_estandarizada():
+    # observación B6 del Dr. Yaljá: Tabla 11 con los embeddings estandarizados por coordenada (X14, H-061)
+    d = pd.read_csv(RES / 'X14_metricas_estandarizadas.csv')
+    d = d[d['sample'] == 'subsample']
+    body = []
+    for ft, title in SUBSETS:
+        body.append(f'\\multicolumn{{6}}{{l}}{{\\textit{{{title}}}}} \\\\')
+        r = d[d.finding_type == ft]
+        raw = r[r.variant == 'raw'].set_index('condition').loc[COND]
+        std = r[r.variant == 'standardized'].set_index('condition').loc[COND]
+        b1, b2 = best_mask(std.davies_bouldin, False), best_mask(std.kta_linear)
+        for i, c in enumerate(COND):
+            body.append(f'\\quad {c} & {f3(raw.loc[c].davies_bouldin)} & {mark(f3(std.loc[c].davies_bouldin), b1[i])} & '
+                        f'{f3(raw.loc[c].fisher_j)} & {f3(raw.loc[c].kta_linear)} & {mark(f3(std.loc[c].kta_linear), b2[i])} \\\\')
+    write('x14_separabilidad_estandarizada', 'X14_metricas_estandarizadas.csv',
+          'Separabilidad en la familia de embeddings con los vectores crudos y estandarizados por coordenada, como los recibe el MLP (X14): 200 lesiones de entrenamiento por subconjunto.',
+          'tab:x14_estandarizada', 'l r r r r r',
+          r'Condición & DB crudo & DB estandarizado $\downarrow$ & Fisher $J$ & KTA lineal cruda & KTA lineal estandarizada $\uparrow$', body,
+          r'La estandarización usa la media y la desviación de cada coordenada en todo el entrenamiento. Fisher $J$ no cambia '
+          r'porque es invariante a transformaciones afines; C1 y C2 dejan de coincidir porque la estandarización por coordenada '
+          r'no conserva la rotación del PCA. En negritas, el mejor valor estandarizado de cada subconjunto.')
+
+
+def x14_diferencias_embeddings():
+    # observación B8: intervalos bootstrap de las diferencias de la Tabla 11 (vectores crudos), X14, H-061
+    d = pd.read_csv(RES / 'X14_bootstrap_embedding.csv')
+    d = d[d.variant == 'raw']
+    comps = ['C3 - C1', 'C4 - C1', 'C5 - C1', 'C5 - C4']
+    cell = lambda x: f'${x.point:+.3f}$ [${x.ci_low:+.3f}$, ${x.ci_high:+.3f}$]'
+    body = []
+    for ft, title in SUBSETS:
+        body.append(f'\\multicolumn{{4}}{{l}}{{\\textit{{{title}}}}} \\\\')
+        r = d[d.finding_type == ft]
+        for c in comps:
+            row = [cell(r[(r.metric == m) & (r.comparison == c)].iloc[0]) for m in ['davies_bouldin', 'fisher_j', 'kta_linear']]
+            body.append(f'\\quad {c.replace(" - ", " $-$ ")} & ' + ' & '.join(row) + ' \\\\')
+    write('x14_diferencias_embeddings', 'X14_bootstrap_embedding.csv',
+          'Diferencias de separabilidad en la familia de embeddings con su intervalo \\textit{bootstrap} del 95\\% (X14).',
+          'tab:x14_dif_embeddings', 'l c c c',
+          r'Diferencia & Davies--Bouldin (menor es mejor) & Fisher $J$ & KTA lineal', body,
+          r'2,000 remuestreos estratificados por clase de las 200 lesiones; vectores crudos, como en la Tabla~\ref{tab:m6_embeddings}. '
+          r'Un intervalo que no contiene el cero indica una diferencia significativa.')
+
+
+def x14_diferencias_kernels():
+    # observación B8 para la Tabla 10: diferencias pareadas en 20 submuestras independientes (X9), X14, H-061
+    d = pd.read_csv(RES / 'X14_diferencias_kernel_submuestras.csv')
+    cell = lambda x: f'${x.design:+.3f}$ [${x.draws_min:+.3f}$, ${x.draws_max:+.3f}$] ({int(x.draws_positive)}/{int(x.n_draws)})'
+    celld = lambda x: f'${x.design:+.1f}$ [${x.draws_min:+.1f}$, ${x.draws_max:+.1f}$] ({int(x.draws_positive)}/{int(x.n_draws)})'
+    body = []
+    for ft, title in SUBSETS:
+        body.append(f'\\multicolumn{{4}}{{l}}{{\\textit{{{title}}}}} \\\\')
+        r = d[d.finding_type == ft]
+        for c, lab in [('C4 - K_C', r'C4 $-$ RBF'), ('C5 - K_C', r'C5 $-$ RBF'), ('C5 - C4', r'C5 $-$ C4')]:
+            ex = cell(r[(r.metric == 'excess_centered') & (r.comparison == c)].iloc[0])
+            de = celld(r[(r.metric == 'effective_dimension') & (r.comparison == c)].iloc[0])
+            g = r[(r.metric == 'g_min') & (r.comparison == c)]
+            gg = cell(g.iloc[0]) if len(g) else '---'
+            body.append(f'\\quad {lab} & {ex} & {de} & {gg} \\\\')
+    write('x14_diferencias_kernels', 'X14_diferencias_kernel_submuestras.csv',
+          'Diferencias de separabilidad en la familia de kernels: submuestra del diseño y rango en 20 submuestras independientes de 200 lesiones (X9).',
+          'tab:x14_dif_kernels', 'l c c c',
+          r'Diferencia & Exceso de KTA & $d_{\mathrm{eff}}$ & $g$', body,
+          r'Cada celda: valor en la submuestra del diseño [mínimo, máximo en las 20 submuestras] (submuestras con diferencia positiva). '
+          r'Las diferencias se emparejan dentro de cada submuestra. No se usa \textit{bootstrap} con reemplazo porque, con un kernel '
+          r'concentrado, cada lesión duplicada crea un par artificial con similitud 1.')
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     for f in [seleccion, separabilidad_kernels, separabilidad_embeddings, clasificacion, diferencias, spearman, sorteos_theta, theta_entrenado, resumen_resultados,
-              x10_arboles, tres_lecturas, x11_transicion]:
+              x10_arboles, tres_lecturas, x11_transicion, x14_estandarizada, x14_diferencias_embeddings, x14_diferencias_kernels]:
         f()

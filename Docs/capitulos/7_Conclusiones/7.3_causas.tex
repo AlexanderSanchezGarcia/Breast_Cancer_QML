@@ -20,7 +20,11 @@ geométrica pequeña, en el que todas las entradas quedan demasiado lejos entre 
 de Hilbert exponencialmente grande. Reducir la escala angular disipa la concentración, pero solo cuando
 el término de interacción $x_i x_j$ deja de influir: a $c = 0.02$ el kernel cuántico es prácticamente
 idéntico al de un mapa sin ese término, y el alineamiento que recupera es el que un kernel clásico ya
-veía. Con 8 qubits la concentración disminuye y la conclusión se mantiene.
+veía. Lo mismo ocurre con la escala calibrada con la regla de la mediana, la que usa el RBF: con
+$c^{*} \approx 0.018$ el kernel cuántico queda cerca del RBF sin superarlo, sus $\langle Z_i\rangle$
+alcanzan a C1 en validación cruzada sin superarlo, y el kernel coincide con el de un mapa sin el
+término de producto (X15). El análisis principal usó $c = 1$, fijado antes de ver resultados; la
+conclusión no depende de esa elección. Con 8 qubits la concentración disminuye y la conclusión se mantiene.
 
 % fuente: H-044, H-053, H-054; X4_test.csv, X4_test_diferencias.csv, X7_resumen.csv, X8_test.csv
 \textbf{La lectura de 12 valores esperados pierde información que el kernel conserva.} Un clasificador
@@ -28,7 +32,7 @@ de vectores de soporte sobre el kernel de C4 alcanzó en el conjunto de prueba 0
 calcificaciones, estadísticamente indistinguible del SVM con kernel RBF (0.649 y 0.769) y entre 0.10 y
 0.13 por encima del perceptrón sobre los valores esperados $\langle Z_i\rangle$ de la misma condición.
 El estado codificado retiene, por tanto, una información diagnóstica comparable a la clásica, y la
-pérdida del Módulo 7 ocurre al reducir 4\,096 amplitudes a 12 observables locales. Esa pérdida no se
+pérdida del Módulo 7 ocurre al reducir 4{,}096 amplitudes a 12 observables locales. Esa pérdida no se
 explica por el sorteo de los parámetros de la capa variacional, que en diez sorteos dejó a C4 y C5
 entre 0.03 y 0.18 por debajo de C1, ni por no entrenarlos: entrenarlos junto con el perceptrón ganó a lo
 sumo 0.05 de AUC, sin significancia.
@@ -51,9 +55,9 @@ está fijada, y lo que puede diseñarse es la codificación (sección~\ref{sec:f
 
 % fuente: H-057, D-044; X11_transicion.csv, X11_umbral.csv, X11_etiquetas_disenadas.csv
 La distancia entre ambos escenarios se puede medir. Las clases diseñadas coinciden con la patología
-confirmada en el 50 al 56\,\% de las lesiones, como dos etiquetados no relacionados. Al sustituir de forma
+confirmada en el 50 al 56\% de las lesiones, como dos etiquetados no relacionados. Al sustituir de forma
 gradual las etiquetas diagnósticas por las diseñadas, la ventaja cuántica aparece cuando entre el 40 y el
-70\,\% de las lesiones siguen la geometría del kernel cuántico, según el kernel, y su tamaño crece con la
+70\% de las lesiones siguen la geometría del kernel cuántico, según el kernel, y su tamaño crece con la
 diferencia geométrica: el kernel proyectado llega a ganar 0.14 de AUC, y el de C4, como mucho 0.035. El
 diagnóstico benigno o maligno, descrito con las 12 características radiómicas, está en el extremo
 opuesto: en él, ninguna fracción de las etiquetas sigue esa geometría.

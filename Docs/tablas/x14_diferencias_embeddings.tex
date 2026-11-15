@@ -1,0 +1,27 @@
+% Generado por Code/tools/tablas_latex.py desde X14_bootstrap_embedding.csv. No editar a mano: volver a correr el script.
+\begin{table}[H]
+\centering
+\small
+\caption{Diferencias de separabilidad en la familia de embeddings con su intervalo \textit{bootstrap} del 95\% (X14).}
+\label{tab:x14_dif_embeddings}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l c c c}
+\toprule
+Diferencia & Davies--Bouldin (menor es mejor) & Fisher $J$ & KTA lineal \\
+\midrule
+\multicolumn{4}{l}{\textit{Masas}} \\
+\quad C3 $-$ C1 & $+1.263$ [$+0.646$, $+2.081$] & $+0.111$ [$-0.340$, $+0.600$] & $-0.011$ [$-0.020$, $+0.002$] \\
+\quad C4 $-$ C1 & $+1.597$ [$-1.744$, $+4.385$] & $-0.220$ [$-0.915$, $+0.329$] & $-0.029$ [$-0.094$, $+0.023$] \\
+\quad C5 $-$ C1 & $+9.045$ [$+0.785$, $+12.055$] & $-0.001$ [$-0.717$, $+0.668$] & $-0.058$ [$-0.124$, $+0.006$] \\
+\quad C5 $-$ C4 & $+7.447$ [$-0.013$, $+10.659$] & $+0.218$ [$-0.275$, $+0.845$] & $-0.029$ [$-0.063$, $+0.010$] \\
+\multicolumn{4}{l}{\textit{Calcificaciones}} \\
+\quad C3 $-$ C1 & $+0.608$ [$+0.421$, $+0.863$] & $+0.106$ [$-0.324$, $+0.677$] & $-0.020$ [$-0.029$, $-0.005$] \\
+\quad C4 $-$ C1 & $+4.502$ [$+1.590$, $+9.104$] & $-0.885$ [$-1.822$, $-0.206$] & $-0.151$ [$-0.237$, $-0.065$] \\
+\quad C5 $-$ C1 & $+3.859$ [$+1.455$, $+6.612$] & $-0.531$ [$-1.478$, $+0.298$] & $-0.140$ [$-0.239$, $-0.044$] \\
+\quad C5 $-$ C4 & $-0.643$ [$-6.813$, $+4.050$] & $+0.355$ [$-0.339$, $+1.173$] & $+0.010$ [$-0.045$, $+0.070$] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip
+\parbox{0.95\linewidth}{\footnotesize 2,000 remuestreos estratificados por clase de las 200 lesiones; vectores crudos, como en la Tabla~\ref{tab:m6_embeddings}. Un intervalo que no contiene el cero indica una diferencia significativa.}
+\end{table}

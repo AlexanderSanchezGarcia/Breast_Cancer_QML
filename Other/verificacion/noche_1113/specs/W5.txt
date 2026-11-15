@@ -1,0 +1,36 @@
+TAREA W5 · Fuentes: línea del tiempo de los sistemas CAD para mama y referencias de métricas de circuitos
+(Clave para archivos: W5. Primero lee y cumple Other/verificacion/noche_1113/specs/common.txt.)
+
+Por qué. La presentación tendrá una línea del tiempo de los sistemas de diagnóstico asistido por computadora (CAD) para cáncer de mama, para mostrar de dónde nace el problema y dónde se ubica el trabajo, y un experimento nuevo usa dos métricas de circuitos que todavía no están en la bibliografía. Nada puede entrar sin fuente verificada: el autor revisa la fidelidad de cada cita.
+
+Procedimiento obligatorio (el mismo de las fichas existentes; mira Docs/insumos/fichas/Abdelhafiz2019DeepCNN.md como modelo de formato):
+- Por cada fuente: descarga el PDF a Docs/fuentes/pdf/<Clave>.pdf (solo versiones legales: editorial en acceso abierto, PubMed Central, arXiv, repositorio del autor). Extrae el texto página por página con PyMuPDF a Docs/fuentes/txt/<Clave>/p001.txt, p002.txt, … (numeración de página del PDF). Guarda los metadatos de Crossref (https://api.crossref.org/works/<DOI>) o de la API de arXiv en Docs/fuentes/meta/<Clave>.json o .xml.
+- Escribe la ficha Docs/insumos/fichas/<Clave>.md con: título; autores y año; DOI comprobado en el PDF (Sí/No); versión leída; tipo; «Respuestas a las preguntas» (abajo); «Qué concluye la obra»; «Qué deja como trabajo futuro o limitación declarada». CADA afirmación lleva una cita literal en el idioma original con el formato «texto literal» (p. N).
+- Ejecuta /opt/anaconda3/envs/qml_cancer/bin/python Code/tools/verificar_citas_fichas.py Docs/insumos/fichas/<Clave>.md para cada ficha nueva; todas deben pasar. Si una cita no pasa, corrígela copiando el texto exacto del .txt; nunca la «arregles» parafraseando.
+- Si no consigues un PDF legal, NO escribas ficha: anota la fuente en la tabla final como «SIN PDF» con su DOI y los metadatos de Crossref, sin citas.
+- Clave: ApellidoAñoPalabra (p. ej. Winsberg1967Detection). No reutilices claves existentes (ls Docs/insumos/fichas).
+
+Fuentes. Los hitos de abajo son PISTAS por verificar, no hechos: confirma cada año, autor y afirmación en la fuente, y si la fuente dice otra cosa, escribe lo que dice la fuente.
+A. Métricas de circuitos (arXiv, deberían estar disponibles):
+  A1. Sim, Johnson y Aspuru-Guzik (2019), «Expressibility and entangling capability of parameterized quantum circuits for hybrid quantum-classical algorithms», arXiv:1905.10876. Preguntas: definición de expresividad (fórmula de la KL contra Haar, número de bins); definición de capacidad de entrelazamiento (qué medida usan).
+  A2. Meyer y Wallach (2002), «Global entanglement in multiparticle systems», arXiv:quant-ph/0108104. Preguntas: definición de la medida Q; valores para estados producto y GHZ.
+B. Línea del tiempo del CAD en mamografía (pistas):
+  B1. Winsberg et al. (1967), Radiology, primer análisis de mamografías por computadora (escaneo óptico). Pregunta: qué hicieron y en qué año.
+  B2. Primer sistema CAD de mamografía aprobado por la FDA (ImageChecker, R2 Technology, 1998). Busca una fuente citable (artículo de revisión o el registro de la FDA, PMA P970058). Pregunta: año y sistema.
+  B3. Freer y Ulissey (2001), Radiology, estudio prospectivo de CAD en tamizaje. Pregunta: qué encontraron.
+  B4. Fenton et al. (2007), New England Journal of Medicine, influencia del CAD en el desempeño del tamizaje. Pregunta: qué encontraron.
+  B5. Lehman et al. (2015), JAMA Internal Medicine, exactitud diagnóstica con y sin CAD. Pregunta: qué encontraron.
+  B6. Heath et al. (2000/2001), DDSM (Digital Database for Screening Mammography). Pregunta: año y contenido.
+  B7. Lambin et al. (2012), European Journal of Cancer, «Radiomics». Pregunta: definición de radiómica.
+  B8. McKinney et al. (2020), Nature, sistema de IA para tamizaje mamográfico. Pregunta: qué compararon y qué encontraron.
+  B9. Una revisión reciente (2019 o posterior) de la historia del CAD en mamografía que respalde la periodización general (CAD clásico → aprendizaje profundo). Antes revisa si alguna ficha existente ya sirve (por ejemplo Abdelhafiz2019DeepCNN): úsala en vez de buscar otra.
+  Ya están en la bibliografía y NO hay que buscarlas: Lee et al. 2017 (CBIS-DDSM), Havlíček et al. 2019, Azevedo et al. 2022.
+
+Producto final: Other/defensa/fuentes_cad/linea_tiempo.md con una tabla: año | hito (una línea, en español) | clave | cita literal «…» (p. N) que lo respalda | estado (VERIFICADO en el PDF / SIN PDF / NO CONFIRMADO). Una fila por hito, en orden cronológico, incluidas las tres fuentes que ya están en la bibliografía (para esas, pon la clave del \bibitem que encuentres en Docs/capitulos/comun/bibliografia_completa.tex y «en bibliografía» en estado).
+
+Criterios de aceptación:
+A1. verificar_citas_fichas.py pasa en todas las fichas nuevas (pega su salida en el reporte).
+A2. Cada fila VERIFICADO de linea_tiempo.md tiene una cita que existe literalmente en Docs/fuentes/txt/<Clave>/pNNN.txt (compruébalo con el mismo verificador pasando linea_tiempo.md si el formato lo permite, o con grep).
+A3. Ningún dato sin fuente: si un año o una afirmación no está en la fuente, la fila queda NO CONFIRMADO.
+
+Salidas permitidas: Docs/fuentes/pdf/, Docs/fuentes/txt/, Docs/fuentes/meta/ (solo archivos nuevos), Docs/insumos/fichas/ (solo fichas nuevas), Other/defensa/fuentes_cad/ (carpeta nueva), Other/verificacion/noche_1113/salidas/REPORTE_W5.md y DONE_W5. No toques la bibliografía del reporte.

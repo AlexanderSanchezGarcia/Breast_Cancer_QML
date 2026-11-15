@@ -4,6 +4,7 @@
 % ---
 
 \subsubsection{Integración cuántico-clásica: \textit{embeddings} precomputados}
+\label{sec:integracion_hibrida}
 
 La integración entre los circuitos cuánticos y el clasificador clásico se formula
 mediante una arquitectura desacoplada basada en representaciones intermedias.
@@ -39,7 +40,10 @@ Este diseño responde a tres razones:
         etiquetas de patología para construir el nuevo espacio. Si C4 y C5 ajustaran
         $\boldsymbol{\theta}$ contra las etiquetas durante el entrenamiento, cualquier
         ganancia en clasificación podría atribuirse al ajuste paramétrico supervisado y no
-        a las propiedades geométricas de la codificación cuántica $\phi$.
+        a las propiedades geométricas de la codificación cuántica $\phi$. La entrada de las
+        cinco condiciones sí depende de las etiquetas, porque las doce características se eligen con
+        el estadístico $F$ del ANOVA sobre el entrenamiento (sección~\ref{sec:modulo4}); como esa
+        entrada es común, lo no supervisado es la transformación, no la cadena completa.
   \item \textbf{Correspondencia con la pregunta de investigación:} El objetivo del trabajo
         consiste en determinar en qué medida el mapeo cuántico al espacio de Hilbert modifica
         la separabilidad intrínseca de las características radiómicas, aislando la capacidad

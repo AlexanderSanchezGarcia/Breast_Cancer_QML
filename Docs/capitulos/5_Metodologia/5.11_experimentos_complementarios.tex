@@ -68,7 +68,7 @@ y en qué medida dicha diferenciación depende del factor de contracción angula
 similitudes por pares de lesiones sobre la submuestra estratificada de 200 casos de entrenamiento, calculando el área
 bajo la curva ROC de pares frente a un barrido del parámetro de escala angular. Como control de referencia se utiliza el kernel
 gaussiano RBF clásico con ancho de banda calibrado por la heurística de la mediana, contrastando la significancia estadística
-frente a una prueba de permutación de 1\,000 iteraciones con etiquetas barajadas. El experimento prescinde del conjunto de prueba.
+frente a una prueba de permutación de 1{,}000 iteraciones con etiquetas barajadas. El experimento prescinde del conjunto de prueba.
 Sus resultados se presentan en la Sección~\ref{sec:separabilidad_representaciones}.
 
 % fuente: H-041, D-035
@@ -153,7 +153,7 @@ Sección~\ref{sec:separabilidad_representaciones}.
 \texttt{Code/}\allowbreak\texttt{experiments/}\allowbreak\texttt{X10\_Tree\_Classifiers.ipynb}, responde a dos preguntas
 planteadas durante la revisión del trabajo: si la conclusión del Módulo~7 depende de haber usado un perceptrón multicapa, y
 si depende del número de \textit{folds}. Sobre las mismas cinco representaciones se evalúan cinco clasificadores de árboles
-(tabla~\ref{tab:clasificadores}): un árbol de decisión con tres criterios de parada, cada uno como modelo aparte (profundidad
+(Tabla~\ref{tab:clasificadores}): un árbol de decisión con tres criterios de parada, cada uno como modelo aparte (profundidad
 máxima de 1 a 12; pureza del nodo, deteniendo la predicción en el primer nodo cuya clase mayoritaria alcance una fracción
 $p$ entre 0.55 y 1; y poda por costo-complejidad), un \textit{random forest} de 500 árboles y XGBoost. Los hiperparámetros
 se eligen por validación cruzada anidada, con los \textit{folds} de M4 como externos y tres \textit{folds} internos por paciente,
@@ -177,6 +177,21 @@ sin ajuste; el clásico elige por validación cruzada anidada entre SVM lineal, 
 que favorece a lo clásico. El umbral $\alpha^{*}$, fijado antes de correr, es el menor $\alpha$ cuyo intervalo para la diferencia
 queda por encima de cero. Las etiquetas intermedias son artificiales: el experimento es un instrumento de medida y no una tarea
 clínica, y no utiliza el conjunto de prueba. Sus resultados se presentan en la sección~\ref{sec:qsvm_ventaja}.
+
+% fuente: H-060; X13_recursos.csv, X13_expresividad.csv, X13_entrelazamiento.csv, X13_concentracion_n.csv, X13_bloch_puntos.csv
+\textbf{Experimento X13: Métricas de los circuitos.} Implementado en
+\texttt{Code/}\allowbreak\texttt{experiments/}\allowbreak\texttt{X13\_Circuit\_Metrics.ipynb}, describe los circuitos de C4
+y C5 con métricas que no dependen de las etiquetas. (a) Recursos: profundidad y número de compuertas de dos qubits, tal
+como los construye Qiskit, transpilados con conectividad completa y transpilados a un chip de conectividad
+\textit{heavy-hex} de 19 qubits. (b) Expresividad \cite{Sim2019Expressibility}: qué tan parecida es la distribución de
+fidelidades entre pares de estados codificados a la de estados aleatorios de Haar; como con $N = 2^{12}$ casi toda la
+masa de Haar cae en el primer intervalo del histograma de 75 intervalos, se reportan además la fidelidad media frente a
+$1/N$ y el cociente $R = \mathbb{E}[F^2]/\mathbb{E}_{\mathrm{Haar}}[F^2]$. (c) Capacidad de entrelazamiento con la medida de
+Meyer y Wallach \cite{Meyer2002Entanglement}, $Q(\psi) = 2\bigl(1 - \tfrac{1}{n}\sum_k \operatorname{Tr}\rho_k^2\bigr)$, que vale 0
+para un estado producto y 1 para un estado GHZ. (d) Concentración del kernel en función del número de qubits, con las
+primeras $n = 2, \dots, 12$ características. (e) El vector de Bloch de cada qubit, $\mathbf{r}_k = (\langle X_k\rangle,
+\langle Y_k\rangle, \langle Z_k\rangle)$, con y sin la capa de parámetros fijos. Usa solo el conjunto de entrenamiento. Sus
+resultados se presentan en la sección~\ref{sec:restricciones_simulador}.
 
 % fuente: H-018, H-019, H-051, H-052
 \textbf{Estudios de caracterización del simulador cuántico (B1--B3).} De forma complementaria a los experimentos sobre datos radiómicos,

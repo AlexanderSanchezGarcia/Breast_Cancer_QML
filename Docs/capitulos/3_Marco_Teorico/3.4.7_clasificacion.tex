@@ -54,7 +54,7 @@ positivos y $\text{FPR}(t) = FP/(FP+TN)$ es la tasa
 de falsos positivos, ambas evaluadas al umbral de
 decisión $t$.
 
-El \textbf{Área bajo la curva ROC (AUC-ROC)}, formalizada en la ecuación~\eqref{eq:auc_roc},
+El \textbf{área bajo la curva ROC (AUC-ROC)}, formalizada en la ecuación~\eqref{eq:auc_roc},
 constituye la métrica principal de comparación técnica entre condiciones. Al integrar la
 tasa de verdaderos positivos en función de la tasa de falsos positivos sobre la totalidad de
 los umbrales posibles $t \in [0, 1]$, el AUC-ROC cuantifica la capacidad discriminativa intrínseca
@@ -64,5 +64,5 @@ de clases del CBIS-DDSM.
 El protocolo de validación evalúa todas las métricas mediante validación cruzada de 5 \textit{folds}
 estratificada por clase y agrupada por paciente sobre el conjunto de entrenamiento, así
 como mediante una evaluación final sobre el conjunto de prueba oficial, que se usa una sola vez por modelo, reportando
-intervalos de confianza al 95\,\% derivados de 2\,000 remuestreos \textit{bootstrap} pareados por
+intervalos de confianza al 95\% derivados de 2{,}000 remuestreos \textit{bootstrap} pareados por
 paciente.

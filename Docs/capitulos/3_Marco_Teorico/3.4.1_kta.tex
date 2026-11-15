@@ -23,7 +23,7 @@ producto interno de Frobenius y $\|\cdot\|_F$ su norma inducida. Dado que $y_i \
 la norma de la matriz de etiquetas ideales satisface $\|\mathbf{y}\mathbf{y}^\top\|_F = N$.
 
 No obstante, la métrica no centrada presenta un sesgo ante conjuntos de datos con
-desbalance de clases. Si la proporción de clases difiere del 50\,\%, el valor esperado de
+desbalance de clases. Si la proporción de clases difiere del 50\%, el valor esperado de
 $y_i y_j$ es positivo, lo que provoca que una matriz de kernel no informativa
 (e.g., una matriz constante u homogénea) obtenga valores elevados
 de alineación simplemente por capturar la media de las etiquetas. Para suprimir este artefacto,
@@ -57,7 +57,7 @@ que para la submuestra de evaluación de $N = 200$ lesiones equivale a $1/\sqrt{
 En consecuencia, las magnitudes absolutas de KTA no son directamente comparables entre kernels
 cuyos espectros de autovalores difieren mucho. Para establecer una comparación válida,
 la alineación de cada kernel se evalúa calculando el \textit{exceso de alineación} respecto a
-la media de una prueba de permutación con $1\,000$ barajadas de las etiquetas que
+la media de una prueba de permutación con $1{,}000$ barajadas de las etiquetas que
 conservan el número de lesiones de cada clase:
 \begin{equation}
   \Delta\text{KTA}_c = \widehat{\text{KTA}}_c(K, \mathbf{y}) - \mathbb{E}_{\pi}\left[\widehat{\text{KTA}}_c(K, \mathbf{y}_\pi)\right].

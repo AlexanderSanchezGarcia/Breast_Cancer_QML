@@ -19,10 +19,10 @@ Las regiones de interés de las masas se obtuvieron con un algoritmo de segmenta
 \textbf{Trabajos clásicos sobre el CBIS-DDSM}
 
 % respaldo: «the best single model achieved a per-image AUC of 0.88, and four-model averaging improved the AUC to 0.91 (sensitivity: 86.1%, specificity: 80.1%).» (Shen2019DeepLearning, p. 1)
-Shen et al. entrenaron redes convolucionales de extremo a extremo sobre mamografías completas: en el conjunto de prueba del CBIS-DDSM, el mejor modelo individual alcanzó un AUC por imagen de 0.88, y el promedio de cuatro modelos, de 0.91, con una sensibilidad del 86.1~\% y una especificidad del 80.1~\% \cite{Shen2019DeepLearning}.
+Shen et al. entrenaron redes convolucionales de extremo a extremo sobre mamografías completas: en el conjunto de prueba del CBIS-DDSM, el mejor modelo individual alcanzó un AUC por imagen de 0.88, y el promedio de cuatro modelos, de 0.91, con una sensibilidad del 86.1\% y una especificidad del 80.1\% \cite{Shen2019DeepLearning}.
 % respaldo: «An integrated framework for breast mass classification and diagnosis using stacked ensemble of residual neural networks» (Baccouche2022ResidualNN, p. 1)
 % respaldo: «the proposed model achieved better performance for (1) Pathology classification with an accuracy of 95.13%, 99.20%, and 95.88%; (2) BI-RADS category classification with an accuracy of 85.38%, 99%, and 96.08% respectively on CBIS-DDSM, INbreast, and the private dataset; and (3) shape classification with 90.02% on the CBIS-DDSM dataset.» (Baccouche2022ResidualNN, p. 1)
-Baccouche et al. propusieron, para masas, un \textit{ensemble} apilado de redes residuales, con una exactitud del 95.13~\% en la clasificación de patología y del 90.02~\% en la de forma sobre el CBIS-DDSM \cite{Baccouche2022ResidualNN}.
+Baccouche et al. propusieron, para masas, un \textit{ensemble} apilado de redes residuales, con una exactitud del 95.13\% en la clasificación de patología y del 90.02\% en la de forma sobre el CBIS-DDSM \cite{Baccouche2022ResidualNN}.
 Estos resultados se obtienen con redes profundas entrenadas sobre los píxeles y no son directamente comparables con los del presente trabajo, que clasifica lesiones a partir de 12 características radiómicas y no busca superar a una red convolucional (sección~\ref{sec:limites_ventaja}).
 
 \textbf{Aprendizaje automático cuántico en mamografía}
@@ -35,7 +35,7 @@ El más cercano en mamografía es el de Azevedo et al., que clasifica mamografí
 % respaldo: «Accuracy 0.67 0.84 0.84 0.83 0.83 0.84» (Azevedo2022QuantumTransfer, p. 12)
 % respaldo: «AUC 0.70 0.58 0.77 0.77 0.74 0.69» (Azevedo2022QuantumTransfer, p. 12)
 % respaldo: «It is too soon to say whether or not QML can be an advantage.» (Azevedo2022QuantumTransfer, p. 11)
-En el conjunto de prueba, el modelo híbrido alcanzó una exactitud del 84~\%, la misma que el modelo clásico con transferencia de aprendizaje; la diferencia estuvo en el AUC, de 0.77 frente a 0.58. Los autores consideran prematuro decir si el QML puede ser una ventaja \cite{Azevedo2022QuantumTransfer}. Su diseño experimental se examina en la sección~\ref{sec:revision_critica}.
+En el conjunto de prueba, el modelo híbrido alcanzó una exactitud del 84\%, la misma que el modelo clásico con transferencia de aprendizaje; la diferencia estuvo en el AUC, de 0.77 frente a 0.58. Los autores consideran prematuro decir si el QML puede ser una ventaja \cite{Azevedo2022QuantumTransfer}. Su diseño experimental se examina en la sección~\ref{sec:revision_critica}.
 
 % respaldo: «As future work, an interesting approach could be to separate the dataset into masses and calcifications and only then perform classification.» (Azevedo2022QuantumTransfer, p. 12)
 % respaldo: «Lastly, the best way to know how well this model performs would be to see how the data appears in our Hilbert space. Ideally, both classes would appear very separately in it, as tight clusters.» (Azevedo2022QuantumTransfer, p. 12)

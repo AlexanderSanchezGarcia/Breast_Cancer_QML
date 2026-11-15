@@ -12,7 +12,31 @@ La presentación de los resultados experimentales sigue el orden establecido por
 módulos del sistema. A lo largo de todo el análisis, los subconjuntos de masas y de
 calcificaciones se reportan de forma independiente debido a sus diferencias radiológicas
 y metodológicas. El conjunto de prueba oficial se reserva para la evaluación final de la clasificación: ninguna
-decisión de diseño ni de hiperparámetros lo usa, y las variantes de sensibilidad que se reportan
-sobre él ($\textit{reps} = 2$ y $k = 8$) se evaluaron después de fijar el diseño.
+decisión de diseño ni de hiperparámetros lo usa, y cada modelo se evalúa en él una sola vez. Sin
+embargo, además del análisis principal del M7, otros análisis evaluaron modelos distintos sobre el
+mismo conjunto, la mayoría diseñados después de conocer el resultado principal. La
+Tabla~\ref{tab:usos_prueba} los enumera. Las 14 comparaciones del M7 principal forman la familia
+confirmatoria; las demás son exploratorias, y sus valores $p$ no tienen valor confirmatorio.
+
+% fuente: H-062; uso_test_holm.csv, Other/verificacion/noche_1113/salidas/REPORTE_W4.md
+\begin{table}[H]
+\centering
+\small
+\caption{Usos del conjunto de prueba oficial. Cada fila evalúa modelos distintos; el número de
+comparaciones es el de diferencias pareadas reportadas con su intervalo \textit{bootstrap} por paciente.}
+\label{tab:usos_prueba}
+\begin{tabular}{@{}l p{6.2cm} r l@{}}
+\toprule
+Análisis & Qué se evaluó & Comparaciones & Carácter \\
+\midrule
+M7 principal & MLP sobre C1--C5 & 14 & confirmatorio \\
+M7, sensibilidad & C4 y C5 con dos repeticiones y con $k = 8$ & 30 & exploratorio \\
+X4 & QSVM, SVM clásico y codificaciones de 67 características & 22 & exploratorio \\
+X6 & Mejor kernel clásico frente a mejor kernel cuántico & 2 & exploratorio \\
+X8 & MLP con $\boldsymbol\theta$ entrenado & 8 & exploratorio \\
+X10 & Árboles, \textit{random forest}, XGBoost y MLP con 3 \textit{folds} & 122 & exploratorio \\
+\bottomrule
+\end{tabular}
+\end{table}
 Por su parte, las métricas de separabilidad geométrica se evalúan sobre una submuestra
 estratificada de 200 lesiones del conjunto de entrenamiento por subconjunto.

@@ -59,7 +59,7 @@ limitación al operar sobre los vectores de estado completos en el espacio de Hi
 % fuente: H-019, H-014, H-016; B3_origen_suelo_h016.csv, B3_shots_muestreo_real.csv
 \textbf{Valores por defecto en estimadores y modelado de disparos en Aer.} En las evaluaciones iniciales
 de sensibilidad al número de disparos (*shots*), el error frente a la supuesta referencia analítica se estancaba en un suelo
-constante de $\approx 0.013$ hasta un millón de disparos, y el error parecía insensible entre 512 y 8\,192 disparos.
+constante de $\approx 0.013$ hasta un millón de disparos, y el error parecía insensible entre 512 y 8{,}192 disparos.
 Este comportamiento combinó una \textbf{propiedad del formalismo cuántico} con dos \textbf{detalles de implementación de Qiskit}.
 En el formalismo, la dispersión por disparos decae como $1/\sqrt{n}$ con varianza $(1 - \langle Z_i \rangle^2)/n$. En la biblioteca,
 la clase \texttt{EstimatorQNN} se construye con una precisión por defecto de $0.015625$ ($= 1/\sqrt{4096}$) y sobrescribe cualquier
@@ -82,11 +82,11 @@ evaluó la misma matriz exacta en 1.5\,s. Este hallazgo constituye un \textbf{de
 par de muestras ($O(N^2)$ ejecuciones de circuito), mientras que \texttt{FidelityStatevectorKernel} aprovecha la disponibilidad
 simultánea de los $N$ vectores de estado en memoria clásica ($O(N)$ simulaciones) y calcula la matriz completa mediante productos
 internos vectoriales directos. Se adoptó \texttt{FidelityStatevectorKernel} para agilizar los módulos M6 y derivados en más de
-tres órdenes de magnitud ($\sim 1\,000\times$), explicitando en el reporte que dicho atajo computacional es una ventaja
+tres órdenes de magnitud ($\sim 1{,}000\times$), explicitando en el reporte que dicho atajo computacional es una ventaja
 exclusiva de la simulación clásica que no existe en procesadores cuánticos físicos.
 
 % fuente: D-031
-\textbf{Obsolescencia de \texttt{PauliFeatureMap} en Qiskit~2.x.} A partir de Qiskit~2.1, la clase
+\textbf{Obsolescencia de \texttt{PauliFeatureMap} en Qiskit~2.x.} Desde Qiskit~2.1, la clase
 \texttt{PauliFeatureMap} está marcada como obsoleta en favor de la función \texttt{pauli\_feature\_map()}, que devuelve un
 \texttt{QuantumCircuit} estándar. Se trata de un \textbf{detalle de implementación de la API de Qiskit}, sin consecuencia
 sobre el circuito que se construye. El código del proyecto emplea las funciones \texttt{pauli\_feature\_map()} y

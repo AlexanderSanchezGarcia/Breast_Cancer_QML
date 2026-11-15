@@ -1,0 +1,25 @@
+% Generado por Code/tools/tablas_latex.py desde X14_diferencias_kernel_submuestras.csv. No editar a mano: volver a correr el script.
+\begin{table}[H]
+\centering
+\small
+\caption{Diferencias de separabilidad en la familia de kernels: submuestra del diseño y rango en 20 submuestras independientes de 200 lesiones (X9).}
+\label{tab:x14_dif_kernels}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l c c c}
+\toprule
+Diferencia & Exceso de KTA & $d_{\mathrm{eff}}$ & $g$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Masas}} \\
+\quad C4 $-$ RBF & $-0.046$ [$-0.121$, $-0.018$] (0/20) & $+181.2$ [$+180.6$, $+186.7$] (20/20) & --- \\
+\quad C5 $-$ RBF & $-0.044$ [$-0.117$, $-0.017$] (0/20) & $+168.5$ [$+163.5$, $+172.6$] (20/20) & --- \\
+\quad C5 $-$ C4 & $+0.002$ [$-0.002$, $+0.006$] (19/20) & $-12.7$ [$-19.9$, $-12.3$] (0/20) & $+0.079$ [$-0.011$, $+0.326$] (17/20) \\
+\multicolumn{4}{l}{\textit{Calcificaciones}} \\
+\quad C4 $-$ RBF & $-0.145$ [$-0.177$, $-0.052$] (0/20) & $+185.2$ [$+182.2$, $+186.7$] (20/20) & --- \\
+\quad C5 $-$ RBF & $-0.145$ [$-0.170$, $-0.053$] (0/20) & $+165.0$ [$+161.4$, $+170.5$] (20/20) & --- \\
+\quad C5 $-$ C4 & $+0.000$ [$-0.001$, $+0.008$] (14/20) & $-20.1$ [$-22.5$, $-13.8$] (0/20) & $+0.301$ [$+0.039$, $+0.463$] (20/20) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip
+\parbox{0.95\linewidth}{\footnotesize Cada celda: valor en la submuestra del diseño [mínimo, máximo en las 20 submuestras] (submuestras con diferencia positiva). Las diferencias se emparejan dentro de cada submuestra. No se usa \textit{bootstrap} con reemplazo porque, con un kernel concentrado, cada lesión duplicada crea un par artificial con similitud 1.}
+\end{table}
