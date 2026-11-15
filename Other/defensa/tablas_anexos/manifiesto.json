@@ -2,9 +2,9 @@
  {
   "numero": 1,
   "titulo": "Comparativa de trabajos relacionados en el estado del arte",
-  "pagina_reporte": 48,
+  "pagina_reporte": 47,
   "paginas_pdf": [
-   48
+   47
   ],
   "archivos": [
    "Cuadro_1.png"
@@ -12,16 +12,16 @@
   "multipagina": false,
   "orden_deck": 1,
   "diapositivas": [
-   "Cuadro_1_1.png"
+   "Tabla_1_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 2,
   "titulo": "Tres formas de leer el estado |φ(x)⟩ de un mismo feature map.",
-  "pagina_reporte": 77,
+  "pagina_reporte": 76,
   "paginas_pdf": [
-   77
+   76
   ],
   "archivos": [
    "Cuadro_2.png"
@@ -29,16 +29,16 @@
   "multipagina": false,
   "orden_deck": 2,
   "diapositivas": [
-   "Cuadro_2_1.png"
+   "Tabla_2_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 3,
   "titulo": "Composición del dataset CBIS-DDSM unificado",
-  "pagina_reporte": 78,
+  "pagina_reporte": 77,
   "paginas_pdf": [
-   78
+   77
   ],
   "archivos": [
    "Cuadro_3.png"
@@ -46,16 +46,16 @@
   "multipagina": false,
   "orden_deck": 3,
   "diapositivas": [
-   "Cuadro_3_1.png"
+   "Tabla_3_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 4,
   "titulo": "Correspondencia entre hallazgos del EDA y decisiones de diseño del pipeline",
-  "pagina_reporte": 86,
+  "pagina_reporte": 85,
   "paginas_pdf": [
-   86
+   85
   ],
   "archivos": [
    "Cuadro_4.png"
@@ -63,17 +63,17 @@
   "multipagina": false,
   "orden_deck": 4,
   "diapositivas": [
-   "Cuadro_4_1.png",
-   "Cuadro_4_2.png"
+   "Tabla_4_1.png",
+   "Tabla_4_2.png"
   ],
   "n_diapositivas": 2
  },
  {
   "numero": 5,
   "titulo": "Clasificadores empleados en el trabajo.",
-  "pagina_reporte": 89,
+  "pagina_reporte": 88,
   "paginas_pdf": [
-   89
+   88
   ],
   "archivos": [
    "Cuadro_5.png"
@@ -81,20 +81,20 @@
   "multipagina": false,
   "orden_deck": 5,
   "diapositivas": [
-   "Cuadro_5_1.png",
-   "Cuadro_5_2.png"
+   "Tabla_5_1.png",
+   "Tabla_5_2.png"
   ],
   "n_diapositivas": 2
  },
  {
   "numero": 6,
   "titulo": "Requerimientos funcionales del sistema",
-  "pagina_reporte": 90,
+  "pagina_reporte": 89,
   "paginas_pdf": [
+   89,
    90,
    91,
-   92,
-   93
+   92
   ],
   "archivos": [
    "Cuadro_6_a.png",
@@ -105,23 +105,23 @@
   "multipagina": true,
   "orden_deck": 32,
   "diapositivas": [
-   "Cuadro_6_1.png",
-   "Cuadro_6_2.png",
-   "Cuadro_6_3.png",
-   "Cuadro_6_4.png",
-   "Cuadro_6_5.png",
-   "Cuadro_6_6.png",
-   "Cuadro_6_7.png"
+   "Tabla_6_1.png",
+   "Tabla_6_2.png",
+   "Tabla_6_3.png",
+   "Tabla_6_4.png",
+   "Tabla_6_5.png",
+   "Tabla_6_6.png",
+   "Tabla_6_7.png"
   ],
   "n_diapositivas": 7
  },
  {
   "numero": 7,
   "titulo": "Requerimientos no funcionales del sistema",
-  "pagina_reporte": 93,
+  "pagina_reporte": 92,
   "paginas_pdf": [
-   93,
-   94
+   92,
+   93
   ],
   "archivos": [
    "Cuadro_7_a.png",
@@ -130,18 +130,18 @@
   "multipagina": true,
   "orden_deck": 33,
   "diapositivas": [
-   "Cuadro_7_1.png",
-   "Cuadro_7_2.png",
-   "Cuadro_7_3.png"
+   "Tabla_7_1.png",
+   "Tabla_7_2.png",
+   "Tabla_7_3.png"
   ],
   "n_diapositivas": 3
  },
  {
   "numero": 8,
   "titulo": "Correspondencia entre fases CRISP-DM y módulos del sistema",
-  "pagina_reporte": 95,
+  "pagina_reporte": 94,
   "paginas_pdf": [
-   95
+   94
   ],
   "archivos": [
    "Cuadro_8.png"
@@ -149,16 +149,16 @@
   "multipagina": false,
   "orden_deck": 34,
   "diapositivas": [
-   "Cuadro_8_1.png"
+   "Tabla_8_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 9,
   "titulo": "Cinco condiciones experimentales del Módulo 5",
-  "pagina_reporte": 101,
+  "pagina_reporte": 100,
   "paginas_pdf": [
-   101
+   100
   ],
   "archivos": [
    "Cuadro_9.png"
@@ -166,16 +166,16 @@
   "multipagina": false,
   "orden_deck": 6,
   "diapositivas": [
-   "Cuadro_9_1.png"
+   "Tabla_9_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 10,
   "titulo": "Resumen de diseño de los experimentos complementarios X1 a X11.",
-  "pagina_reporte": 108,
+  "pagina_reporte": 107,
   "paginas_pdf": [
-   108
+   107
   ],
   "archivos": [
    "Cuadro_10.png"
@@ -183,465 +183,536 @@
   "multipagina": false,
   "orden_deck": 7,
   "diapositivas": [
-   "Cuadro_10_1.png",
-   "Cuadro_10_2.png"
+   "Tabla_10_1.png",
+   "Tabla_10_2.png"
   ],
   "n_diapositivas": 2
  },
  {
   "numero": 11,
+  "titulo": "Usos del conjunto de prueba oficial. Cada fila evalúa modelos distintos; el número de comparaciones es el de diferencias pareadas reportadas con su intervalo bootstrap por paciente.",
+  "pagina_reporte": 113,
+  "paginas_pdf": [
+   113
+  ],
+  "archivos": [
+   "Cuadro_11.png"
+  ],
+  "multipagina": false,
+  "orden_deck": 37,
+  "diapositivas": [
+   "Tabla_11_1.png"
+  ],
+  "n_diapositivas": 1
+ },
+ {
+  "numero": 12,
   "titulo": "Las 12 características seleccionadas en cada subconjunto (M4): F-test ANOVA sobre el entrenamiento con restricción de redundancia |r| ≤ 0.95.",
   "pagina_reporte": 116,
   "paginas_pdf": [
    116
   ],
   "archivos": [
-   "Cuadro_11.png"
+   "Cuadro_12.png"
   ],
   "multipagina": false,
   "orden_deck": 8,
   "diapositivas": [
-   "Cuadro_11_1.png"
+   "Tabla_12_1.png"
   ],
   "n_diapositivas": 1
  },
  {
-  "numero": 12,
+  "numero": 13,
   "titulo": "Separabilidad en la familia de kernels (M6), c = 1, 200 lesiones de entrenamiento por subconjunto.",
   "pagina_reporte": 121,
   "paginas_pdf": [
    121
   ],
   "archivos": [
-   "Cuadro_12.png"
+   "Cuadro_13.png"
   ],
   "multipagina": false,
   "orden_deck": 9,
   "diapositivas": [
-   "Cuadro_12_1.png"
+   "Tabla_13_1.png"
   ],
   "n_diapositivas": 1
  },
  {
-  "numero": 13,
+  "numero": 14,
   "titulo": "Separabilidad en la familia de embeddings (M6): 200 lesiones de entrenamiento por subconjunto.",
   "pagina_reporte": 123,
   "paginas_pdf": [
    123
   ],
   "archivos": [
-   "Cuadro_13.png"
+   "Cuadro_14.png"
   ],
   "multipagina": false,
   "orden_deck": 10,
   "diapositivas": [
-   "Cuadro_13_1.png"
-  ],
-  "n_diapositivas": 1
- },
- {
-  "numero": 14,
-  "titulo": "Comparación de métricas de separabilidad entre las configuraciones con k = 12 y k = 8 qubits (c = 1, submuestra de 200 lesiones por subconjunto).",
-  "pagina_reporte": 127,
-  "paginas_pdf": [
-   127
-  ],
-  "archivos": [
-   "Cuadro_14.png"
-  ],
-  "multipagina": false,
-  "orden_deck": 11,
-  "diapositivas": [
-   "Cuadro_14_1.png"
+   "Tabla_14_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 15,
-  "titulo": "Clasificación con el mismo MLP sobre las cinco representaciones (M7, k = 12).",
-  "pagina_reporte": 129,
+  "titulo": "Diferencias de separabilidad en la familia de embeddings con su intervalo bootstrap del 95\\% (X14).",
+  "pagina_reporte": 124,
   "paginas_pdf": [
-   129
+   124
   ],
   "archivos": [
    "Cuadro_15.png"
   ],
   "multipagina": false,
-  "orden_deck": 12,
+  "orden_deck": 38,
   "diapositivas": [
-   "Cuadro_15_1.png"
+   "Tabla_15_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 16,
-  "titulo": "Diferencias pareadas de AUC en el conjunto de prueba (M7).",
-  "pagina_reporte": 130,
+  "titulo": "Separabilidad en la familia de embeddings con los vectores crudos y estandarizados por coordenada, como los recibe el MLP (X14): 200 lesiones de entrenamiento por subconjunto.",
+  "pagina_reporte": 125,
   "paginas_pdf": [
-   130
+   125
   ],
   "archivos": [
    "Cuadro_16.png"
   ],
   "multipagina": false,
-  "orden_deck": 13,
+  "orden_deck": 39,
   "diapositivas": [
-   "Cuadro_16_1.png",
-   "Cuadro_16_2.png"
+   "Tabla_16_1.png"
   ],
-  "n_diapositivas": 2
+  "n_diapositivas": 1
  },
  {
   "numero": 17,
-  "titulo": "Dependencia del AUC de C4 y C5 respecto al sorteo de θ: 10 sorteos, mismo MLP y mismos folds que el M7.",
-  "pagina_reporte": 132,
+  "titulo": "Diferencias de separabilidad en la familia de kernels: submuestra del diseño y rango en 20 submuestras independientes de 200 lesiones (X9).",
+  "pagina_reporte": 128,
   "paginas_pdf": [
-   132
+   128
   ],
   "archivos": [
    "Cuadro_17.png"
   ],
   "multipagina": false,
-  "orden_deck": 14,
+  "orden_deck": 40,
   "diapositivas": [
-   "Cuadro_17_1.png"
+   "Tabla_17_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 18,
-  "titulo": "Efecto de entrenar θ junto con el MLP: de θ fijo (M7) a θ entrenado.",
-  "pagina_reporte": 134,
+  "titulo": "Comparación de métricas de separabilidad entre las configuraciones con k = 12 y k = 8 qubits (c = 1, submuestra de 200 lesiones por subconjunto).",
+  "pagina_reporte": 129,
   "paginas_pdf": [
-   134
+   129
   ],
   "archivos": [
    "Cuadro_18.png"
   ],
   "multipagina": false,
-  "orden_deck": 15,
+  "orden_deck": 11,
   "diapositivas": [
-   "Cuadro_18_1.png"
+   "Tabla_18_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 19,
-  "titulo": "AUC-ROC en el conjunto de prueba de los clasificadores de árboles y del perceptrón multicapa sobre las cinco representaciones (experimento X10).",
-  "pagina_reporte": 136,
+  "titulo": "Clasificación con el mismo MLP sobre las cinco representaciones (M7, k = 12).",
+  "pagina_reporte": 132,
   "paginas_pdf": [
-   136
+   132
   ],
   "archivos": [
    "Cuadro_19.png"
   ],
   "multipagina": false,
-  "orden_deck": 16,
+  "orden_deck": 12,
   "diapositivas": [
-   "Cuadro_19_1.png"
+   "Tabla_19_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 20,
-  "titulo": "Tres lecturas del estado del mapa ZZ completo: valores esperados ⟨Zᵢ⟩ con perceptrón (C4), kernel de fidelidad y kernel proyectado.",
-  "pagina_reporte": 143,
+  "titulo": "Diferencias pareadas de AUC en el conjunto de prueba (M7).",
+  "pagina_reporte": 133,
   "paginas_pdf": [
-   143
+   133
   ],
   "archivos": [
    "Cuadro_20.png"
   ],
   "multipagina": false,
-  "orden_deck": 17,
+  "orden_deck": 13,
   "diapositivas": [
-   "Cuadro_20_1.png"
+   "Tabla_20_1.png",
+   "Tabla_20_2.png"
   ],
-  "n_diapositivas": 1
+  "n_diapositivas": 2
  },
  {
   "numero": 21,
-  "titulo": "Diferencia de AUC entre el kernel cuántico y el mejor clasificador clásico al pasar de las etiquetas diagnósticas (α = 0) al etiquetado diseñado (α = 1) (experimento X11).",
-  "pagina_reporte": 144,
+  "titulo": "Dependencia del AUC de C4 y C5 respecto al sorteo de θ: 10 sorteos, mismo MLP y mismos folds que el M7.",
+  "pagina_reporte": 135,
   "paginas_pdf": [
-   144
+   135
   ],
   "archivos": [
    "Cuadro_21.png"
   ],
   "multipagina": false,
-  "orden_deck": 18,
+  "orden_deck": 14,
   "diapositivas": [
-   "Cuadro_21_1.png"
+   "Tabla_21_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 22,
-  "titulo": "Correlación de Spearman entre el orden de separabilidad y el de clasificación de las cinco condiciones (M8).",
-  "pagina_reporte": 145,
+  "titulo": "Efecto de entrenar θ junto con el MLP: de θ fijo (M7) a θ entrenado.",
+  "pagina_reporte": 137,
   "paginas_pdf": [
-   145
+   137
   ],
   "archivos": [
    "Cuadro_22.png"
   ],
   "multipagina": false,
-  "orden_deck": 19,
+  "orden_deck": 15,
   "diapositivas": [
-   "Cuadro_22_1.png"
+   "Tabla_22_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 23,
-  "titulo": "Resumen de resultados por condición: separabilidad (M6), clasificación (M7 y X4) y tiempo de transformación (M5).",
-  "pagina_reporte": 154,
+  "titulo": "AUC-ROC en el conjunto de prueba de los clasificadores de árboles y del perceptrón multicapa sobre las cinco representaciones (experimento X10).",
+  "pagina_reporte": 139,
   "paginas_pdf": [
-   154
+   139
   ],
   "archivos": [
    "Cuadro_23.png"
   ],
   "multipagina": false,
-  "orden_deck": 20,
+  "orden_deck": 16,
   "diapositivas": [
-   "Cuadro_23_1.png",
-   "Cuadro_23_2.png"
+   "Tabla_23_1.png"
   ],
-  "n_diapositivas": 2
+  "n_diapositivas": 1
  },
  {
   "numero": 24,
-  "titulo": "Mapa de las comparaciones del trabajo. AUC-ROC en el conjunto de prueba salvo que se indique validación cruzada (VC); masas / calcificaciones. En negritas, el mejor valor de cada comparación.",
-  "pagina_reporte": 155,
+  "titulo": "Tres lecturas del estado del mapa ZZ completo: valores esperados ⟨Zᵢ⟩ con perceptrón (C4), kernel de fidelidad y kernel proyectado.",
+  "pagina_reporte": 146,
   "paginas_pdf": [
-   155
+   146
   ],
   "archivos": [
    "Cuadro_24.png"
   ],
   "multipagina": false,
-  "orden_deck": 21,
+  "orden_deck": 17,
   "diapositivas": [
-   "Cuadro_24_1.png",
-   "Cuadro_24_2.png"
+   "Tabla_24_1.png"
   ],
-  "n_diapositivas": 2
+  "n_diapositivas": 1
  },
  {
   "numero": 25,
-  "titulo": "Síntesis de resultados y evidencia empírica por objetivo específico.",
-  "pagina_reporte": 157,
+  "titulo": "Diferencia de AUC entre el kernel cuántico y el mejor clasificador clásico al pasar de las etiquetas diagnósticas (α = 0) al etiquetado diseñado (α = 1) (experimento X11).",
+  "pagina_reporte": 147,
   "paginas_pdf": [
-   157
+   147
   ],
   "archivos": [
    "Cuadro_25.png"
   ],
   "multipagina": false,
-  "orden_deck": 22,
+  "orden_deck": 18,
   "diapositivas": [
-   "Cuadro_25_1.png",
-   "Cuadro_25_2.png"
+   "Tabla_25_1.png"
   ],
-  "n_diapositivas": 2
+  "n_diapositivas": 1
  },
  {
   "numero": 26,
-  "titulo": "Resumen del preprocesamiento, alineación de máscaras y control de calidad (Módulo 2).",
-  "pagina_reporte": 192,
+  "titulo": "Correlación de Spearman entre el orden de separabilidad y el de clasificación de las cinco condiciones (M8).",
+  "pagina_reporte": 148,
   "paginas_pdf": [
-   192
+   148
   ],
   "archivos": [
    "Cuadro_26.png"
   ],
   "multipagina": false,
-  "orden_deck": 23,
+  "orden_deck": 19,
   "diapositivas": [
-   "Cuadro_26_1.png"
+   "Tabla_26_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 27,
-  "titulo": "Conjunto completo de características radiómicas seleccionadas por subconjunto (Módulo 4).",
-  "pagina_reporte": 193,
+  "titulo": "Resumen de resultados por condición: separabilidad (M6), clasificación (M7 y X4) y tiempo de transformación (M5).",
+  "pagina_reporte": 158,
   "paginas_pdf": [
-   193
+   158
   ],
   "archivos": [
    "Cuadro_27.png"
   ],
   "multipagina": false,
-  "orden_deck": 24,
+  "orden_deck": 20,
   "diapositivas": [
-   "Cuadro_27_1.png"
+   "Tabla_27_1.png",
+   "Tabla_27_2.png"
   ],
-  "n_diapositivas": 1
+  "n_diapositivas": 2
  },
  {
   "numero": 28,
-  "titulo": "Características radiómicas descartadas por restricción de redundancia (Módulo 4).",
-  "pagina_reporte": 194,
+  "titulo": "Mapa de las comparaciones del trabajo. AUC-ROC en el conjunto de prueba salvo que se indique validación cruzada (VC); masas / calcificaciones. En negritas, el mejor valor de cada comparación.",
+  "pagina_reporte": 159,
   "paginas_pdf": [
-   194
+   159
   ],
   "archivos": [
    "Cuadro_28.png"
   ],
   "multipagina": false,
-  "orden_deck": 25,
+  "orden_deck": 21,
   "diapositivas": [
-   "Cuadro_28_1.png"
+   "Tabla_28_1.png",
+   "Tabla_28_2.png"
   ],
-  "n_diapositivas": 1
+  "n_diapositivas": 2
  },
  {
   "numero": 29,
-  "titulo": "Balance de lesiones, pacientes y proporción de malignidad por fold (Módulo 4).",
-  "pagina_reporte": 195,
+  "titulo": "Síntesis de resultados y evidencia empírica por objetivo específico.",
+  "pagina_reporte": 161,
   "paginas_pdf": [
-   195
+   161
   ],
   "archivos": [
    "Cuadro_29.png"
   ],
   "multipagina": false,
-  "orden_deck": 26,
+  "orden_deck": 22,
   "diapositivas": [
-   "Cuadro_29_1.png"
+   "Tabla_29_1.png",
+   "Tabla_29_2.png"
   ],
-  "n_diapositivas": 1
+  "n_diapositivas": 2
  },
  {
   "numero": 30,
-  "titulo": "Costes computacionales de evaluación de kernels cuánticos (Módulo 5).",
-  "pagina_reporte": 195,
+  "titulo": "Resumen del preprocesamiento, alineación de máscaras y control de calidad (Módulo 2).",
+  "pagina_reporte": 196,
   "paginas_pdf": [
-   195
+   196
   ],
   "archivos": [
    "Cuadro_30.png"
   ],
   "multipagina": false,
-  "orden_deck": 27,
+  "orden_deck": 23,
   "diapositivas": [
-   "Cuadro_30_1.png"
+   "Tabla_30_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 31,
-  "titulo": "Escalamiento computacional con el número de qubits en simulación por vector de estado (OE-6).",
-  "pagina_reporte": 196,
-  "paginas_pdf": [
-   196
-  ],
-  "archivos": [
-   "Cuadro_31.png"
-  ],
-  "multipagina": false,
-  "orden_deck": 28,
-  "diapositivas": [
-   "Cuadro_31_1.png"
-  ],
-  "n_diapositivas": 1
- },
- {
-  "numero": 32,
-  "titulo": "Coste computacional del cálculo de gradientes variacionales (Experimento X8).",
-  "pagina_reporte": 196,
-  "paginas_pdf": [
-   196
-  ],
-  "archivos": [
-   "Cuadro_32.png"
-  ],
-  "multipagina": false,
-  "orden_deck": 29,
-  "diapositivas": [
-   "Cuadro_32_1.png"
-  ],
-  "n_diapositivas": 1
- },
- {
-  "numero": 33,
-  "titulo": "Resumen de la suite de verificaciones automáticas de consistencia y correctitud.",
+  "titulo": "Conjunto completo de características radiómicas seleccionadas por subconjunto (Módulo 4).",
   "pagina_reporte": 197,
   "paginas_pdf": [
    197
   ],
   "archivos": [
-   "Cuadro_33.png"
+   "Cuadro_31.png"
   ],
   "multipagina": false,
-  "orden_deck": 30,
+  "orden_deck": 24,
   "diapositivas": [
-   "Cuadro_33_1.png"
+   "Tabla_31_1.png"
   ],
   "n_diapositivas": 1
  },
  {
-  "numero": 34,
-  "titulo": "Auditoría metodológica independiente de consistencia, datos y modelos (Experimento X5).",
+  "numero": 32,
+  "titulo": "Características radiómicas descartadas por restricción de redundancia (Módulo 4).",
   "pagina_reporte": 198,
   "paginas_pdf": [
    198
   ],
   "archivos": [
+   "Cuadro_32.png"
+  ],
+  "multipagina": false,
+  "orden_deck": 25,
+  "diapositivas": [
+   "Tabla_32_1.png"
+  ],
+  "n_diapositivas": 1
+ },
+ {
+  "numero": 33,
+  "titulo": "Balance de lesiones, pacientes y proporción de malignidad por fold (Módulo 4).",
+  "pagina_reporte": 199,
+  "paginas_pdf": [
+   199
+  ],
+  "archivos": [
+   "Cuadro_33.png"
+  ],
+  "multipagina": false,
+  "orden_deck": 26,
+  "diapositivas": [
+   "Tabla_33_1.png"
+  ],
+  "n_diapositivas": 1
+ },
+ {
+  "numero": 34,
+  "titulo": "Costes computacionales de evaluación de kernels cuánticos (Módulo 5).",
+  "pagina_reporte": 199,
+  "paginas_pdf": [
+   199
+  ],
+  "archivos": [
    "Cuadro_34.png"
   ],
   "multipagina": false,
-  "orden_deck": 31,
+  "orden_deck": 27,
   "diapositivas": [
-   "Cuadro_34_1.png",
-   "Cuadro_34_2.png"
+   "Tabla_34_1.png"
   ],
-  "n_diapositivas": 2
+  "n_diapositivas": 1
  },
  {
   "numero": 35,
-  "titulo": "Versiones de los paquetes de software fundamentales en los entornos de ejecución.",
-  "pagina_reporte": 211,
+  "titulo": "Escalamiento computacional con el número de qubits en simulación por vector de estado (OE-6).",
+  "pagina_reporte": 200,
   "paginas_pdf": [
-   211
+   200
   ],
   "archivos": [
    "Cuadro_35.png"
   ],
   "multipagina": false,
-  "orden_deck": 35,
+  "orden_deck": 28,
   "diapositivas": [
-   "Cuadro_35_1.png"
+   "Tabla_35_1.png"
   ],
   "n_diapositivas": 1
  },
  {
   "numero": 36,
-  "titulo": "Índice cronológico de decisiones metodológicas documentadas en la bitácora.",
-  "pagina_reporte": 213,
+  "titulo": "Coste computacional del cálculo de gradientes variacionales (Experimento X8).",
+  "pagina_reporte": 200,
   "paginas_pdf": [
-   213,
-   214,
+   200
+  ],
+  "archivos": [
+   "Cuadro_36.png"
+  ],
+  "multipagina": false,
+  "orden_deck": 29,
+  "diapositivas": [
+   "Tabla_36_1.png"
+  ],
+  "n_diapositivas": 1
+ },
+ {
+  "numero": 37,
+  "titulo": "Resumen de la suite de verificaciones automáticas de consistencia y correctitud.",
+  "pagina_reporte": 201,
+  "paginas_pdf": [
+   201
+  ],
+  "archivos": [
+   "Cuadro_37.png"
+  ],
+  "multipagina": false,
+  "orden_deck": 30,
+  "diapositivas": [
+   "Tabla_37_1.png"
+  ],
+  "n_diapositivas": 1
+ },
+ {
+  "numero": 38,
+  "titulo": "Auditoría metodológica independiente de consistencia, datos y modelos (Experimento X5).",
+  "pagina_reporte": 202,
+  "paginas_pdf": [
+   202
+  ],
+  "archivos": [
+   "Cuadro_38.png"
+  ],
+  "multipagina": false,
+  "orden_deck": 31,
+  "diapositivas": [
+   "Tabla_38_1.png",
+   "Tabla_38_2.png"
+  ],
+  "n_diapositivas": 2
+ },
+ {
+  "numero": 39,
+  "titulo": "Versiones de los paquetes de software fundamentales en los entornos de ejecución.",
+  "pagina_reporte": 215,
+  "paginas_pdf": [
    215
   ],
   "archivos": [
-   "Cuadro_36_a.png",
-   "Cuadro_36_b.png",
-   "Cuadro_36_c.png"
+   "Cuadro_39.png"
+  ],
+  "multipagina": false,
+  "orden_deck": 35,
+  "diapositivas": [
+   "Tabla_39_1.png"
+  ],
+  "n_diapositivas": 1
+ },
+ {
+  "numero": 40,
+  "titulo": "Índice cronológico de decisiones metodológicas documentadas en la bitácora.",
+  "pagina_reporte": 217,
+  "paginas_pdf": [
+   217,
+   218,
+   219,
+   220
+  ],
+  "archivos": [
+   "Cuadro_40_a.png",
+   "Cuadro_40_b.png",
+   "Cuadro_40_c.png",
+   "Cuadro_40_d.png"
   ],
   "multipagina": true,
   "orden_deck": 36,
   "diapositivas": [
-   "Cuadro_36_1.png",
-   "Cuadro_36_2.png",
-   "Cuadro_36_3.png",
-   "Cuadro_36_4.png",
-   "Cuadro_36_5.png",
-   "Cuadro_36_6.png"
+   "Tabla_40_1.png",
+   "Tabla_40_2.png",
+   "Tabla_40_3.png",
+   "Tabla_40_4.png",
+   "Tabla_40_5.png",
+   "Tabla_40_6.png",
+   "Tabla_40_7.png"
   ],
-  "n_diapositivas": 6
+  "n_diapositivas": 7
  }
 ]

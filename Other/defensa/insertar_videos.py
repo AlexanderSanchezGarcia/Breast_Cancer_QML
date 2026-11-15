@@ -32,7 +32,10 @@ FUENTES = Path(__file__).resolve().parent / 'fuentes' / 'fuentes_incrustadas.css
 FIGURAS = Path(__file__).resolve().parent / 'figuras_anexos'
 CUADROS = Path(__file__).resolve().parent / 'tablas_anexos' / 'deck'
 # Palabra clave del texto alternativo → clip
+# Clips cuyo primer fotograma está casi vacío: hasta reproducirlos se ve la imagen fija de debajo
+CLIPS_CON_POSTER = {'entrelazar.mp4'}
 MAPA = [
+    ('entrelazamiento', 'entrelazar.mp4'),      # ronda 12, diapositiva 15 (va primero: su texto dice «esfera»)
     ('proceso', 'mapa_trabajo.mp4'),
     ('esfera de Bloch', 'qubit_bloch.mp4'),
     ('dos lecturas', 'dos_lecturas.mp4'),
@@ -67,6 +70,13 @@ background:#00002E;color:#fff;font-family:Inter,sans-serif;font-size:15px;font-w
 box-shadow:0 4px 14px rgba(0,0,46,.22);pointer-events:none;opacity:0;transition:opacity .15s}
 .tt-indicador[data-on]{opacity:1}
 @media print{.tt-indicador{display:none!important}}
+.tt-seccion{position:absolute;left:28px;top:20px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+padding:5px 12px;border-radius:999px;background:rgba(243,244,251,.9);border:1px solid #DCDFEE;color:#505468!important;
+-webkit-text-fill-color:#505468;font-family:Inter,sans-serif;font-size:14px;font-weight:500;line-height:1.2;
+text-decoration:none;opacity:.75}
+.tt-seccion:hover{opacity:1;color:#00002E!important;-webkit-text-fill-color:#00002E;border-color:#2D4DF2}
+@media print{.tt-seccion{display:none!important}}
+.tt-poster:not([data-tt-visto="1"]){opacity:0}
 </style>"""
 
 JS = r"""<script id="tt-videos-js">
@@ -146,7 +156,7 @@ JS_NAV_PLANTILLA = r"""<script id="tt-nav-js">
   }
   function irA(id){
     if(!id) return;
-    var h = '#' + id;
+    var h = '#' + id + 'f';
     if(window.location.hash === h){
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     } else {
@@ -245,9 +255,13 @@ def main(entrada, salida):
         clip = next((c for clave, c in MAPA if clave in alt), None)
         if clip is None:
             return img
+        if not (CLIPS / clip).exists():
+            print('Aviso: falta el clip', clip, '(se deja la imagen fija)')
+            return img
         datos = base64.b64encode((CLIPS / clip).read_bytes()).decode()
         usados.append(clip)
-        video = (f'<video class="tt-video" muted playsinline preload="auto" '
+        clase = 'tt-video tt-poster' if clip in CLIPS_CON_POSTER else 'tt-video'
+        video = (f'<video class="{clase}" muted playsinline preload="auto" '
                  f'src="data:video/mp4;base64,{datos}"></video>')
         return img + video
 
@@ -255,10 +269,13 @@ def main(entrada, salida):
     faltan = [c for _, c in MAPA if c not in usados]
     if faltan:
         print('Aviso: no se encontró imagen para', faltan)
+    s, marcos = insertar_clips_en_marcos(s)       # antes que las figuras: un marco con nombre de clip es para el clip
     s, figuras = insertar_figuras(s)
     s, circulos = insertar_circulos(s)
     s, ajustes = aplicar_ajustes(s)
     s, nav = insertar_navegacion(s)
+    s, agenda = insertar_agenda_y_secciones(s)
+    s, salto = parchar_salto_final(s)
     s = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">\s*', '', s)
     fuentes = '<style id="tt-fuentes">' + FUENTES.read_text(encoding='utf-8') + '</style>'
     s = s.replace('</head>', fuentes + CSS + '</head>', 1)
@@ -272,13 +289,17 @@ def main(entrada, salida):
     print(f'Navegación: entradas enlazadas por índice={nav["enlazadas"]}, '
           f'anexos con botón={nav["con_boton"]}, '
           f'anexos sin índice de su grupo={len(nav["sin_indice"])}')
+    print(f'Clips en marcos de anexo: {marcos}')
+    print(f'Agenda: {agenda["enlaces"]} bloques enlazados; botón de sección en {agenda["botones"]} diapositivas; '
+          f'secciones {agenda["inicio"]}')
+    print('Salto a la diapositiva completa (#Nf): ' + ('activado' if salto else 'NO activado (cambió el motor del deck)'))
     print(f'{salida}: {Path(salida).stat().st_size / 1e6:.1f} MB')
 
 
 def grupo_de_anexo(label):
     if label.startswith('Figura '):
         return 'figuras'
-    if label.startswith('Cuadro '):
+    if label.startswith('Cuadro ') or label.startswith('Tabla '):
         return 'tablas'
     return 'respuestas'
 
@@ -369,7 +390,7 @@ def insertar_navegacion(s):
 
             for idx, dest_id in reversed(a_enlazar):
                 b = bloques[idx]
-                enlace = f'<a class="tt-enlace" href="#{dest_id}">{b.group(2)}</a>'
+                enlace = f'<a class="tt-enlace" href="#{dest_id}f">{b.group(2)}</a>'
                 sec = sec[:b.start(2)] + enlace + sec[b.end(2):]
 
             fichas = []
@@ -387,7 +408,7 @@ def insertar_navegacion(s):
         if sid in diap_anexo:
             num, grp = diap_anexo[sid]
             if grp in indices:
-                boton = f'<a class="tt-volver" href="#{indices[grp]}">\u21a9 Índice</a>'
+                boton = f'<a class="tt-volver" href="#{indices[grp]}f">\u21a9 Índice</a>'
                 cierre = '</div></div></div></section>'
                 assert sec.endswith(cierre)
                 sec = sec[:-len(cierre)] + boton + cierre
@@ -486,7 +507,8 @@ def insertar_figuras(s):
     archivos = {f.name.split('_')[1]: f for f in FIGURAS.glob('Fig_*.png')}
     # Cuadros del reporte (anexos 87-122): tablas_anexos/deck/Cuadro_C_k.png, de partir_cuadros.py.
     # Clave «C» o «C-k»; la diapositiva dice «Cuadro C · título» o «Cuadro C · título (parte k de n)».
-    for f in CUADROS.glob('Cuadro_*.png'):
+    # Desde la ronda 12 los recortes se llaman Tabla_N_k.png (numeración nueva del reporte); se aceptan los viejos.
+    for f in sorted(CUADROS.glob('Cuadro_*.png')) + sorted(CUADROS.glob('Tabla_*.png')):
         _, c, k = f.stem.split('_')
         archivos[f'C{c}-{k}'] = f
     usadas = []
@@ -494,7 +516,7 @@ def insertar_figuras(s):
     def seccion(m):
         sec = m.group(0)
         lab = re.search(r'data-label="Figura ([0-9A-Z.]+) ·', sec)
-        cua = re.search(r'data-label="Cuadro (\d+) ·([^"]*)"', sec)
+        cua = re.search(r'data-label="(?:Cuadro|Tabla) (\d+) ·([^"]*)"', sec)
         if not lab and not cua:
             return sec
         parte = None
@@ -513,7 +535,7 @@ def insertar_figuras(s):
         datos = base64.b64encode(archivos[num].read_bytes()).decode()
         if num.startswith('C') and '-' in num:
             c, k = num[1:].split('-')
-            alt = f'Cuadro del reporte {c}' + (f', parte {k}' if parte else '')
+            alt = f'Tabla del reporte {c}' + (f', parte {k}' if parte else '')
         else:
             alt = f'Figura del reporte {num}'
         img = (f'<img alt="{alt}" src="data:image/png;base64,{datos}" '
@@ -526,6 +548,149 @@ def insertar_figuras(s):
     if faltan:
         print('Aviso: figuras o cuadros sin diapositiva:', faltan)
     return s, usadas
+
+
+# --- Ronda 12 --------------------------------------------------------------------------------------------------
+
+REVISION = Path(__file__).resolve().parent / 'manim' / 'revision'
+# Título de anexo → clip, para cuando el marco no trae data-img-path
+CLIP_POR_TITULO = [
+    ('La capa fija y la medición', 'lectura_z'),
+    ('Qué compara el kernel proyectado', 'lectura_proyectada'),
+]
+CIERRE = '</div></div></div></section>'
+
+
+def insertar_clips_en_marcos(s):
+    """Llena los marcos vacíos <div data-img-path="NOMBRE.png"> cuyo NOMBRE es un clip de manim/clips/:
+    imagen fija (último fotograma, para el PDF) y encima el video, con el mismo control que los demás."""
+    usados = []
+
+    def marco(m):
+        nombre = Path(m.group(1)).stem
+        clip = CLIPS / f'{nombre}.mp4'
+        if not clip.exists():
+            return m.group(0)
+        poster = REVISION / f'{nombre}_final.png'
+        img = ''
+        if poster.exists():
+            img = (f'<img alt="Fotograma final de la animación {nombre}" src="data:image/png;base64,'
+                   f'{base64.b64encode(poster.read_bytes()).decode()}" '
+                   f'style="display:block;width:100%;height:100%;object-fit:contain">')
+        video = (f'<video class="tt-video tt-poster" muted playsinline preload="auto" '
+                 f'src="data:video/mp4;base64,{base64.b64encode(clip.read_bytes()).decode()}"></video>')
+        usados.append(nombre)
+        return (m.group(0)[:-len('</div>')] + '<div style="position:relative;width:100%;height:100%">'
+                + img + video + '</div></div>')
+
+    s = re.sub(r'<div data-img-path="([^"]+\.png)"[^>]*></div>', marco, s)
+
+    # Respaldo (ronda 12): Claude Design dejó el marco como un recuadro vacío sin data-img-path. Para estas
+    # diapositivas, identificadas por su título, se usa el primer recuadro vacío de al menos 400 px de alto.
+    def por_titulo(m):
+        sec = m.group(0)
+        lab = html.unescape((re.search(r'\bdata-label="([^"]*)"', sec) or [None, ''])[1])
+        nombre = next((c for t, c in CLIP_POR_TITULO if lab.startswith(t)), None)
+        if nombre is None or nombre in usados or not (CLIPS / f'{nombre}.mp4').exists():
+            return sec
+        for v in re.finditer(r'<div data-node-path="[^"]*" style="([^"]*)"></div>', sec):
+            alto = re.search(r'(?<![-\w])height:\s*(\d+)px', v.group(1))
+            if alto and int(alto.group(1)) >= 400:
+                estilo = v.group(1)
+                relleno = marco(re.match(r'<div data-img-path="([^"]+\.png)"[^>]*></div>',
+                                         f'<div data-img-path="{nombre}.png"></div>'))
+                relleno = relleno.replace('<div data-img-path="' + nombre + '.png">', f'<div style="{estilo}">', 1)
+                return sec[:v.start()] + relleno + sec[v.end():]
+        print('Aviso: no se encontró un recuadro vacío para el clip', nombre)
+        return sec
+
+    s = re.sub(r'<section class="deck-slide".*?</section>', por_titulo, s, flags=re.S)
+    return s, usados
+
+
+def insertar_agenda_y_secciones(s):
+    """Enlaza los seis bloques de la agenda con la primera diapositiva de su sección y añade, arriba a la
+    izquierda de cada diapositiva principal, un botón discreto con su sección que regresa a la agenda."""
+    secciones = list(re.finditer(r'<section class="deck-slide".*?</section>', s, flags=re.S))
+    info = []
+    id_agenda = None
+    for m in secciones:
+        sec = m.group(0)
+        sid = re.search(r'\bid="([^"]+)"', sec).group(1)
+        label = (re.search(r'\bdata-label="([^"]*)"', sec) or [None, ''])[1]
+        if label in ETIQUETAS_INDICE:
+            break                                   # la parte principal termina antes de los índices
+        if label == 'Agenda':
+            id_agenda = sid
+        bloques = re.findall(r'<div data-text-path="[^"]*"[^>]*>(.*?)</div>', sec, flags=re.S)
+        primero = html.unescape(re.sub(r'<[^>]+>', '', bloques[0])).strip() if bloques else ''
+        km = re.match(r'^(0[1-6])\s*·\s*(.+)$', primero)
+        info.append((sid, label, (km.group(1), km.group(2).strip()) if km else None))
+    inicio = {}
+    for sid, _, k in info:
+        if k and k[0] not in inicio:
+            inicio[k[0]] = sid
+    if id_agenda is None:
+        print('Aviso: no hay diapositiva «Agenda»; no se añaden enlaces ni botones de sección')
+        return s, {'enlaces': 0, 'botones': 0, 'inicio': inicio}
+    principales = {sid: k for sid, _, k in info}
+    cuenta = {'enlaces': 0, 'botones': 0}
+
+    def procesar(m):
+        sec = m.group(0)
+        sid = re.search(r'\bid="([^"]+)"', sec).group(1)
+        if sid == id_agenda:
+            bloques = list(re.finditer(r'(<div data-text-path="[^"]*"[^>]*>)(.*?)(</div>)', sec, flags=re.S))
+            textos = [html.unescape(re.sub(r'<[^>]+>', '', b.group(2))).strip() for b in bloques]
+            enlazar = []
+            for i, t in enumerate(textos):
+                if re.fullmatch(r'0[1-6]', t) and t in inicio:
+                    for j in range(i, min(i + 3, len(bloques))):   # número, nombre y descripción
+                        if j > i and re.fullmatch(r'0[1-6]', textos[j]):
+                            break
+                        enlazar.append((j, inicio[t]))
+                    cuenta['enlaces'] += 1
+            for j, dest in reversed(enlazar):
+                b = bloques[j]
+                sec = sec[:b.start(2)] + f'<a class="tt-enlace" href="#{dest}f">{b.group(2)}</a>' + sec[b.end(2):]
+            return sec
+        k = principales.get(sid)
+        if k and sec.endswith(CIERRE):
+            boton = (f'<a class="tt-seccion" href="#{id_agenda}f" title="Volver a la agenda">'
+                     f'\u21a9 {k[0]} · {html.escape(k[1])}</a>')
+            sec = sec[:-len(CIERRE)] + boton + CIERRE
+            cuenta['botones'] += 1
+        return sec
+
+    s = re.sub(r'<section class="deck-slide".*?</section>', procesar, s, flags=re.S)
+    cuenta['inicio'] = inicio
+    return s, cuenta
+
+
+# El motor del deck navega con #N (siempre al paso 0). Se añade #Nf: ir a la diapositiva N ya completa, con su
+# último paso, para la ronda de preguntas. Usa las funciones internas del motor (j, M, g, a, f); si el código del
+# motor cambió, no se toca y se avisa.
+_HASH_ORIGINAL = ('window.addEventListener("hashchange",function(){var de=/^#(\\d+)$/.exec(window.location.hash);'
+                  'if(de!==null&&Number(de[1])-1!==u.index)ae(Number(de[1])-1)});')
+_HASH_NUEVO = ('window.addEventListener("hashchange",function(){var df=/^#(\\d+)f$/.exec(window.location.hash);'
+               'if(df!==null){var ix=Math.max(0,Math.min(a-1,Number(df[1])-1));'
+               'if(f){if(g!==null)g.cleanup();j({index:ix,step:M(ix)},{});}else{P(ix);}return}'
+               'var de=/^#(\\d+)$/.exec(window.location.hash);'
+               'if(de!==null&&Number(de[1])-1!==u.index)ae(Number(de[1])-1)});')
+
+
+_CARGA_ORIGINAL = 'var he=/^#(\\d+)$/.exec(window.location.hash)'
+_CARGA_NUEVA = 'var he=/^#(\\d+)f?$/.exec(window.location.hash)'   # al abrir con #Nf, al menos llega a la diapositiva N
+
+
+def parchar_salto_final(s):
+    if s.count(_HASH_ORIGINAL) != 1:
+        print('Aviso: no se encontró el manejador de #N del motor del deck; los enlaces #Nf irán al paso 0')
+        return s, False
+    s = s.replace(_HASH_ORIGINAL, _HASH_NUEVO)
+    if s.count(_CARGA_ORIGINAL) == 1:
+        s = s.replace(_CARGA_ORIGINAL, _CARGA_NUEVA)
+    return s, True
 
 
 if __name__ == '__main__':

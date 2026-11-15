@@ -123,7 +123,7 @@ def main():
             trozos += cortar(img, page, lambda: ET.compute_crop_rect(page, e['numero'], parte > 0))
         e['diapositivas'] = []
         for k, t in enumerate(trozos, 1):
-            nombre = f"Cuadro_{e['numero']}_{k}.png"
+            nombre = f"Tabla_{e['numero']}_{k}.png"
             t = np.ascontiguousarray(t)
             fitz.Pixmap(fitz.csRGB, t.shape[1], t.shape[0], t.tobytes(), False).save(str(SALIDA / nombre))
             e['diapositivas'].append(nombre)

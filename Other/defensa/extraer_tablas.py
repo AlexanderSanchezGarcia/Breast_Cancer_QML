@@ -18,6 +18,8 @@ OUT_DIR = REPO_ROOT / "Other" / "defensa" / "tablas_anexos"
 REV_DIR = OUT_DIR / "revision"
 
 DPI = 200
+# Ronda 12: el reporte corregido tiene 40 tablas («Tabla N»); antes 36 («Cuadro N»).
+N_TABLAS = 40
 MARGIN_PT = 10.0
 TEXTBOX_X0 = 85.0
 TEXTBOX_X1 = 555.3
@@ -118,9 +120,9 @@ def is_page_number_line(line: dict, page_rect: fitz.Rect) -> bool:
 def build_table_page_Index(doc: fitz.Document) -> dict[int, list[int]]:
     """Recorre el PDF una sola vez y devuelve {numero_cuadro: [paginas_pdf_1based]}."""
     start_pages: dict[int, int] = {}
-    cont_pages: dict[int, list[int]] = {n: [] for n in range(1, 37)}
+    cont_pages: dict[int, list[int]] = {n: [] for n in range(1, N_TABLAS + 1)}
 
-    cap_re = re.compile(r"^Cuadro\s+(\d+)\s*:")
+    cap_re = re.compile(r"^(?:Cuadro|Tabla)\s+(\d+)\s*:")
     cont_re = re.compile(
         r"^(?:Cuadro|Tabla)\s+(\d+)\s*[–-]\s*continuaci[oó]n", re.IGNORECASE
     )
@@ -133,16 +135,16 @@ def build_table_page_Index(doc: fitz.Document) -> dict[int, list[int]]:
             m_cap = cap_re.match(l["text"])
             if m_cap:
                 n = int(m_cap.group(1))
-                if 1 <= n <= 36 and n not in start_pages:
+                if 1 <= n <= N_TABLAS and n not in start_pages:
                     start_pages[n] = pno + 1
             m_cont = cont_re.match(l["text"])
             if m_cont:
                 n = int(m_cont.group(1))
-                if 1 <= n <= 36 and (pno + 1) not in cont_pages[n]:
+                if 1 <= n <= N_TABLAS and (pno + 1) not in cont_pages[n]:
                     cont_pages[n].append(pno + 1)
 
     result = {}
-    for n in range(1, 37):
+    for n in range(1, N_TABLAS + 1):
         if n not in start_pages:
             raise RuntimeError(f"No se encontró el pie 'Cuadro {n}:' en el PDF.")
         result[n] = [start_pages[n]] + sorted(cont_pages[n])
@@ -156,7 +158,7 @@ def compute_crop_rect(page: fitz.Page, num: int, is_continuation: bool) -> fitz.
     """
     lines = get_page_lines(page)
     if not is_continuation:
-        header_re = re.compile(rf"^Cuadro\s+{num}\s*:")
+        header_re = re.compile(rf"^(?:Cuadro|Tabla)\s+{num}\s*:")
     else:
         header_re = re.compile(
             rf"^(?:Cuadro|Tabla)\s+{num}\s*[–-]\s*continuaci[oó]n", re.IGNORECASE
@@ -173,7 +175,7 @@ def compute_crop_rect(page: fitz.Page, num: int, is_continuation: bool) -> fitz.
         )
 
     any_cap_re = re.compile(
-        r"^(?:Cuadro\s+\d+\s*:|(?:Cuadro|Tabla)\s+\d+\s*[–-]\s*continuaci[oó]n)",
+        r"^(?:(?:Cuadro|Tabla)\s+\d+\s*:|(?:Cuadro|Tabla)\s+\d+\s*[–-]\s*continuaci[oó]n)",
         re.IGNORECASE,
     )
     next_cap_y = 9999.0
@@ -363,11 +365,13 @@ def main():
     REV_DIR.mkdir(parents=True, exist_ok=True)
 
     lot_entries = parse_lot(LOT_PATH)
-    if len(lot_entries) != 36:
-        raise RuntimeError(f"Se esperaban 36 entradas en .lot y se hallaron {len(lot_entries)}")
+    if len(lot_entries) != N_TABLAS:
+        raise RuntimeError(f"Se esperaban {N_TABLAS} entradas en .lot y se hallaron {len(lot_entries)}")
 
     # Orden en el deck: 1..5 y 9..34 primero (1..31), luego 6, 7, 8, 35, 36 (32..36)
-    deck_sequence = [1, 2, 3, 4, 5] + list(range(9, 35)) + [6, 7, 8, 35, 36]
+    # Ronda 12: misma secuencia con la numeración nueva (Cuadro 11-13 -> Tabla 12-14; 14-36 -> 18-40) y las
+    # tablas nuevas 11, 15, 16 y 17 al final (anexos 127, 129, 130 y 131).
+    deck_sequence = [1, 2, 3, 4, 5, 9, 10, 12, 13, 14] + list(range(18, 39)) + [6, 7, 8, 39, 40] + [11, 15, 16, 17]
     orden_deck_map = {num: idx + 1 for idx, num in enumerate(deck_sequence)}
 
     doc = fitz.open(PDF_PATH)
@@ -377,7 +381,7 @@ def main():
     all_crops_for_sheets = []
     verification_rows = []
 
-    for num in range(1, 37):
+    for num in range(1, N_TABLAS + 1):
         lot_info = lot_entries[num]
         pdf_pages = page_index[num]
         multipage = len(pdf_pages) > 1
@@ -407,7 +411,7 @@ def main():
 
             clip_text = page.get_text("text", clip=rect).strip()
             clip_flat = re.sub(r"\s+", " ", clip_text).strip()
-            starts_ok = clip_flat.startswith(f"Cuadro {num}:") if p_idx == 0 else True
+            starts_ok = clip_flat.startswith((f"Cuadro {num}:", f"Tabla {num}:")) if p_idx == 0 else True
 
             filenames.append(fname)
             all_crops_for_sheets.append(

@@ -1,6 +1,6 @@
 # Guion de la presentación · TT 2026-B039
 
-Presentación: martes 24 de noviembre de 2026, 16:00. Duración objetivo: **unos 19 minutos** de exposición, con margen dentro de los 20. Con todo el texto son 19:35; sin las frases ✂, unos 18:55.
+Presentación: martes 24 de noviembre de 2026, 16:00. Duración objetivo: **unos 18 minutos** de exposición, con margen dentro de los 20. Con todo el texto son 18:45; sin las frases ✂, unos 18:05. Desde la ronda 11, la medición en hardware ya no es una diapositiva principal: está en el Anexo 123.
 
 ## Cómo leer este guion
 
@@ -9,7 +9,7 @@ Presentación: martes 24 de noviembre de 2026, 16:00. Duración objetivo: **unos
 - **[▶ VIDEO]** = en las diapositivas con video, la primera flecha → reproduce el video; la siguiente avanza.
 - ✂ marca una frase que se puede omitir si se va tarde.
 - ① y ② son las dos partes de la pregunta; aparecen como insignias en las diapositivas de resultados.
-- Cada diapositiva tiene su tiempo y el acumulado, medidos sobre este texto a unas 130 palabras por minuto (total 19:35; sin las frases ✂, unos 18:55). Los **puntos de control** sirven para saber, durante el ensayo, si se va bien de tiempo. Si en el ensayo hablas más rápido o más lento, ajusta con las frases ✂, no acelerando.
+- Cada diapositiva tiene su tiempo y el acumulado, medidos sobre este texto a unas 130 palabras por minuto (total 18:45; sin las frases ✂, unos 18:05). Los **puntos de control** sirven para saber, durante el ensayo, si se va bien de tiempo. Si en el ensayo hablas más rápido o más lento, ajusta con las frases ✂, no acelerando.
 
 ## Antes de empezar
 
@@ -24,7 +24,7 @@ Presentación: martes 24 de noviembre de 2026, 16:00. Duración objetivo: **unos
 
 ### 1 · Portada · 0:20 (0:20)
 
-> Buenas tardes. Soy Miguel Alexander Sánchez García y presento el Trabajo Terminal 2026-B039, dirigido por el doctor Jesús Yaljá Montiel Pérez y la doctora Ana María Winfield Reyes. En los próximos minutos les mostraré qué pasa cuando se codifican características de mamografías en un circuito cuántico.
+> Buenas tardes. Soy Miguel Alexander Sánchez García y presento el Trabajo Terminal 2026-B039, dirigido por la doctora Ana María Winfield Reyes y el doctor Jesús Yaljá Montiel Pérez. En los próximos minutos les mostraré qué pasa cuando se codifican características de mamografías en un circuito cuántico.
 
 ### 2 · Detectar a tiempo cambia la supervivencia · 0:55 (1:15)
 
@@ -186,17 +186,7 @@ Presentación: martes 24 de noviembre de 2026, 16:00. Duración objetivo: **unos
 >
 > **[CLIC]** ✂ Además, cada qubit extra casi duplica el costo: un estado tarda 2.9 milisegundos con 12 qubits y 75 segundos con 28.
 
-### 21 · Medir en hardware sería el problema · 0:50 (18:05)
-
-> Una matriz de 200 lesiones son **19,900 circuitos**, y cada valor se estima como una encuesta: se repite el circuito 1,024 veces y se cuenta cuántas veces salen todos los qubits en cero. Son unos **20 millones** de ejecuciones.
->
-> **[▶ VIDEO]** Si el valor real es 0.002, se esperan unas dos respuestas «sí», y muchas veces no sale ninguna. Con C4, uno de cada cinco o seis pares se leería como cero; con C5, tres de cada cuatro. El kernel sería inmedible.
->
-> **[CLIC]** En cambio, los valores esperados sí toleran 1,024 disparos: el MLP queda a menos de **0.02** del AUC exacto.
-
-**Punto de control: 18:05.**
-
-### 22 · Los seis objetivos se cumplieron · 0:50 (18:55)
+### 21 · Los seis objetivos se cumplieron · 0:50 (18:05)
 
 > Respondo la pregunta. **Uno**: la codificación cuántica no aumentó la separabilidad; la redujo. **Dos**: y la diferencia se nota al clasificar. Los seis objetivos se cumplieron; el objetivo era medir, no ganar.
 >
@@ -210,7 +200,9 @@ Presentación: martes 24 de noviembre de 2026, 16:00. Duración objetivo: **unos
 >
 > **[CLIC]** Y como el método sí detecta la ventaja cuando existe, un resultado negativo, medido con rigor, es evidencia de viabilidad.
 
-### 23 · Lo que sigue · 0:35 (19:30)
+**Punto de control: 18:05.**
+
+### 22 · Lo que sigue · 0:35 (18:40)
 
 > Cada limitación abre una línea de trabajo.
 > **[CLIC]** En la codificación: mapas que no se concentren sin perder la interacción.
@@ -218,7 +210,7 @@ Presentación: martes 24 de noviembre de 2026, 16:00. Duración objetivo: **unos
 > **[CLIC]** En hardware: primero simular con el ruido de un dispositivo real y luego medir en uno; con 200 lesiones, una matriz de kernel exige 19,900 circuitos.
 > **[CLIC]** Y en datos: repetir el estudio con mamografía digital con escala física y validación externa.
 
-### 24 · Gracias · 0:05 (19:35)
+### 23 · Gracias · 0:05 (18:45)
 
 > Muchas gracias por su atención.
 
@@ -232,9 +224,9 @@ En orden, lo primero que se puede quitar:
 1. Las frases marcadas con ✂ (unos 40 s en total).
 2. En la 3, leer solo la fila de «Este trabajo» y el recuadro de Azevedo.
 3. En la 11, decir solo Davies-Bouldin y la frase final.
-4. En la 22, no leer las filas: decir la respuesta, avanzar los siete clics seguidos y cerrar con la última frase.
+4. En la 21, no leer las filas: decir la respuesta, avanzar los siete clics seguidos y cerrar con la última frase.
 
-Nunca recortar: la pregunta (4), la concentración (9), el 0 de 24 (15), la lectura (16), el control positivo (18) y la respuesta (22).
+Nunca recortar: la pregunta (4), la concentración (9), el 0 de 24 (15), la lectura (16), el control positivo (18) y la respuesta (21).
 
 ---
 
@@ -264,6 +256,7 @@ Si algo no se midió, decirlo: «Eso no lo medí; lo que sí medí es…».
 | ¿Por qué θ fijo? | Justicia: C2 y C3 no ven las etiquetas y un θ entrenado sí. Pregunta: se mide la codificación, no un modelo entrenado. Costo: por parameter-shift, 22.4 h a k = 8 y 2,689 h a k = 16 por condición. | **11** |
 | ¿Y si se entrenaba θ? | Lo medimos (X8): gana de 0.00 a 0.04 en prueba, sin significancia, y sigue debajo de C1. C4 y C5 son funciones de las mismas 12 características: no pueden saber más que ellas. | **12** |
 | ¿Por qué solo simulación? | La pregunta es si la codificación ayuda en condiciones ideales. El ruido solo empeora: si no hay ventaja sin ruido, no la habrá con ruido. Además, el kernel concentrado sería inmedible en hardware. | **7** |
+| ¿Funcionaría en un procesador cuántico real? | Los valores esperados sí: con 1,024 disparos el MLP queda a menos de 0.02 del AUC exacto. El kernel no: una matriz de 200 lesiones son 19,900 circuitos (unos 20 millones de ejecuciones), y por la concentración se leerían como cero uno de cada cinco o seis pares con C4 y tres de cada cuatro con C5. | **123** |
 | ¿Por qué 12 qubits? ¿Y con 8? | Por costo y para incluir varias familias de características. Con 8 baja la concentración, pero lo clásico sigue delante; la conclusión es la misma. | **15** |
 | ¿Por qué solo 200 lesiones en la separabilidad? | Por el costo del protocolo físico: 19,900 circuitos por matriz, contra 0.87–1.19 millones con todo el entrenamiento. Se comprobó en 20 submuestras y en todo el entrenamiento: el RBF va delante en el 100 %. | **20** |
 | ¿Hubo fuga de información? | No. Particiones por paciente (StratifiedGroupKFold), parada temprana con pacientes del entrenamiento, y el conjunto de prueba (704 lesiones) se usó una sola vez. | **23** |

@@ -108,3 +108,52 @@ Objetivo: que un jurado que no es del área entienda qué es una curva ROC y su 
 6. **Final:** las dos curvas, la diagonal «azar», los dos AUC uno bajo el otro y, junto a la curva de C4, «más cerca del azar» en `C4`. Los contadores del paso 3 se ocultan. `self.wait(2)`.
 
 **Verificación obligatoria** (incluye la salida en tu reporte): el punto final del trazo de cada curva debe ser (1, 1) y la curva trazada debe coincidir con `fpr`/`tpr` de `roc_prueba(...)`. Calcula en Python el área bajo tu curva trazada (`numpy.trapz` sobre los vértices que dibujaste) y compárala con `auc`: la diferencia debe ser menor que 0.005. Duración total de unos 18 a 22 s.
+
+---
+
+## Ronda 11 · Tres clips sobre la esfera de Bloch (datos reales del estado)
+
+Objetivo: que el jurado, y el propio autor, **entiendan qué hacen el mapa de características, el entrelazamiento y las lecturas**. La calidad de la animación importa: movimientos suaves y continuos, pocos textos y grandes, colores consistentes. **Cada punto que se mueve sigue su trayectoria física real** de `datos.py`: no inventes caminos, giros "bonitos" ni posiciones intermedias.
+
+**Reglas adicionales a las comunes:**
+- **Duración.** Estos tres clips pueden durar de 20 a 30 s (excepción a la regla 6).
+- **Datos.** Usa solo `datos.bloch_entrelazar(...)` y `datos.bloch_lectura()`. Lee primero sus *docstrings* completos en `datos.py`. Colores: `estilo.BENIGNA` y `estilo.MALIGNA` para las lesiones; `estilo.C4` y `estilo.C5` para los mapas; `estilo.TINTA` para la flecha destacada.
+- **Esfera.** Reutiliza (copiando y adaptando) el dibujo de la esfera de `escenas/qubit_bloch.py`: ecuador en trazo medio, meridianos tenues, polos «|0⟩» arriba y «|1⟩» abajo. Ejes x, y, z finos con su rótulo. Escala: el vector de Bloch (vx, vy, vz) de longitud 1 cae sobre la superficie; las coordenadas del punto son `centro + R·(vx, vy, vz)`.
+- **Movimiento a lo largo de una trayectoria real.** Para una trayectoria `T` de forma (n_lesiones, n_puntos, 3) y un parámetro continuo `s ∈ [0, n_puntos − 1]`:
+  ```python
+  def posicion(T, s):
+      i = min(int(np.floor(s)), T.shape[1] - 2); f = s - i
+      return (1 - f) * T[:, i] + f * T[:, i + 1]
+  ```
+  Anima `s` con `ValueTracker` y `always_redraw` o `add_updater`. Los puntos de 200 lesiones son `Dot` pequeños (radio ~0.04–0.05) proyectados con `self.camera.project_point`, o `Dot3D` si el rendimiento lo permite. Prefiere proyectar y dibujar en 2D (`add_fixed_in_frame_mobjects`) si el render 3D es lento.
+- **Lupa.** Si amplías algo, el factor va visible en un rótulo («ampliado ×10») y el factor es el mismo para todo lo que se ve ampliado.
+- **Evidencia.** Además de lo de la regla 9, el reporte debe incluir: (a) la lista de las funciones de `datos.py` que usaste para cada cifra y cada posición; (b) los fotogramas `revision/<nombre>_t1..t4.png` y `_final.png`.
+- **Reporte final** en `revision/<nombre>_reporte.md`.
+
+### 8 · `entrelazar` · El entrelazamiento lleva cada qubit al centro de la esfera (diapositiva 15)
+Dos esferas de Bloch lado a lado, del mismo tamaño: izquierda **«C4 · giro en Z»** (rótulo en `C4`), derecha **«C5 · giro en Y»** (rótulo en `C5`). Datos: `T4 = datos.bloch_entrelazar('C4')`, `T5 = datos.bloch_entrelazar('C5')` (trayectorias `'continua'`, 111 puntos; el punto 0 es antes de entrelazar y cada acoplamiento ocupa 10 puntos).
+1. **Antes de entrelazar** (~3 s). Aparecen las esferas y los 200 puntos en `continua[:, 0]` (todos sobre la superficie: en C4 sobre el ecuador, en C5 repartidos), coloreados por `etiquetas`. Una lesión destacada (`datos.bloch_lectura()['indice_a']`) lleva además una **flecha** en `TINTA` del centro a su punto, en las dos esferas. Rótulo inferior: «cada punto: el qubit 1 de una lesión · antes de entrelazar, longitud 1». Deja una copia muy tenue (opacidad ~0.12) de las posiciones iniciales como referencia, que se queda todo el clip.
+2. **Entrelazar** (~15 s). `s` va de 0 a 110: los puntos y la flecha siguen sus trayectorias reales. Los tres primeros acoplamientos van lentos (~1.8 s cada uno) y los otros ocho más rápidos (~1.1 s cada uno), con aceleración suave. Arriba, al centro, un contador «acoplamientos ZZ del qubit 1: k / 11», con k = número de acoplamientos completos (`int(s // fracciones)`). Debajo de cada esfera, «longitud media: L», con L = `longitud_media[k]` a 2 decimales, actualizado en cada acoplamiento completo.
+3. **Final** (~4 s). Bajo C4: «casi en el centro: el qubit, solo, ya no tiene dirección» (en `C4`). Bajo C5: «se queda lejos del centro» (en `C5`). Franja inferior: «Entrelazado con los otros 11 qubits, el estado de un qubit se vuelve casi completamente mezclado». `self.wait(2)`.
+
+Cifras visibles: solo `longitud_media` (inicial 1.00 y las de cada paso) y el contador k. Cámara fija para las dos esferas, que deje ver bien el ecuador (como en `qubit_bloch`).
+
+### 9 · `lectura_z` · La capa fija y la medición en Z (diapositiva 12)
+Datos: `L = datos.bloch_lectura()`: `capa_continua` (200, 131, 3), `capa_compuertas`, `etiquetas`, `indice_a`, `z1_a`, `disparos`, `disparos_ceros`, `z1_estimado`, `z1_media_*`. Izquierda, una esfera grande (qubit 1); derecha, un panel con un **eje vertical z ampliado** de −0.4 a 0.4, con marcas en −0.4, −0.2, 0, 0.2 y 0.4 y el rótulo «⟨Z₁⟩ (escala ampliada)».
+1. **Punto de partida** (~2 s). Los 200 puntos en `capa_continua[:, 0]`: forman una nube pequeña cerca del centro, porque es donde terminó el clip `entrelazar`. Rótulo: «tras el mapa de C4: casi en el centro».
+2. **La capa de parámetros fijos** (~6 s). `s` de 0 a 130, siguiendo las trayectorias reales, con un rótulo que dice qué compuerta actúa sobre el qubit 1 según el tramo (tramo m = puntos 1 + 10·m … 10·(m + 1); `capa_compuertas[m]`, donde 'r' es un giro R_Y y 'cx' una CNOT):
+   - tramo 0 (~1.5 s): «giro R_Y(θ₁)»; la nube gira sin cambiar de tamaño;
+   - tramos 1–10, todos juntos (~1 s): «CNOT entre los otros qubits: el qubit 1 no se mueve». Comprueba que en estos tramos el movimiento es cero;
+   - tramo 11 (~1.5 s): «CNOT con su vecino»; la nube cambia de forma;
+   - tramo 12 (~1.5 s): «giro R_Y(θ₁₃)».
+3. **Medir en Z = la sombra en el eje vertical** (~5 s). Desde cada punto, una línea punteada horizontal hasta el eje z de la esfera; los puntos se deslizan sobre ese eje y a la vez aparecen en el panel derecho como una tira de puntos sobre el eje ampliado, en z = coordenada z final (`capa_continua[:, -1, 2]`), con un pequeño desplazamiento horizontal aleatorio fijo (semilla 0) para que no se encimen. Separa benignas y malignas en dos columnas, una al lado de la otra. Marca la media de cada clase con un trazo corto (`z1_media_benignas`, `z1_media_malignas`). Rótulo: «los 12 números que recibe el clasificador salen así: uno por qubit». Rótulo pequeño: «las dos clases se enciman».
+4. **En un procesador real: disparos** (~6 s). La esfera vuelve a mostrar solo la lesión destacada (`indice_a`) con su flecha. Uno tras otro, puntos pequeños salen del centro hacia el polo «|0⟩» o «|1⟩» según `disparos` (1 = |0⟩, 0 = |1⟩): los primeros ~40 uno por uno y el resto acelerando hasta los 1,024. Contadores «|0⟩: n₀» y «|1⟩: n₁» que terminan en `disparos_ceros` y `1024 − disparos_ceros`. Al final: «⟨Z₁⟩ ≈ » `z1_estimado` (3 decimales) y, debajo, «exacto: » `z1_a` (3 decimales). Rótulo: «cada medición colapsa el qubit a |0⟩ o |1⟩».
+5. **Final.** El panel de la tira (paso 3) y los contadores (paso 4) visibles a la vez. `self.wait(2)`.
+
+### 10 · `lectura_proyectada` · Qué compara el kernel proyectado (anexo)
+Datos: `L = datos.bloch_lectura()`: `nube12` (200, 12, 3), `indice_a`, `indice_b`, `ra`, `rb`, `d2_qubit`, `d2_total`, `etiquetas`. Escena **2D**: doce esferas pequeñas dibujadas como círculos con su ecuador en elipse, en una cuadrícula de 2 × 6, rotuladas «q1» … «q12». Proyección ortográfica fija para todas: (vx, vy, vz) → (vy·0.9 − vx·0.45, vz·0.95 − vx·0.25) multiplicado por el radio del círculo.
+1. **Los 12 qubits de las 200 lesiones** (~3 s). En cada esfera, los 200 puntos de `nube12[:, k]`, pequeños y semitransparentes. Casi todos quedan en un manchón en el centro. Rótulo: «mapa de C4: los 12 qubits de las 200 lesiones · casi todo en el centro».
+2. **Dos lesiones, con lupa** (~4 s). La nube se atenúa (opacidad ~0.1). Se destacan la lesión A (benigna, `ra`) y la B (maligna, `rb`) en las 12 esferas, ampliadas **×10** (rótulo visible «ampliado ×10»), con un segmento entre A y B en cada esfera. Leyenda: «A · benigna» y «B · maligna».
+3. **La distancia que usa el kernel proyectado** (~5 s). Los segmentos se convierten en 12 barritas cuyo alto es `d2_qubit[k]` (con su propia escala), que se apilan en una sola barra con la etiqueta «d² = Σ distancias² = » `d2_total` (3 decimales). Rótulo: «kernel proyectado: el parecido entre A y B depende de esta distancia».
+4. **Contraste** (~3 s). Una tarjeta, en `CLASICO`: «el kernel de fidelidad compara los estados completos (4,096 fases), no estas flechas».
+5. **Final:** las 12 esferas con A y B, la barra apilada y la tarjeta. `self.wait(2)`.

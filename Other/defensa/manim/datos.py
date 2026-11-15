@@ -74,3 +74,52 @@ def roc_prueba(condicion):
     r = json.load(open(_DIR / 'roc_prueba_masas.json', encoding='utf-8'))[condicion]
     r.update({k: d[f'{condicion}_{k}'] for k in ('label', 'prob', 'fpr', 'tpr', 'umbral')})
     return r
+
+
+# --- Esfera de Bloch (clips «entrelazar», «lectura_proyectada» y «lectura_z»). Los genera preparar_datos_bloch.py,
+# --- que comprueba cada resultado contra X13 y contra los embeddings del M5.
+
+def _bloch():
+    return np.load(_DIR / 'bloch.npz'), json.load(open(_DIR / 'bloch.json', encoding='utf-8'))
+
+
+def bloch_entrelazar(mapa):
+    """Qubit 1 (característica x_01) de las 200 lesiones de masas del M6 mientras se aplican sus 11 acoplamientos ZZ.
+    mapa: 'C4' (giro en Z) o 'C5' (giro en Y).
+    'continua': array (200, 111, 3) con el vector de Bloch (x, y, z): el punto 0 es el estado tras la capa de un qubit
+      (estado producto, longitud 1) y cada acoplamiento ocupa 10 puntos consecutivos de su trayectoria real.
+    'pasos': array (200, 12, 3), solo los 12 momentos enteros (antes de acoplar y tras cada acoplamiento).
+    'longitud_media': lista de 12 longitudes medias del vector en esos momentos (1.0 → 0.054 en C4, → 0.693 en C5).
+    'etiquetas': array (200,) con 0 = benigna y 1 = maligna. 'fracciones': puntos por acoplamiento (10)."""
+    d, j = _bloch()
+    k = 'c4' if mapa == 'C4' else 'c5'
+    return {'continua': d[f'entrelazar_{k}_continua'], 'pasos': d[f'entrelazar_{k}'],
+            'longitud_media': j[f'longitud_media_{k}'], 'etiquetas': d['etiquetas'],
+            'fracciones': j['fracciones_por_compuerta']}
+
+
+def bloch_lectura():
+    """Datos de las lecturas del estado de C4 (mapa completo, sin la capa fija) y de la capa fija.
+    'nube12': array (200, 12, 3), vector de Bloch de los 12 qubits de las 200 lesiones (casi todos cerca del centro).
+    'indice_a', 'indice_b': índices en la nube de una lesión benigna (A) y una maligna (B) típicas
+      (su longitud media de flecha está en la mediana); 'ra', 'rb': sus 12 vectores (12, 3).
+    'd2_qubit' (12,) y 'd2_total': distancia al cuadrado entre A y B, qubit por qubit y sumada: es lo que compara
+      el kernel proyectado (kernel gaussiano sobre los 36 números).
+    'capa_continua': array (200, 131, 3), qubit 1 durante la capa fija: cada compuerta que lo toca y cada CNOT ocupa
+      10 puntos de su trayectoria real; el punto final tiene z = <Z_1> del embedding de C4.
+    'capa_pasos': (200, 14, 3), solo los momentos enteros. 'etiquetas': (200,).
+    'z1_a': <Z_1> exacto de la lesión A; 'p0_a': probabilidad de medir |0> = (1 + z1_a) / 2.
+    'disparos': array (1024,) con 1 = salió |0> y 0 = salió |1> (semilla 42); 'disparos_ceros': cuántos |0>;
+    'z1_estimado': (ceros - unos) / 1024. 'z12_a': los 12 <Z_i> de la lesión A (lo que recibe el clasificador).
+    'z1_media_benignas', 'z1_media_malignas', 'z1_std_benignas', 'z1_std_malignas': resumen de <Z_1> en la nube.
+    'capa_compuertas': lista de 13 nombres, la compuerta de cada tramo de 'capa_continua' en orden ('ry' o 'cx');
+      el tramo m ocupa los puntos 1 + 10·m … 10·(m + 1)."""
+    d, j = _bloch()
+    return {'nube12': d['nube12_c4'], 'indice_a': j['indice_a'], 'indice_b': j['indice_b'],
+            'ra': d['lectura_ra'], 'rb': d['lectura_rb'], 'd2_qubit': d['lectura_d2_qubit'],
+            'd2_total': j['lectura_d2_total'], 'capa_continua': d['capa_nube_continua'],
+            'capa_pasos': d['capa_nube'], 'etiquetas': d['etiquetas'], 'z1_a': j['z1_a'], 'p0_a': j['p0_a'],
+            'disparos': d['disparos'], 'disparos_ceros': j['disparos_ceros'], 'z1_estimado': j['z1_estimado'],
+            'z12_a': d['z12_a'], 'z1_media_benignas': j['z1_nube_media_benignas'],
+            'z1_media_malignas': j['z1_nube_media_malignas'], 'z1_std_benignas': j['z1_nube_std_benignas'],
+            'z1_std_malignas': j['z1_nube_std_malignas'], 'capa_compuertas': j['capa_etiquetas'][1:]}
