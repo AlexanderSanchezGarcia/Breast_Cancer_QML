@@ -1,0 +1,19 @@
+check,value,passed
+A1: raw subsample davies_bouldin matches 6_metricas_embedding.csv (< 1e-9),0.0,True
+A1: raw subsample fisher_j matches 6_metricas_embedding.csv (< 1e-9),0.0,True
+A1: raw subsample kta_linear matches 6_metricas_embedding.csv (< 1e-9),0.0,True
+A2a: centered KTA (c = 1) matches 6_alineamiento_kernel.csv (< 1e-9),6.938893903907227e-17,True
+A2b: effective dimension (c = 1) matches 6_dimension_efectiva.csv (< 1e-6),0.0,True
+"A2c: regularized g_min (paper grid, c = 1) matches 6_diferencia_geometrica_resumen.csv (< 1e-6)",2.220446049250313e-16,True
+A3: raw permutation p_db equals 6_metricas_embedding.csv (exact),0.0,True
+A3: raw permutation p_fisher equals 6_metricas_embedding.csv (exact),0.0,True
+A3: raw permutation p_kta_linear equals 6_metricas_embedding.csv (exact),0.0,True
+A4a: Fisher J standardized equals Fisher J raw for every condition and sample (< 1e-8),7.271960811294775e-15,True
+A4b: Fisher J(C1 std) equals Fisher J(C2 std) in both subsets and samples (< 1e-8),2.997602166487923e-15,True
+A5a: embedding bootstrap point estimates with identity indices reproduce step 1°/2° (< 1e-12),4.440892098500626e-16,True
+A5b: kernel bootstrap point estimates with identity indices reproduce step 1° (< 1e-12),6.661338147750939e-16,True
+A6a: every embedding bootstrap CI contains its boot_mean,-1.797477097720268e-16,True
+A6b: every kernel bootstrap CI contains its boot_mean,-0.0030387773123595,True
+A6c: B is 2000 in all embedding/KTA/d_eff rows and 200 in all g_min rows,0.0,True
+A7a: X9 design-subsample centered KTA equals Module 6 at c = 1 (< 1e-9),0.0,True
+A7b: 20 draws per subset and pair in X14_diferencias_kernel_submuestras.csv,20.0,True

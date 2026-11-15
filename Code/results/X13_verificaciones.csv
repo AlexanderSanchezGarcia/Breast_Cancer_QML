@@ -1,0 +1,52 @@
+check,value,passed
+theta matches Module 5 emb_meta.json,0.0,True
+mass: all 200 subsample lesions belong to split == train,0.0,True
+calcification: all 200 subsample lesions belong to split == train,0.0,True
+"ansatz raw has 24 RY, 11 CX, depth 13, and reverse_linear pairs",0.0,True
+U4 transpiled all-to-all at optimization_level=1 has 143 CX (132 + 11),143.0,True
+CouplingMap.from_heavy_hex(3) has 19 qubits,19.0,True
+"A1: 5000 Haar pairs have R in [0.9, 1.1]",1.0481959134183074,True
+A1: 5000 Haar pairs have small KL (< 1e-3),1.3428228084806792e-24,True
+A1: constant Hadamard circuit gives F = 1 on all 5000 pairs,2.220446049250313e-16,True
+mass: F4 c=1.0 fidelity on subsample equals M6 kernel,1.3322676295501878e-14,True
+mass: F5 c=1.0 fidelity on subsample equals M6 kernel,1.2878587085651816e-14,True
+mass: F4 c=0.2 fidelity on subsample equals M6 kernel,1.0436096431476471e-14,True
+mass: F5 c=0.2 fidelity on subsample equals M6 kernel,1.2434497875801753e-14,True
+mass: F4 c=0.02 fidelity on subsample equals M6 kernel,1.199040866595169e-14,True
+mass: F5 c=0.02 fidelity on subsample equals M6 kernel,1.199040866595169e-14,True
+mass: U4 pairwise fidelities equal F4 at c=1.0 (unitary invariance),8.326672684688674e-17,True
+mass: U5 pairwise fidelities equal F5 at c=1.0 (unitary invariance),2.7755575615628914e-16,True
+calcification: F4 c=1.0 fidelity on subsample equals M6 kernel,1.2878587085651816e-14,True
+calcification: F5 c=1.0 fidelity on subsample equals M6 kernel,1.7319479184152442e-14,True
+calcification: F4 c=0.2 fidelity on subsample equals M6 kernel,1.199040866595169e-14,True
+calcification: F5 c=0.2 fidelity on subsample equals M6 kernel,8.43769498715119e-15,True
+calcification: F4 c=0.02 fidelity on subsample equals M6 kernel,1.199040866595169e-14,True
+calcification: F5 c=0.02 fidelity on subsample equals M6 kernel,1.2212453270876722e-14,True
+calcification: U4 pairwise fidelities equal F4 at c=1.0 (unitary invariance),5.551115123125783e-17,True
+calcification: U5 pairwise fidelities equal F5 at c=1.0 (unitary invariance),2.220446049250313e-16,True
+A2: Meyer-Wallach control |0...0> gives Q = 0 (< 1e-12),0.0,True
+A2: Meyer-Wallach control 12-qubit GHZ gives Q = 1 (< 1e-12),0.0,True
+A7: mass C4 kernel at n=12 equals kernels_mass.npz (< 1e-10),0.0,True
+A7: mass C5 kernel at n=12 equals kernels_mass.npz (< 1e-10),0.0,True
+A7: calcification C4 kernel at n=12 equals kernels_calcification.npz (< 1e-10),0.0,True
+A7: calcification C5 kernel at n=12 equals kernels_calcification.npz (< 1e-10),0.0,True
+A3: mass F4 Meyer-Wallach Q from partial_trace == 1 - mean(|r_k|^2) (< 1e-10),6.106226635438361e-15,True
+A3: mass F5 Meyer-Wallach Q from partial_trace == 1 - mean(|r_k|^2) (< 1e-10),1.27675647831893e-14,True
+A3 (extra): mass U4 Meyer-Wallach Q from partial_trace == 1 - mean(|r_k|^2) (< 1e-10),7.438494264988549e-15,True
+A3 (extra): mass U5 Meyer-Wallach Q from partial_trace == 1 - mean(|r_k|^2) (< 1e-10),6.994405055138486e-15,True
+A4: mass F4 <Z_k> = 0 on all 200 subsample lesions and 12 qubits (< 1e-12),1.6170875402621299e-16,True
+A4: mass F4 <Z_k> = 0 on all 1318 train lesions and 12 qubits (< 1e-12),1.863743534502582e-16,True
+A5: mass U4 <Z_k> matches C4_01..12 in emb_mass.parquet (< 1e-10),0.0,True
+A5: mass U5 <Z_k> matches C5_01..12 in emb_mass.parquet (< 1e-10),0.0,True
+"A6: mass F4 (<X>,<Y>,<Z>) matches P4_X/Y/Z_01..12 in readouts_mass.parquet (< 1e-10)",1.18774347995787e-16,True
+"A6: mass F5 (<X>,<Y>,<Z>) matches P5_X/Y/Z_01..12 in readouts_mass.parquet (< 1e-10)",5.551115123125783e-15,True
+A3: calcification F4 Meyer-Wallach Q from partial_trace == 1 - mean(|r_k|^2) (< 1e-10),6.217248937900877e-15,True
+A3: calcification F5 Meyer-Wallach Q from partial_trace == 1 - mean(|r_k|^2) (< 1e-10),2.3425705819590803e-14,True
+A3 (extra): calcification U4 Meyer-Wallach Q from partial_trace == 1 - mean(|r_k|^2) (< 1e-10),7.549516567451064e-15,True
+A3 (extra): calcification U5 Meyer-Wallach Q from partial_trace == 1 - mean(|r_k|^2) (< 1e-10),7.549516567451064e-15,True
+A4: calcification F4 <Z_k> = 0 on all 200 subsample lesions and 12 qubits (< 1e-12),2.231830172061411e-16,True
+A4: calcification F4 <Z_k> = 0 on all 1546 train lesions and 12 qubits (< 1e-12),2.4540916174209393e-16,True
+A5: calcification U4 <Z_k> matches C4_01..12 in emb_calcification.parquet (< 1e-10),0.0,True
+A5: calcification U5 <Z_k> matches C5_01..12 in emb_calcification.parquet (< 1e-10),0.0,True
+"A6: calcification F4 (<X>,<Y>,<Z>) matches P4_X/Y/Z_01..12 in readouts_calcification.parquet (< 1e-10)",1.093959992037874e-16,True
+"A6: calcification F5 (<X>,<Y>,<Z>) matches P5_X/Y/Z_01..12 in readouts_calcification.parquet (< 1e-10)",5.10702591327572e-15,True

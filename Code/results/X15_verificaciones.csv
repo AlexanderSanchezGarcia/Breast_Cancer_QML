@@ -1,0 +1,54 @@
+check,value,passed
+mass: submuestra_mass.csv matches kernels_mass.npz case_id and label,0.0,True
+mass: all 200 subsample lesions belong to train split,0.0,True
+"A1 (mass, C4): max |K_Q(1*X) - K_Q_C4_c1.0| < 1e-10",0.0,True
+"A2 (mass, C4): c=1 KTA metrics match 6_alineamiento_kernel.csv (< 1e-9)",9.80118763926896e-17,True
+"A2 (mass, C4): c=1 d_eff matches 6_dimension_efectiva.csv (< 1e-6)",0.0,True
+"A2 (mass, C4): c=1 g_min matches 6_diferencia_geometrica_resumen.csv (< 1e-6)",0.0,True
+"A1 (mass, C5): max |K_Q(1*X) - K_Q_C5_c1.0| < 1e-10",0.0,True
+"A2 (mass, C5): c=1 KTA metrics match 6_alineamiento_kernel.csv (< 1e-9)",9.71445146547012e-17,True
+"A2 (mass, C5): c=1 d_eff matches 6_dimension_efectiva.csv (< 1e-6)",0.0,True
+"A2 (mass, C5): c=1 g_min matches 6_diferencia_geometrica_resumen.csv (< 1e-6)",2.220446049250313e-16,True
+calcification: submuestra_calcification.csv matches kernels_calcification.npz case_id and label,0.0,True
+calcification: all 200 subsample lesions belong to train split,0.0,True
+"A1 (calcification, C4): max |K_Q(1*X) - K_Q_C4_c1.0| < 1e-10",0.0,True
+"A2 (calcification, C4): c=1 KTA metrics match 6_alineamiento_kernel.csv (< 1e-9)",9.90960785651751e-17,True
+"A2 (calcification, C4): c=1 d_eff matches 6_dimension_efectiva.csv (< 1e-6)",0.0,True
+"A2 (calcification, C4): c=1 g_min matches 6_diferencia_geometrica_resumen.csv (< 1e-6)",0.0,True
+"A1 (calcification, C5): max |K_Q(1*X) - K_Q_C5_c1.0| < 1e-10",0.0,True
+"A2 (calcification, C5): c=1 KTA metrics match 6_alineamiento_kernel.csv (< 1e-9)",9.71445146547012e-17,True
+"A2 (calcification, C5): c=1 d_eff matches 6_dimension_efectiva.csv (< 1e-6)",0.0,True
+"A2 (calcification, C5): c=1 g_min matches 6_diferencia_geometrica_resumen.csv (< 1e-6)",0.0,True
+"A4 (mass, C4): |median_Q(c*) - median_RBF| < 1e-4",1.5639162124991834e-05,True
+"A4 (mass, C5): |median_Q(c*) - median_RBF| < 1e-4",2.929405956431097e-05,True
+"A4 (calcification, C4): |median_Q(c*) - median_RBF| < 1e-4",1.898736385652633e-05,True
+"A4 (calcification, C5): |median_Q(c*) - median_RBF| < 1e-4",1.3797945048854565e-05,True
+A5 (mass): zero test case_ids in emb_c_star_mass.parquet,0.0,True
+mass: emb_c_star_mass.parquet has the exact 28 required columns and 1318 rows,0.0,True
+"mass, C4: subsample embedding metrics match 6_metricas_embedding.csv",5.551115123125783e-17,True
+"mass, C5: subsample embedding metrics match 6_metricas_embedding.csv",5.551115123125783e-17,True
+A5 (calcification): zero test case_ids in emb_c_star_calcification.parquet,0.0,True
+calcification: emb_c_star_calcification.parquet has the exact 28 required columns and 1546 rows,0.0,True
+"calcification, C4: subsample embedding metrics match 6_metricas_embedding.csv",5.204170427930421e-17,True
+"calcification, C5: subsample embedding metrics match 6_metricas_embedding.csv",6.938893903907228e-17,True
+mass: train case_id order matches between emb_mass.parquet and emb_c_star_mass.parquet,0.0,True
+calcification: train case_id order matches between emb_calcification.parquet and emb_c_star_calcification.parquet,0.0,True
+"A3 (mass, C1): CV mean AUC matches 7_cv_resumen.csv (< 1e-6)",0.0,True
+"A3 (mass, C1): per-fold CV AUCs match 7_cv_por_fold.csv (< 1e-12)",0.0,True
+"A3 (mass, C4): CV mean AUC matches 7_cv_resumen.csv (< 1e-6)",0.0,True
+"A3 (mass, C4): per-fold CV AUCs match 7_cv_por_fold.csv (< 1e-12)",0.0,True
+"A3 (mass, C5): CV mean AUC matches 7_cv_resumen.csv (< 1e-6)",0.0,True
+"A3 (mass, C5): per-fold CV AUCs match 7_cv_por_fold.csv (< 1e-12)",0.0,True
+"A3 (calcification, C1): CV mean AUC matches 7_cv_resumen.csv (< 1e-6)",0.0,True
+"A3 (calcification, C1): per-fold CV AUCs match 7_cv_por_fold.csv (< 1e-12)",0.0,True
+"A3 (calcification, C4): CV mean AUC matches 7_cv_resumen.csv (< 1e-6)",0.0,True
+"A3 (calcification, C4): per-fold CV AUCs match 7_cv_por_fold.csv (< 1e-12)",0.0,True
+"A3 (calcification, C5): CV mean AUC matches 7_cv_resumen.csv (< 1e-6)",0.0,True
+"A3 (calcification, C5): per-fold CV AUCs match 7_cv_por_fold.csv (< 1e-12)",0.0,True
+A5 (global): no test case_id appears in any file under Data/processed/x15/,0.0,True
+W2b: bootstrap identity-index raw values match X15_embedding_metricas.csv (< 1e-12),2.220446049250313e-16,True
+W2b: bootstrap raw difference point estimates match X15_embedding_metricas.csv (< 1e-12),2.220446049250313e-16,True
+W2b: Fisher J bootstrap point and CIs are invariant to standardization (< 1e-8),1.042499420123022e-13,True
+W2b: every bootstrap CI contains boot_mean and has B = 2000,-0.02180738543800427,True
+W2b: paired CV difference means match X15_cv_resumen.csv (< 1e-12),6.938893903907228e-17,True
+W2b: all 5 previous X15 CSVs are bit-for-bit identical to the pre-execution backup,0.0,True

@@ -1,0 +1,281 @@
+family,experiment,csv,finding_type,comparison,mean_difference,ci_low,ci_high,share_above_0,B,p_raw,p_holm,sig_raw,sig_holm
+F1,M7,7_test_diferencias.csv,mass,C4 (main) - C1 (main),-0.1215354345,-0.2016333654,-0.04376938467,0.0015,2000,0.003,0.033,True,True
+F1,M7,7_test_diferencias.csv,mass,C4 (main) - C3 (main),-0.1164363908,-0.1929623527,-0.04085827667,0.003,2000,0.006,0.054,True,False
+F1,M7,7_test_diferencias.csv,mass,C5 (main) - C1 (main),-0.0701938025,-0.1398955017,-0.00427749777,0.022,2000,0.044,0.352,True,False
+F1,M7,7_test_diferencias.csv,mass,C5 (main) - C3 (main),-0.06509475883,-0.1385533431,0.002285023723,0.029,2000,0.058,0.406,False,False
+F1,M7,7_test_diferencias.csv,mass,C2 (main) - C1 (main),-0.0110927133,-0.06131552877,0.03813966494,0.3295,2000,0.659,1,False,False
+F1,M7,7_test_diferencias.csv,mass,C3 (main) - C1 (main),-0.005099043665,-0.04373117889,0.03179518077,0.398,2000,0.796,1,False,False
+F1,M7,7_test_diferencias.csv,mass,C5 (main) - C4 (main),0.05134163201,-0.02716341285,0.1277563059,0.91,2000,0.18,1,False,False
+F1,M7,7_test_diferencias.csv,calcification,C4 (main) - C1 (main),-0.1348942993,-0.2078114752,-0.06101961725,0.0005,2000,0.001,0.013,True,True
+F1,M7,7_test_diferencias.csv,calcification,C4 (main) - C3 (main),-0.1244851695,-0.1953561656,-0.05085457833,0.0005,2000,0.001,0.013,True,True
+F1,M7,7_test_diferencias.csv,calcification,C5 (main) - C1 (main),-0.117932595,-0.1816977093,-0.04623280898,0,2000,0.0005,0.007,True,True
+F1,M7,7_test_diferencias.csv,calcification,C5 (main) - C3 (main),-0.1075234652,-0.1771424394,-0.03483226301,0.002,2000,0.004,0.04,True,True
+F1,M7,7_test_diferencias.csv,calcification,C2 (main) - C1 (main),0.02042951017,-0.02619149459,0.06711380414,0.8115,2000,0.377,1,False,False
+F1,M7,7_test_diferencias.csv,calcification,C3 (main) - C1 (main),-0.0104091298,-0.03376620895,0.01388980263,0.1885,2000,0.377,1,False,False
+F1,M7,7_test_diferencias.csv,calcification,C5 (main) - C4 (main),0.01696170429,-0.06148554203,0.09836857251,0.6605,2000,0.679,1,False,False
+F2,M7,7_test_diferencias.csv,mass,C4 (main) - C1 (main),-0.1215354345,-0.2016333654,-0.04376938467,0.0015,2000,0.003,0.108,True,False
+F2,M7,7_test_diferencias.csv,mass,C4 (main) - C3 (main),-0.1164363908,-0.1929623527,-0.04085827667,0.003,2000,0.006,0.198,True,False
+F2,M7,7_test_diferencias.csv,mass,C5 (main) - C1 (main),-0.0701938025,-0.1398955017,-0.00427749777,0.022,2000,0.044,1,True,False
+F2,M7,7_test_diferencias.csv,mass,C5 (main) - C3 (main),-0.06509475883,-0.1385533431,0.002285023723,0.029,2000,0.058,1,False,False
+F2,M7,7_test_diferencias.csv,mass,C2 (main) - C1 (main),-0.0110927133,-0.06131552877,0.03813966494,0.3295,2000,0.659,1,False,False
+F2,M7,7_test_diferencias.csv,mass,C3 (main) - C1 (main),-0.005099043665,-0.04373117889,0.03179518077,0.398,2000,0.796,1,False,False
+F2,M7,7_test_diferencias.csv,mass,C5 (main) - C4 (main),0.05134163201,-0.02716341285,0.1277563059,0.91,2000,0.18,1,False,False
+F2,M7,7_test_diferencias.csv,calcification,C4 (main) - C1 (main),-0.1348942993,-0.2078114752,-0.06101961725,0.0005,2000,0.001,0.039,True,True
+F2,M7,7_test_diferencias.csv,calcification,C4 (main) - C3 (main),-0.1244851695,-0.1953561656,-0.05085457833,0.0005,2000,0.001,0.039,True,True
+F2,M7,7_test_diferencias.csv,calcification,C5 (main) - C1 (main),-0.117932595,-0.1816977093,-0.04623280898,0,2000,0.0005,0.022,True,True
+F2,M7,7_test_diferencias.csv,calcification,C5 (main) - C3 (main),-0.1075234652,-0.1771424394,-0.03483226301,0.002,2000,0.004,0.136,True,False
+F2,M7,7_test_diferencias.csv,calcification,C2 (main) - C1 (main),0.02042951017,-0.02619149459,0.06711380414,0.8115,2000,0.377,1,False,False
+F2,M7,7_test_diferencias.csv,calcification,C3 (main) - C1 (main),-0.0104091298,-0.03376620895,0.01388980263,0.1885,2000,0.377,1,False,False
+F2,M7,7_test_diferencias.csv,calcification,C5 (main) - C4 (main),0.01696170429,-0.06148554203,0.09836857251,0.6605,2000,0.679,1,False,False
+F2,M7_sens,7_test_diferencias.csv,mass,C4 (reps2) - C4 (main),0.004781077623,-0.06446224129,0.0726128619,0.563,2000,0.874,1,False,False
+F2,M7_sens,7_test_diferencias.csv,mass,C5 (reps2) - C5 (main),0.02248576618,-0.04571801256,0.08929603373,0.741,2000,0.518,1,False,False
+F2,X3,7_test_diferencias.csv,mass,C1 (k8) - C1 (main),-0.01675060387,-0.0471659559,0.01222527751,0.118,2000,0.236,1,False,False
+F2,X3,7_test_diferencias.csv,mass,C2 (k8) - C2 (main),0.008694846146,-0.03387849895,0.05107719581,0.6505,2000,0.699,1,False,False
+F2,X3,7_test_diferencias.csv,mass,C3 (k8) - C3 (main),-0.01029915829,-0.05396179583,0.03754019622,0.333,2000,0.666,1,False,False
+F2,X3,7_test_diferencias.csv,mass,C4 (k8) - C4 (main),0.02512336508,-0.04931594231,0.09347516181,0.754,2000,0.492,1,False,False
+F2,X3,7_test_diferencias.csv,mass,C5 (k8) - C5 (main),-0.01878534284,-0.08405020083,0.04749664139,0.289,2000,0.578,1,False,False
+F2,X3,7_test_diferencias.csv,mass,C4 (k8) - C1 (k8),-0.07966146556,-0.1567643933,-0.002622902101,0.021,2000,0.042,1,True,False
+F2,X3,7_test_diferencias.csv,mass,C4 (k8) - C3 (k8),-0.08101386747,-0.1559224766,-0.001585131932,0.0225,2000,0.045,1,True,False
+F2,X3,7_test_diferencias.csv,mass,C5 (k8) - C1 (k8),-0.07222854147,-0.1302444799,-0.01089882535,0.0115,2000,0.023,0.621,True,False
+F2,X3,7_test_diferencias.csv,mass,C5 (k8) - C3 (k8),-0.07358094338,-0.1313912445,-0.01186093774,0.0085,2000,0.017,0.476,True,False
+F2,M7_sens,7_test_diferencias.csv,mass,C4 (reps2) - C1 (main),-0.1167543569,-0.1931151344,-0.03832845175,0.0015,2000,0.003,0.108,True,False
+F2,M7_sens,7_test_diferencias.csv,mass,C4 (reps2) - C3 (main),-0.1116553132,-0.1869889567,-0.03406233632,0.005,2000,0.01,0.32,True,False
+F2,M7_sens,7_test_diferencias.csv,mass,C5 (reps2) - C1 (main),-0.04770803632,-0.09285966653,-0.005439409925,0.0135,2000,0.027,0.702,True,False
+F2,M7_sens,7_test_diferencias.csv,mass,C5 (reps2) - C3 (main),-0.04260899265,-0.0926290505,0.007828419404,0.0565,2000,0.113,1,False,False
+F2,M7_sens,7_test_diferencias.csv,calcification,C4 (reps2) - C4 (main),0.02480318598,-0.04782915005,0.1027497241,0.7435,2000,0.513,1,False,False
+F2,M7_sens,7_test_diferencias.csv,calcification,C5 (reps2) - C5 (main),0.0319973655,-0.03855141418,0.1014209244,0.8095,2000,0.381,1,False,False
+F2,X3,7_test_diferencias.csv,calcification,C1 (k8) - C1 (main),-0.01574075349,-0.04479542967,0.01130560858,0.138,2000,0.276,1,False,False
+F2,X3,7_test_diferencias.csv,calcification,C2 (k8) - C2 (main),0.009828367133,-0.03077084269,0.05227373903,0.671,2000,0.658,1,False,False
+F2,X3,7_test_diferencias.csv,calcification,C3 (k8) - C3 (main),0.007090917161,-0.02368776089,0.04016498976,0.6525,2000,0.695,1,False,False
+F2,X3,7_test_diferencias.csv,calcification,C4 (k8) - C4 (main),-0.06989888013,-0.1407108595,0.0004985954489,0.0255,2000,0.051,1,False,False
+F2,X3,7_test_diferencias.csv,calcification,C5 (k8) - C5 (main),-0.009971354919,-0.07451160734,0.05875731902,0.3775,2000,0.755,1,False,False
+F2,X3,7_test_diferencias.csv,calcification,C4 (k8) - C1 (k8),-0.189052426,-0.2647778444,-0.1101239377,0,2000,0.0005,0.022,True,True
+F2,X3,7_test_diferencias.csv,calcification,C4 (k8) - C3 (k8),-0.2014749668,-0.2821399023,-0.1190243284,0,2000,0.0005,0.022,True,True
+F2,X3,7_test_diferencias.csv,calcification,C5 (k8) - C1 (k8),-0.1121631965,-0.1745233383,-0.04737623835,0,2000,0.0005,0.022,True,True
+F2,X3,7_test_diferencias.csv,calcification,C5 (k8) - C3 (k8),-0.1245857373,-0.1866236882,-0.06293931127,0,2000,0.0005,0.022,True,True
+F2,M7_sens,7_test_diferencias.csv,calcification,C4 (reps2) - C1 (main),-0.1100911134,-0.185488356,-0.03234318052,0.005,2000,0.01,0.32,True,False
+F2,M7_sens,7_test_diferencias.csv,calcification,C4 (reps2) - C3 (main),-0.09968198355,-0.1745968728,-0.02246239608,0.0075,2000,0.015,0.435,True,False
+F2,M7_sens,7_test_diferencias.csv,calcification,C5 (reps2) - C1 (main),-0.08593522954,-0.140650534,-0.03364006452,0.0005,2000,0.001,0.039,True,True
+F2,M7_sens,7_test_diferencias.csv,calcification,C5 (reps2) - C3 (main),-0.07552609974,-0.1358333662,-0.0166494541,0.005,2000,0.01,0.32,True,False
+F3,M7,7_test_diferencias.csv,mass,C4 (main) - C1 (main),-0.1215354345,-0.2016333654,-0.04376938467,0.0015,2000,0.003,0.561,True,False
+F3,M7,7_test_diferencias.csv,mass,C4 (main) - C3 (main),-0.1164363908,-0.1929623527,-0.04085827667,0.003,2000,0.006,1,True,False
+F3,M7,7_test_diferencias.csv,mass,C5 (main) - C1 (main),-0.0701938025,-0.1398955017,-0.00427749777,0.022,2000,0.044,1,True,False
+F3,M7,7_test_diferencias.csv,mass,C5 (main) - C3 (main),-0.06509475883,-0.1385533431,0.002285023723,0.029,2000,0.058,1,False,False
+F3,M7,7_test_diferencias.csv,mass,C2 (main) - C1 (main),-0.0110927133,-0.06131552877,0.03813966494,0.3295,2000,0.659,1,False,False
+F3,M7,7_test_diferencias.csv,mass,C3 (main) - C1 (main),-0.005099043665,-0.04373117889,0.03179518077,0.398,2000,0.796,1,False,False
+F3,M7,7_test_diferencias.csv,mass,C5 (main) - C4 (main),0.05134163201,-0.02716341285,0.1277563059,0.91,2000,0.18,1,False,False
+F3,M7,7_test_diferencias.csv,calcification,C4 (main) - C1 (main),-0.1348942993,-0.2078114752,-0.06101961725,0.0005,2000,0.001,0.199,True,False
+F3,M7,7_test_diferencias.csv,calcification,C4 (main) - C3 (main),-0.1244851695,-0.1953561656,-0.05085457833,0.0005,2000,0.001,0.199,True,False
+F3,M7,7_test_diferencias.csv,calcification,C5 (main) - C1 (main),-0.117932595,-0.1816977093,-0.04623280898,0,2000,0.0005,0.111,True,False
+F3,M7,7_test_diferencias.csv,calcification,C5 (main) - C3 (main),-0.1075234652,-0.1771424394,-0.03483226301,0.002,2000,0.004,0.716,True,False
+F3,M7,7_test_diferencias.csv,calcification,C2 (main) - C1 (main),0.02042951017,-0.02619149459,0.06711380414,0.8115,2000,0.377,1,False,False
+F3,M7,7_test_diferencias.csv,calcification,C3 (main) - C1 (main),-0.0104091298,-0.03376620895,0.01388980263,0.1885,2000,0.377,1,False,False
+F3,M7,7_test_diferencias.csv,calcification,C5 (main) - C4 (main),0.01696170429,-0.06148554203,0.09836857251,0.6605,2000,0.679,1,False,False
+F3,M7_sens,7_test_diferencias.csv,mass,C4 (reps2) - C4 (main),0.004781077623,-0.06446224129,0.0726128619,0.563,2000,0.874,1,False,False
+F3,M7_sens,7_test_diferencias.csv,mass,C5 (reps2) - C5 (main),0.02248576618,-0.04571801256,0.08929603373,0.741,2000,0.518,1,False,False
+F3,X3,7_test_diferencias.csv,mass,C1 (k8) - C1 (main),-0.01675060387,-0.0471659559,0.01222527751,0.118,2000,0.236,1,False,False
+F3,X3,7_test_diferencias.csv,mass,C2 (k8) - C2 (main),0.008694846146,-0.03387849895,0.05107719581,0.6505,2000,0.699,1,False,False
+F3,X3,7_test_diferencias.csv,mass,C3 (k8) - C3 (main),-0.01029915829,-0.05396179583,0.03754019622,0.333,2000,0.666,1,False,False
+F3,X3,7_test_diferencias.csv,mass,C4 (k8) - C4 (main),0.02512336508,-0.04931594231,0.09347516181,0.754,2000,0.492,1,False,False
+F3,X3,7_test_diferencias.csv,mass,C5 (k8) - C5 (main),-0.01878534284,-0.08405020083,0.04749664139,0.289,2000,0.578,1,False,False
+F3,X3,7_test_diferencias.csv,mass,C4 (k8) - C1 (k8),-0.07966146556,-0.1567643933,-0.002622902101,0.021,2000,0.042,1,True,False
+F3,X3,7_test_diferencias.csv,mass,C4 (k8) - C3 (k8),-0.08101386747,-0.1559224766,-0.001585131932,0.0225,2000,0.045,1,True,False
+F3,X3,7_test_diferencias.csv,mass,C5 (k8) - C1 (k8),-0.07222854147,-0.1302444799,-0.01089882535,0.0115,2000,0.023,1,True,False
+F3,X3,7_test_diferencias.csv,mass,C5 (k8) - C3 (k8),-0.07358094338,-0.1313912445,-0.01186093774,0.0085,2000,0.017,1,True,False
+F3,M7_sens,7_test_diferencias.csv,mass,C4 (reps2) - C1 (main),-0.1167543569,-0.1931151344,-0.03832845175,0.0015,2000,0.003,0.561,True,False
+F3,M7_sens,7_test_diferencias.csv,mass,C4 (reps2) - C3 (main),-0.1116553132,-0.1869889567,-0.03406233632,0.005,2000,0.01,1,True,False
+F3,M7_sens,7_test_diferencias.csv,mass,C5 (reps2) - C1 (main),-0.04770803632,-0.09285966653,-0.005439409925,0.0135,2000,0.027,1,True,False
+F3,M7_sens,7_test_diferencias.csv,mass,C5 (reps2) - C3 (main),-0.04260899265,-0.0926290505,0.007828419404,0.0565,2000,0.113,1,False,False
+F3,M7_sens,7_test_diferencias.csv,calcification,C4 (reps2) - C4 (main),0.02480318598,-0.04782915005,0.1027497241,0.7435,2000,0.513,1,False,False
+F3,M7_sens,7_test_diferencias.csv,calcification,C5 (reps2) - C5 (main),0.0319973655,-0.03855141418,0.1014209244,0.8095,2000,0.381,1,False,False
+F3,X3,7_test_diferencias.csv,calcification,C1 (k8) - C1 (main),-0.01574075349,-0.04479542967,0.01130560858,0.138,2000,0.276,1,False,False
+F3,X3,7_test_diferencias.csv,calcification,C2 (k8) - C2 (main),0.009828367133,-0.03077084269,0.05227373903,0.671,2000,0.658,1,False,False
+F3,X3,7_test_diferencias.csv,calcification,C3 (k8) - C3 (main),0.007090917161,-0.02368776089,0.04016498976,0.6525,2000,0.695,1,False,False
+F3,X3,7_test_diferencias.csv,calcification,C4 (k8) - C4 (main),-0.06989888013,-0.1407108595,0.0004985954489,0.0255,2000,0.051,1,False,False
+F3,X3,7_test_diferencias.csv,calcification,C5 (k8) - C5 (main),-0.009971354919,-0.07451160734,0.05875731902,0.3775,2000,0.755,1,False,False
+F3,X3,7_test_diferencias.csv,calcification,C4 (k8) - C1 (k8),-0.189052426,-0.2647778444,-0.1101239377,0,2000,0.0005,0.111,True,False
+F3,X3,7_test_diferencias.csv,calcification,C4 (k8) - C3 (k8),-0.2014749668,-0.2821399023,-0.1190243284,0,2000,0.0005,0.111,True,False
+F3,X3,7_test_diferencias.csv,calcification,C5 (k8) - C1 (k8),-0.1121631965,-0.1745233383,-0.04737623835,0,2000,0.0005,0.111,True,False
+F3,X3,7_test_diferencias.csv,calcification,C5 (k8) - C3 (k8),-0.1245857373,-0.1866236882,-0.06293931127,0,2000,0.0005,0.111,True,False
+F3,M7_sens,7_test_diferencias.csv,calcification,C4 (reps2) - C1 (main),-0.1100911134,-0.185488356,-0.03234318052,0.005,2000,0.01,1,True,False
+F3,M7_sens,7_test_diferencias.csv,calcification,C4 (reps2) - C3 (main),-0.09968198355,-0.1745968728,-0.02246239608,0.0075,2000,0.015,1,True,False
+F3,M7_sens,7_test_diferencias.csv,calcification,C5 (reps2) - C1 (main),-0.08593522954,-0.140650534,-0.03364006452,0.0005,2000,0.001,0.199,True,False
+F3,M7_sens,7_test_diferencias.csv,calcification,C5 (reps2) - C3 (main),-0.07552609974,-0.1358333662,-0.0166494541,0.005,2000,0.01,1,True,False
+F3,X4,X4_test_diferencias.csv,mass,"QSVM C4, c = 1 − MLP on C4 (Module 7)",0.09862941749,0.02467156811,0.1710501128,0.9945,2000,0.011,1,True,False
+F3,X4,X4_test_diferencias.csv,mass,"QSVM C5, c = 1 − MLP on C5 (Module 7)",0.01925546377,-0.05697520974,0.09223729143,0.694,2000,0.612,1,False,False
+F3,X4,X4_test_diferencias.csv,mass,"QSVM C4, c = 1 − SVM RBF (D-027)",-0.0213580433,-0.05366790191,0.01203580091,0.0955,2000,0.191,1,False,False
+F3,X4,X4_test_diferencias.csv,mass,"QSVM C5, c = 1 − SVM RBF (D-027)",-0.049390365,-0.09343408771,-0.006612480204,0.0145,2000,0.029,1,True,False
+F3,X4,X4_test_diferencias.csv,mass,"QSVM C4, best c = 0.05 − SVM classical best (gaussian 1)",-0.001851244274,-0.0235318377,0.02057342356,0.425,2000,0.85,1,False,False
+F3,X4,X4_test_diferencias.csv,mass,"QSVM C5, best c = 0.05 − SVM classical best (gaussian 1)",-0.008526965647,-0.03246761483,0.01602817328,0.2395,2000,0.479,1,False,False
+F3,X4,X4_test_diferencias.csv,mass,SVM RBF (D-027) − MLP on C1 (Module 7),-0.001547973722,-0.02818353701,0.02292553953,0.459,2000,0.918,1,False,False
+F3,X4,X4_test_diferencias.csv,calcification,"QSVM C4, c = 1 − MLP on C4 (Module 7)",0.1254436291,0.0529157023,0.1981622538,0.9995,2000,0.001,0.199,True,False
+F3,X4,X4_test_diferencias.csv,calcification,"QSVM C5, c = 1 − MLP on C5 (Module 7)",0.04949883949,-0.01702766304,0.11529564,0.927,2000,0.146,1,False,False
+F3,X4,X4_test_diferencias.csv,calcification,"QSVM C4, c = 1 − SVM RBF (D-027)",-0.009829672611,-0.04082319679,0.02284887318,0.2615,2000,0.523,1,False,False
+F3,X4,X4_test_diferencias.csv,calcification,"QSVM C5, c = 1 − SVM RBF (D-027)",-0.0688127579,-0.1164626187,-0.02248292892,0.003,2000,0.006,1,True,False
+F3,X4,X4_test_diferencias.csv,calcification,"QSVM C4, best c = 0.2 − SVM classical best (gaussian 2)",-0.004978463942,-0.03167849455,0.02208872457,0.3655,2000,0.731,1,False,False
+F3,X4,X4_test_diferencias.csv,calcification,"QSVM C5, best c = 0.05 − SVM classical best (gaussian 2)",-0.02471883651,-0.04123213349,-0.009530236211,0.0015,2000,0.003,0.561,True,False
+F3,X4,X4_test_diferencias.csv,calcification,SVM RBF (D-027) − MLP on C1 (Module 7),0.0003790023507,-0.02738483365,0.02829141305,0.506,2000,0.988,1,False,False
+F3,X4,X4_test_diferencias.csv,mass,"SVM RBF, 67 features − SVM RBF (D-027)",-0.00115999775,-0.03296238358,0.03017526295,0.4735,2000,0.947,1,False,False
+F3,X4,X4_test_diferencias.csv,mass,"QSVM amplitude, 67 features (7 qubits) − SVM RBF, 67 features",-0.04979594871,-0.1025069724,0.0004793217156,0.026,2000,0.052,1,False,False
+F3,X4,X4_test_diferencias.csv,mass,"QSVM product, 67 features (67 qubits), c = 0.2 − SVM RBF, 67 features",-0.003122530836,-0.04171805241,0.03885910971,0.426,2000,0.852,1,False,False
+F3,X4,X4_test_diferencias.csv,mass,"QSVM amplitude, 67 features (7 qubits) − SVM RBF (D-027)",-0.05095594646,-0.1097817383,0.00819363964,0.0445,2000,0.089,1,False,False
+F3,X4,X4_test_diferencias.csv,calcification,"SVM RBF, 67 features − SVM RBF (D-027)",0.01929349353,-0.0193904488,0.05482685501,0.8495,2000,0.301,1,False,False
+F3,X4,X4_test_diferencias.csv,calcification,"QSVM amplitude, 67 features (7 qubits) − SVM RBF, 67 features",0.00780144091,-0.02840089771,0.04507718048,0.649,2000,0.702,1,False,False
+F3,X4,X4_test_diferencias.csv,calcification,"QSVM product, 67 features (67 qubits), c = 0.2 − SVM RBF, 67 features",-0.03717795479,-0.07189510414,-0.00394158939,0.012,2000,0.024,1,True,False
+F3,X4,X4_test_diferencias.csv,calcification,"QSVM amplitude, 67 features (7 qubits) − SVM RBF (D-027)",0.02709493444,-0.02088905606,0.07873348653,0.8555,2000,0.289,1,False,False
+F3,X6,X6_diferencias.csv,mass,Quantum (all) − Classical (all),0.003742036673,-0.02305601713,0.03253194825,0.599,2000,0.802,1,False,False
+F3,X6,X6_diferencias.csv,calcification,Quantum (all) − Classical (all),-0.004978463942,-0.03167849455,0.02208872457,0.3655,2000,0.731,1,False,False
+F3,X8,X8_test_diferencias.csv,mass,C4 theta trained - C1,-0.118434342,-0.1941086669,-0.04320168554,0.002,2000,0.004,0.716,True,False
+F3,X8,X8_test_diferencias.csv,mass,C5 theta trained - C1,-0.06601515948,-0.1156059243,-0.01906964013,0.004,2000,0.008,1,True,False
+F3,X8,X8_test_diferencias.csv,mass,C4 theta trained - C4 theta fixed,0.003101092509,-0.06316823338,0.06876348935,0.5365,2000,0.927,1,False,False
+F3,X8,X8_test_diferencias.csv,mass,C5 theta trained - C5 theta fixed,0.004178643014,-0.05042396388,0.0602007423,0.5555,2000,0.889,1,False,False
+F3,X8,X8_test_diferencias.csv,calcification,C4 theta trained - C1,-0.09406610889,-0.1536416136,-0.03340401112,0.0005,2000,0.001,0.199,True,False
+F3,X8,X8_test_diferencias.csv,calcification,C5 theta trained - C1,-0.09794713626,-0.1471536472,-0.04832845666,0,2000,0.0005,0.111,True,False
+F3,X8,X8_test_diferencias.csv,calcification,C4 theta trained - C4 theta fixed,0.04082819044,-0.02609627533,0.1016929325,0.8905,2000,0.219,1,False,False
+F3,X8,X8_test_diferencias.csv,calcification,C5 theta trained - C5 theta fixed,0.01998545878,-0.04281494038,0.08221781171,0.7425,2000,0.515,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C4 - DT-depth C1,-0.07035202875,-0.140064568,0.000272471451,0.0255,2000,0.051,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C5 - DT-depth C1,-0.07360890499,-0.1361513891,-0.01448224825,0.0075,2000,0.015,1,True,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C4 - DT-depth C3,-0.02495167786,-0.09519268727,0.04634716057,0.2345,2000,0.469,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C5 - DT-depth C3,-0.0282085541,-0.1024819422,0.05060629398,0.233,2000,0.466,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C2 - DT-depth C1,0.01377347649,-0.04537199048,0.07397987803,0.6875,2000,0.625,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C5 - DT-depth C4,-0.003256876242,-0.062320478,0.05745321486,0.452,2000,0.904,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C4 - DT-purity C1,-0.07926511617,-0.1604280357,0.002313801119,0.032,2000,0.064,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C5 - DT-purity C1,-0.02209556888,-0.0884980514,0.04207779279,0.248,2000,0.496,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C4 - DT-purity C3,-0.09920843535,-0.1803658912,-0.01791233622,0.0065,2000,0.013,1,True,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C5 - DT-purity C3,-0.04203888807,-0.1067574692,0.02581264775,0.1075,2000,0.215,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C2 - DT-purity C1,0.03257657384,-0.0420935794,0.1058082453,0.8015,2000,0.397,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C5 - DT-purity C4,0.05716954729,-0.02528913572,0.139120477,0.904,2000,0.192,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C4 - DT-ccp C1,-0.06312594024,-0.1335555627,0.007731562049,0.04,2000,0.08,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C5 - DT-ccp C1,-0.05339945556,-0.1115496225,0.001798119004,0.0305,2000,0.061,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C4 - DT-ccp C3,-0.06057177216,-0.128414912,0.01062093604,0.0425,2000,0.085,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C5 - DT-ccp C3,-0.05084528748,-0.1132770036,0.009850898601,0.048,2000,0.096,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C2 - DT-ccp C1,-0.01323795093,-0.08583327269,0.06188146193,0.3785,2000,0.757,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C5 - DT-ccp C4,0.009726484676,-0.04472460274,0.06710156189,0.631,2000,0.738,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,RF C4 - RF C1,-0.04410439172,-0.1071633498,0.01898780488,0.0835,2000,0.167,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,RF C5 - RF C1,-0.01974931895,-0.07876115831,0.03255706492,0.261,2000,0.522,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,RF C4 - RF C3,-0.01238271293,-0.08368385131,0.05610717039,0.3555,2000,0.711,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,RF C5 - RF C3,0.01197235985,-0.05462314861,0.07749566683,0.6385,2000,0.723,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,RF C2 - RF C1,0.01434507309,-0.02551745749,0.0542490925,0.7625,2000,0.475,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,RF C5 - RF C4,0.02435507277,-0.04285445589,0.08795174016,0.76,2000,0.48,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C4 - XGB C1,-0.0394914225,-0.1074407038,0.02975441691,0.1415,2000,0.283,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C5 - XGB C1,-0.01818536457,-0.0723177165,0.03207698121,0.2565,2000,0.513,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C4 - XGB C3,-0.005711876251,-0.07714131189,0.0666743727,0.4375,2000,0.875,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C5 - XGB C3,0.01559418168,-0.04454361559,0.07600642755,0.6865,2000,0.627,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C2 - XGB C1,0.0110931407,-0.03952290411,0.05994801414,0.683,2000,0.634,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C5 - XGB C4,0.02130605793,-0.04735169542,0.08688386916,0.733,2000,0.534,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,MLP (M7) C4 - MLP (M7) C1,-0.1215354345,-0.2016333654,-0.04376938467,0.0015,2000,0.003,0.561,True,False
+F3,X10,X10_test_diferencias.csv,mass,MLP (M7) C5 - MLP (M7) C1,-0.0701938025,-0.1398955017,-0.00427749777,0.022,2000,0.044,1,True,False
+F3,X10,X10_test_diferencias.csv,mass,MLP (M7) C4 - MLP (M7) C3,-0.1164363908,-0.1929623527,-0.04085827667,0.003,2000,0.006,1,True,False
+F3,X10,X10_test_diferencias.csv,mass,MLP (M7) C5 - MLP (M7) C3,-0.06509475883,-0.1385533431,0.002285023723,0.029,2000,0.058,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,MLP (M7) C2 - MLP (M7) C1,-0.0110927133,-0.06131552877,0.03813966494,0.3295,2000,0.659,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,MLP (M7) C5 - MLP (M7) C4,0.05134163201,-0.02716341285,0.1277563059,0.91,2000,0.18,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C4 - DT-depth C1,-0.1718794248,-0.2348684118,-0.1054603363,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C5 - DT-depth C1,-0.1553322329,-0.2181158435,-0.09492089563,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C4 - DT-depth C3,-0.1051931692,-0.1739572429,-0.03632418675,0.002,2000,0.004,0.716,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C5 - DT-depth C3,-0.08864597735,-0.1489543869,-0.02872713913,0.0035,2000,0.007,1,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C2 - DT-depth C1,-0.02491432015,-0.0833137771,0.03330072787,0.1925,2000,0.385,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C5 - DT-depth C4,0.01654719183,-0.05872451396,0.08832782013,0.6715,2000,0.657,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C4 - DT-purity C1,-0.1697083986,-0.2541954965,-0.09012270235,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C5 - DT-purity C1,-0.2217959333,-0.2913061588,-0.152273997,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C4 - DT-purity C3,-0.1054808012,-0.1969339694,-0.01836453929,0.0115,2000,0.023,1,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C5 - DT-purity C3,-0.1575683358,-0.2369145696,-0.07756919966,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C2 - DT-purity C1,-0.0397930795,-0.1028277172,0.02338328201,0.0975,2000,0.195,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C5 - DT-purity C4,-0.05208753463,-0.1390950699,0.03419831932,0.1155,2000,0.231,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C4 - DT-ccp C1,-0.1777034057,-0.2567766831,-0.09924783427,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C5 - DT-ccp C1,-0.1684243193,-0.2293462086,-0.1112188093,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C4 - DT-ccp C3,-0.1079727107,-0.1836967936,-0.03369878087,0.0015,2000,0.003,0.561,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C5 - DT-ccp C3,-0.09869362423,-0.1627266406,-0.0369476006,0.0005,2000,0.001,0.199,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C2 - DT-ccp C1,-0.03006513712,-0.08309639852,0.02250984698,0.1205,2000,0.241,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C5 - DT-ccp C4,0.009279086459,-0.07124174856,0.0872349584,0.5955,2000,0.809,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C4 - RF C1,-0.1173065089,-0.1878105905,-0.04685506111,0.0005,2000,0.001,0.199,True,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C5 - RF C1,-0.1441590295,-0.2054693967,-0.08392265325,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C4 - RF C3,-0.1052109564,-0.1784347724,-0.0345239002,0.0015,2000,0.003,0.561,True,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C5 - RF C3,-0.132063477,-0.1968806259,-0.06732053747,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C2 - RF C1,0.02582489226,-0.01624946518,0.07087669605,0.879,2000,0.242,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C5 - RF C4,-0.02685252059,-0.1090896665,0.05395355671,0.2595,2000,0.519,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C4 - XGB C1,-0.1393766423,-0.2113108761,-0.0695439456,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C5 - XGB C1,-0.1590044881,-0.2285506277,-0.09407120803,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C4 - XGB C3,-0.1086545879,-0.18504991,-0.03569627309,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C5 - XGB C3,-0.1282824337,-0.1920010924,-0.07048021363,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C2 - XGB C1,0.01125363842,-0.03410144549,0.05648281001,0.6945,2000,0.611,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C5 - XGB C4,-0.01962784583,-0.1058401653,0.06374463046,0.314,2000,0.628,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,MLP (M7) C4 - MLP (M7) C1,-0.1348942993,-0.2078114752,-0.06101961725,0.0005,2000,0.001,0.199,True,False
+F3,X10,X10_test_diferencias.csv,calcification,MLP (M7) C5 - MLP (M7) C1,-0.117932595,-0.1816977093,-0.04623280898,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,MLP (M7) C4 - MLP (M7) C3,-0.1244851695,-0.1953561656,-0.05085457833,0.0005,2000,0.001,0.199,True,False
+F3,X10,X10_test_diferencias.csv,calcification,MLP (M7) C5 - MLP (M7) C3,-0.1075234652,-0.1771424394,-0.03483226301,0.002,2000,0.004,0.716,True,False
+F3,X10,X10_test_diferencias.csv,calcification,MLP (M7) C2 - MLP (M7) C1,0.02042951017,-0.02619149459,0.06711380414,0.8115,2000,0.377,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,MLP (M7) C5 - MLP (M7) C4,0.01696170429,-0.06148554203,0.09836857251,0.6605,2000,0.679,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C1 - MLP (M7) C1,-0.02746855125,-0.07223452776,0.01654981926,0.105,2000,0.21,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C2 - MLP (M7) C2,-0.002602361463,-0.05247650561,0.04998390987,0.4655,2000,0.931,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C3 - MLP (M7) C3,-0.06776985848,-0.1413820665,0.005221649948,0.0315,2000,0.063,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C4 - MLP (M7) C4,0.02371485451,-0.03341429323,0.08658977544,0.7905,2000,0.419,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-depth C5 - MLP (M7) C5,-0.03088365375,-0.08897582976,0.02658823205,0.1355,2000,0.271,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C1 - MLP (M7) C1,-0.06762618391,-0.1367617184,0.003638073049,0.031,2000,0.062,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C2 - MLP (M7) C2,-0.02395689677,-0.09423027723,0.04346477691,0.2455,2000,0.491,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C3 - MLP (M7) C3,-0.04258382106,-0.09270095755,0.005284410103,0.0445,2000,0.089,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C4 - MLP (M7) C4,-0.02535586557,-0.1041335514,0.05154322224,0.268,2000,0.536,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-purity C5 - MLP (M7) C5,-0.01952795029,-0.07677220684,0.03601571626,0.253,2000,0.506,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C1 - MLP (M7) C1,-0.03476696089,-0.07568020857,0.005885671927,0.0495,2000,0.099,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C2 - MLP (M7) C2,-0.03691219852,-0.09903366729,0.02551252423,0.125,2000,0.25,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C3 - MLP (M7) C3,-0.0322220853,-0.07603525033,0.009722325561,0.0655,2000,0.131,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C4 - MLP (M7) C4,0.02364253338,-0.03353584048,0.08658456629,0.7895,2000,0.421,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,DT-ccp C5 - MLP (M7) C5,-0.01797261395,-0.07332930748,0.03782241112,0.2605,2000,0.521,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,RF C1 - MLP (M7) C1,-0.01607041586,-0.05605367764,0.02283996526,0.2055,2000,0.411,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,RF C2 - MLP (M7) C2,0.009367370529,-0.03025443472,0.05044891577,0.6635,2000,0.673,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,RF C3 - MLP (M7) C3,-0.04269305098,-0.08644363403,0.002097900716,0.0325,2000,0.065,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,RF C4 - MLP (M7) C4,0.06136062693,0.009946621139,0.1149934703,0.986,2000,0.028,1,True,False
+F3,X10,X10_test_diferencias.csv,mass,RF C5 - MLP (M7) C5,0.03437406769,-0.0121957614,0.0816611454,0.9335,2000,0.133,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C1 - MLP (M7) C1,-0.02170966866,-0.05010750126,0.00551536313,0.0625,2000,0.125,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C2 - MLP (M7) C2,0.0004761853385,-0.03964604723,0.04135214924,0.501,2000,0.998,1,False,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C3 - MLP (M7) C3,-0.05039017124,-0.09023468518,-0.01025436311,0.009,2000,0.018,1,True,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C4 - MLP (M7) C4,0.06033434335,0.005734628758,0.1183772941,0.9835,2000,0.033,1,True,False
+F3,X10,X10_test_diferencias.csv,mass,XGB C5 - MLP (M7) C5,0.03029876927,-0.01910623474,0.079070419,0.8945,2000,0.211,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C1 - MLP (M7) C1,-0.01308398717,-0.05300745125,0.02892796609,0.2495,2000,0.499,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C2 - MLP (M7) C2,-0.05842781749,-0.1107227831,-0.009625127573,0.0085,2000,0.017,1,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C3 - MLP (M7) C3,-0.06936111295,-0.1120638277,-0.0255548386,0,2000,0.0005,0.111,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C4 - MLP (M7) C4,-0.0500691126,-0.1076819026,0.009250282614,0.051,2000,0.102,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-depth C5 - MLP (M7) C5,-0.05048362506,-0.1126025853,0.01124408281,0.054,2000,0.108,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C1 - MLP (M7) C1,-0.01089518415,-0.05676497966,0.03535108646,0.3075,2000,0.615,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C2 - MLP (M7) C2,-0.07111777381,-0.1195720008,-0.02442879679,0.0015,2000,0.003,0.561,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C3 - MLP (M7) C3,-0.06471365182,-0.127760272,-0.003181894722,0.0185,2000,0.037,1,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C4 - MLP (M7) C4,-0.04570928346,-0.1132501421,0.02418008857,0.0985,2000,0.197,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-purity C5 - MLP (M7) C5,-0.1147585224,-0.1935143999,-0.03211627405,0.001,2000,0.002,0.38,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C1 - MLP (M7) C1,8.099159788e-06,-0.02938569745,0.03210675291,0.4915,2000,0.983,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C2 - MLP (M7) C2,-0.05048654812,-0.1013567828,-0.002695791748,0.017,2000,0.034,1,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C3 - MLP (M7) C3,-0.05931346607,-0.09981358395,-0.02040342497,0.001,2000,0.002,0.38,True,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C4 - MLP (M7) C4,-0.04280100723,-0.09810939486,0.01564811586,0.0765,2000,0.153,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,DT-ccp C5 - MLP (M7) C5,-0.05048362506,-0.1126025853,0.01124408281,0.054,2000,0.108,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C1 - MLP (M7) C1,0.0002162018796,-0.02914662999,0.02950268817,0.5115,2000,0.977,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C2 - MLP (M7) C2,0.005611583969,-0.02610402622,0.03673762696,0.6285,2000,0.743,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C3 - MLP (M7) C3,-0.001470220812,-0.03398301582,0.03134364039,0.467,2000,0.934,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C4 - MLP (M7) C4,0.01780399232,-0.02246596894,0.05777866991,0.811,2000,0.378,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,RF C5 - MLP (M7) C5,-0.02601023256,-0.08639780052,0.03098488605,0.175,2000,0.35,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C1 - MLP (M7) C1,0.01122627009,-0.02163697132,0.04518053901,0.743,2000,0.514,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C2 - MLP (M7) C2,0.002050398339,-0.03336681318,0.03613447577,0.5565,2000,0.887,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C3 - MLP (M7) C3,-0.009086654536,-0.04077084089,0.02119284204,0.2865,2000,0.573,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C4 - MLP (M7) C4,0.006743927115,-0.0325995944,0.04658641321,0.632,2000,0.736,1,False,False
+F3,X10,X10_test_diferencias.csv,calcification,XGB C5 - MLP (M7) C5,-0.02984562301,-0.08600522113,0.02215226474,0.1285,2000,0.257,1,False,False
+F3,X12,X12_test_diferencias.csv,mass,Z4 - C4,0.02285243102,-0.04835216584,0.09677046595,0.733,2000,0.534,1,False,False
+F3,X12,X12_test_diferencias.csv,mass,P4 - C4,0.02591512796,-0.04426144058,0.09952519504,0.7585,2000,0.483,1,False,False
+F3,X12,X12_test_diferencias.csv,mass,Q4 - C4,0.06935241629,-0.00430454241,0.1487540318,0.9655,2000,0.069,1,False,False
+F3,X12,X12_test_diferencias.csv,mass,Z5 - C5,-2.944900904e-05,-0.06324826425,0.05850002189,0.5165,2000,0.967,1,False,False
+F3,X12,X12_test_diferencias.csv,mass,P5 - C5,0.04034514239,-0.02877826899,0.1144007157,0.8805,2000,0.239,1,False,False
+F3,X12,X12_test_diferencias.csv,mass,Q5 - C5,0.04632329122,-0.02797772976,0.116994372,0.9145,2000,0.171,1,False,False
+F3,X12,X12_test_diferencias.csv,mass,Z4 - C1,-0.09735842389,-0.1679171956,-0.03086755689,0.0025,2000,0.005,0.87,True,False
+F3,X12,X12_test_diferencias.csv,mass,P4 - C1,-0.09429572695,-0.1648054348,-0.0257774485,0.004,2000,0.008,1,True,False
+F3,X12,X12_test_diferencias.csv,mass,Q4 - C1,-0.05085843861,-0.08590165893,-0.01702824768,0.001,2000,0.002,0.38,True,False
+F3,X12,X12_test_diferencias.csv,mass,Z5 - C1,-0.06955855935,-0.1251440393,-0.01488297412,0.0085,2000,0.017,1,True,False
+F3,X12,X12_test_diferencias.csv,mass,P5 - C1,-0.02918396796,-0.07058985296,0.01320718833,0.0875,2000,0.175,1,False,False
+F3,X12,X12_test_diferencias.csv,mass,Q5 - C1,-0.02320581912,-0.06058786544,0.01428376182,0.114,2000,0.228,1,False,False
+F3,X12,X12_test_diferencias.csv,calcification,Z4 - C4,0.01495297682,-0.0487058289,0.08200792371,0.695,2000,0.61,1,False,False
+F3,X12,X12_test_diferencias.csv,calcification,P4 - C4,0.04891197419,-0.02455937843,0.1275113009,0.904,2000,0.192,1,False,False
+F3,X12,X12_test_diferencias.csv,calcification,Q4 - C4,0.1086058317,0.03557253094,0.181996023,0.998,2000,0.004,0.716,True,False
+F3,X12,X12_test_diferencias.csv,calcification,Z5 - C5,0.02762365718,-0.03260962946,0.09063202544,0.8215,2000,0.357,1,False,False
+F3,X12,X12_test_diferencias.csv,calcification,P5 - C5,0.0850352182,0.01968174147,0.1509459179,0.9955,2000,0.009,1,True,False
+F3,X12,X12_test_diferencias.csv,calcification,Q5 - C5,0.03325069846,-0.03311296042,0.1004666855,0.839,2000,0.322,1,False,False
+F3,X12,X12_test_diferencias.csv,calcification,Z4 - C1,-0.1201353638,-0.182933174,-0.05340094107,0,2000,0.0005,0.111,True,False
+F3,X12,X12_test_diferencias.csv,calcification,P4 - C1,-0.08617636643,-0.1432220031,-0.0239132077,0.0035,2000,0.007,1,True,False
+F3,X12,X12_test_diferencias.csv,calcification,Q4 - C1,-0.02648250895,-0.05663282316,0.003599809827,0.0425,2000,0.085,1,False,False
+F3,X12,X12_test_diferencias.csv,calcification,Z5 - C1,-0.08920631173,-0.1443827978,-0.0305918384,0.0015,2000,0.003,0.561,True,False
+F3,X12,X12_test_diferencias.csv,calcification,P5 - C1,-0.03179475072,-0.07669147598,0.01506308398,0.0855,2000,0.171,1,False,False
+F3,X12,X12_test_diferencias.csv,calcification,Q5 - C1,-0.08357927045,-0.1353131786,-0.03223971373,0,2000,0.0005,0.111,True,False
