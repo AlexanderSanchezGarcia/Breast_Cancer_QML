@@ -77,6 +77,7 @@ text-decoration:none;opacity:.75}
 .tt-seccion:hover{opacity:1;color:#00002E!important;-webkit-text-fill-color:#00002E;border-color:#2D4DF2}
 @media print{.tt-seccion{display:none!important}}
 .tt-poster:not([data-tt-visto="1"]){opacity:0}
+img:has(+ video.tt-video[data-tt-visto="1"]){visibility:hidden}
 </style>"""
 
 JS = r"""<script id="tt-videos-js">
