@@ -135,6 +135,7 @@ Numeración correlativa, nunca se reutiliza. Si una decisión se revierte, **no 
 | H-060 | 2026-11-13 | El mapa de C4 deja los qubits casi máximamente entrelazados (Q ≈ 0.97) y cada qubit queda casi en el centro de la esfera de Bloch; en heavy-hex el circuito duplica sus CX | Descriptivo; explica H-031 y H-037; pendiente de revisión del autor |
 | H-061 | 2026-11-13 | Con intervalos, la separabilidad cuántica no aumenta en ninguna métrica; en calcificaciones queda por debajo y en masas casi todas las diferencias contienen el cero; estandarizar no cambia la conclusión | Responde a B6 y B8 del Dr. Yaljá; el bootstrap con reemplazo está sesgado para kernels concentrados; pendiente de revisión del autor |
 | H-062 | 2026-11-13 | El conjunto de prueba se usó en seis análisis del reporte; con Holm sobre la familia con sensibilidad, C5 − C1 en masas deja de ser significativa | Responde a la observación B7 del Dr. Yaljá; ninguna diferencia a favor de lo cuántico; pendiente de decisión del autor |
+| H-063 | 2026-11-17 | Con el umbral de 0.5, la sensibilidad en masas no pasa de 0.52 con ninguna condición y C4 deja pasar 91 de 147 malignas; ninguna condición cuántica mejora a la vez sensibilidad y especificidad de una clásica | Matrices de confusión pedidas por el autor para el anexo del reporte y de la defensa; descriptivo, sin volver a evaluar la prueba |
 
 ### Preguntas abiertas
 
@@ -2803,6 +2804,34 @@ AUC en el test (bootstrap por paciente, las mismas 2,000 réplicas del M7; la di
 **Impacto.** La conclusión principal no cambia. §6.0 declara los usos de la prueba y separa el M7 principal (confirmatorio) de los análisis posteriores (exploratorios); §6.3 añade la familia con sensibilidad. Queda para el autor decidir si además pasa la sensibilidad del M7 solo a validación cruzada, como sugirió el director.
 
 **Datos.** `Code/tools/inventario_test.py` (worker Gemini W4; el coordinador verificó el caso de prueba de Holm y que la salida se regenera idéntica) y `Code/results/uso_test_holm.csv`.
+
+---
+
+### H-063 · Con el umbral de 0.5, la sensibilidad en masas no pasa de 0.52 y ninguna condición cuántica mejora a la vez sensibilidad y especificidad de una clásica
+**Fecha:** 2026-11-17 · **→ Reporte:** §6.3, Anexo F · *pedido por el autor para el reporte y el Anexo 136 de la defensa*
+
+Matrices de confusión del MLP del M7 en el conjunto de prueba oficial, con el umbral de 0.5 del protocolo (D-036). Se calculan de las predicciones guardadas (`Data/processed/m7/predicciones.parquet`, análisis `main`), así que **no se vuelve a usar la prueba**; exactitud, precisión, sensibilidad, F1 y AUC coinciden con `8_tabla_clasificacion.csv`.
+
+| | VN | FP | FN | VP | Sens. | Esp. |
+|---|---|---|---|---|---|---|
+| Masas C1 | 167 | 64 | 73 | 74 | 0.503 | 0.723 |
+| Masas C2 | 157 | 74 | 71 | 76 | 0.517 | 0.680 |
+| Masas C3 | 154 | 77 | 72 | 75 | 0.510 | 0.667 |
+| Masas C4 | 144 | 87 | 91 | 56 | 0.381 | 0.623 |
+| Masas C5 | 148 | 83 | 79 | 68 | 0.463 | 0.641 |
+| Calc. C1 | 109 | 88 | 21 | 108 | 0.837 | 0.553 |
+| Calc. C2 | 125 | 72 | 28 | 101 | 0.783 | 0.635 |
+| Calc. C3 | 107 | 90 | 23 | 106 | 0.822 | 0.543 |
+| Calc. C4 | 133 | 64 | 64 | 65 | 0.504 | 0.675 |
+| Calc. C5 | 95 | 102 | 38 | 91 | 0.705 | 0.482 |
+
+- En masas, ninguna condición pasa de 0.52 de sensibilidad con este umbral; C4 clasifica como benignas 91 de 147 malignas.
+- En calcificaciones, las clásicas detectan del 78 al 84 % de las malignas; C4 la mitad (65 de 129) y C5 sube a 0.705 con la especificidad más baja (0.482).
+- Ninguna condición cuántica domina a una clásica en sensibilidad y especificidad a la vez: el orden coincide con el del AUC.
+
+**Impacto.** Ninguno en la conclusión. El umbral común es deliberado: compara representaciones con el mismo protocolo y, con la BCE ponderada, 0.5 es el punto neutro; un sistema clínico lo elegiría sobre la curva ROC para privilegiar la sensibilidad. Nuevo Anexo F, al final para no recorrer las Tablas 1 a 40 que cita la defensa, con tabla y figura (`Docs/tablas/anexo_f_m7_confusion.tex`, `Docs/Figures/M7_confusion.png`), una frase de remisión en §6.3 y el Anexo 136 de la defensa.
+
+**Datos.** `Code/tools/matrices_confusion.py` → `Code/results/8_matrices_confusion.csv` y la figura; la tabla, con `Code/tools/tablas_anexos.py`.
 
 ---
 

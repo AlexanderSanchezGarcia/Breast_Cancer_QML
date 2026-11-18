@@ -325,19 +325,14 @@
 % ============================================================
 \newpage
 \pdfbookmark[1]{Carta responsiva}{carta_responsiva}
-\IfFileExists{preliminares/carta_responsiva.pdf}{%
-  \includepdf[pages=-]{preliminares/carta_responsiva.pdf}%
-}{%
-  \thispagestyle{empty}
-  \vspace*{\fill}
-  \begin{center}
-    \fbox{\parbox{0.8\textwidth}{\centering\vspace{1em}
-      \textbf{CARTA RESPONSIVA}\\[0.5em]
-      Aquí se integra escaneada, con las firmas de los directores.\\
-      Archivo: \texttt{Docs/preliminares/carta\_responsiva.pdf}\vspace{1em}}}
-  \end{center}
-  \vspace*{\fill}
-}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+  \fbox{\parbox{0.8\textwidth}{\centering\vspace{1em}
+    \textbf{CARTA RESPONSIVA}\\[0.5em]
+    Aquí se integra escaneada, con las firmas de los directores.\vspace{1em}}}
+\end{center}
+\vspace*{\fill}
 
 % ============================================================
 % ADVERTENCIA
@@ -364,12 +359,16 @@ La Subdirección Académica de la Escuela Superior de Cómputo del Instituto Pol
 % ============================================================
 % AGRADECIMIENTOS (opcional; los escribe el autor)
 % ============================================================
-% \newpage
-% \thispagestyle{empty}
-% \pdfbookmark[1]{Agradecimientos}{agradecimientos}
-% \section*{Agradecimientos}
-% ...
-% \hfill Miguel Alexander Sánchez García
+\newpage
+\thispagestyle{empty}
+\pdfbookmark[1]{Agradecimientos}{agradecimientos}
+\vspace*{\fill}
+\begin{center}
+  \fbox{\parbox{0.8\textwidth}{\centering\vspace{1em}
+    \textbf{AGRADECIMIENTOS}\\[0.5em]
+    Aquí se integran los agradecimientos.\vspace{1em}}}
+\end{center}
+\vspace*{\fill}
 
 % ============================================================
 % CARTA DE AUTORIZACIÓN DE DIFUSIÓN (antes del índice)
@@ -384,8 +383,7 @@ La Subdirección Académica de la Escuela Superior de Cómputo del Instituto Pol
   \begin{center}
     \fbox{\parbox{0.8\textwidth}{\centering\vspace{1em}
       \textbf{CARTA DE AUTORIZACIÓN DE DIFUSIÓN EN EL REPOSITORIO INSTITUCIONAL DE TESIS}\\[0.5em]
-      Aquí se integra escaneada y firmada en tinta azul.\\
-      Archivo: \texttt{Docs/preliminares/carta\_difusion.pdf}\vspace{1em}}}
+      Aquí se integra escaneada y firmada en tinta azul.\vspace{1em}}}
   \end{center}
   \vspace*{\fill}
 }
@@ -549,5 +547,6 @@ La Subdirección Académica de la Escuela Superior de Cómputo del Instituto Pol
 \input{capitulos/A_Anexos/A.3.2_figuras_eda.tex}
 \input{capitulos/A_Anexos/A.4_entorno.tex}
 \input{capitulos/A_Anexos/A.5_decisiones.tex}
+\input{capitulos/A_Anexos/A.6_matrices_confusion.tex}
 
 \end{document}

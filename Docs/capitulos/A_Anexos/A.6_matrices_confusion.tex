@@ -1,0 +1,43 @@
+% ============================================================
+% ANEXO F · MATRICES DE CONFUSIÓN EN EL CONJUNTO DE PRUEBA
+% Va al final para no cambiar la numeración de las Tablas 1 a 40, que cita la presentación de la defensa.
+% Decisiones y hallazgos que lo respaldan: D-036, H-042, H-063.
+% ============================================================
+
+\section{Matrices de confusión en el conjunto de prueba}\label{anx:m7_confusion}
+
+Este anexo complementa la sección~\ref{sec:rendimiento_clasificacion} con las matrices de confusión del
+perceptrón multicapa del Módulo 7 en el conjunto de prueba oficial.
+
+\subsection{Perceptrón multicapa con umbral de 0.5 (Módulo 7)}
+
+% fuente: H-063; 8_matrices_confusion.csv (Code/tools/matrices_confusion.py, desde Data/processed/m7/predicciones.parquet)
+La Tabla~\ref{tab:anexo_m7_confusion} y la Figura~\ref{fig:anx_m7_confusion} presentan las matrices de confusión
+de las cinco condiciones, con el umbral de 0.5 que fija el protocolo del Módulo 7 para todas ellas. Se calcularon
+a partir de las probabilidades ya guardadas del Módulo 7, de modo que el conjunto de prueba no se volvió a
+evaluar. A diferencia del AUC-ROC, que es la métrica principal y no depende del umbral, la matriz de confusión
+describe un único punto de operación de la curva ROC.
+
+En masas, ninguna condición supera 0.52 de sensibilidad con este umbral, y C4 desciende a 0.381: clasifica
+como benignas 91 de las 147 lesiones malignas. En calcificaciones, las tres representaciones clásicas detectan
+entre el 78\% y el 84\% de las malignas, con especificidades de 0.543 a 0.635. C4 detecta 65 de 129 (0.504) y C5
+alcanza 0.705 de sensibilidad a costa de la especificidad más baja de todas las condiciones (0.482). Estas
+diferencias de punto de operación son coherentes con el orden del AUC: en ambos subconjuntos, ninguna
+representación cuántica mejora a la vez la sensibilidad y la especificidad de una representación clásica.
+
+El umbral no se ajustó para ninguna condición, a propósito: un umbral común permite comparar las
+representaciones con el mismo protocolo, y con la entropía cruzada ponderada por clase el valor de 0.5 es el
+punto neutro. Un sistema de prediagnóstico elegiría el umbral sobre la curva ROC para privilegiar la
+sensibilidad, y en esa curva las representaciones clásicas también tienen mayor área
+(Figura~\ref{fig:m7_roc_test}).
+
+\input{tablas/anexo_f_m7_confusion}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/M7_confusion.png}
+\caption{Matrices de confusión del perceptrón multicapa en el conjunto de prueba oficial, con umbral de 0.5, para
+masas (arriba) y calcificaciones (abajo). Las filas son la clase real y las columnas la clase predicha; cada celda
+muestra el número de lesiones y el porcentaje de su clase real, y la intensidad del color sigue ese porcentaje.}
+\label{fig:anx_m7_confusion}
+\end{figure}

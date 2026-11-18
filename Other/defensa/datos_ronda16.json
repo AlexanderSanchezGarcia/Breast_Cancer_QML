@@ -1,0 +1,136 @@
+{
+  "calcification": {
+    "C1": {
+      "n": 326,
+      "benignas": 197,
+      "malignas": 129,
+      "VN": 109,
+      "FP": 88,
+      "FN": 21,
+      "VP": 108,
+      "sensibilidad": 0.837,
+      "especificidad": 0.553,
+      "exactitud": 0.666,
+      "auc": 0.769
+    },
+    "C2": {
+      "n": 326,
+      "benignas": 197,
+      "malignas": 129,
+      "VN": 125,
+      "FP": 72,
+      "FN": 28,
+      "VP": 101,
+      "sensibilidad": 0.783,
+      "especificidad": 0.635,
+      "exactitud": 0.693,
+      "auc": 0.788
+    },
+    "C3": {
+      "n": 326,
+      "benignas": 197,
+      "malignas": 129,
+      "VN": 107,
+      "FP": 90,
+      "FN": 23,
+      "VP": 106,
+      "sensibilidad": 0.822,
+      "especificidad": 0.543,
+      "exactitud": 0.653,
+      "auc": 0.758
+    },
+    "C4": {
+      "n": 326,
+      "benignas": 197,
+      "malignas": 129,
+      "VN": 133,
+      "FP": 64,
+      "FN": 64,
+      "VP": 65,
+      "sensibilidad": 0.504,
+      "especificidad": 0.675,
+      "exactitud": 0.607,
+      "auc": 0.633
+    },
+    "C5": {
+      "n": 326,
+      "benignas": 197,
+      "malignas": 129,
+      "VN": 95,
+      "FP": 102,
+      "FN": 38,
+      "VP": 91,
+      "sensibilidad": 0.705,
+      "especificidad": 0.482,
+      "exactitud": 0.571,
+      "auc": 0.652
+    }
+  },
+  "mass": {
+    "C1": {
+      "n": 378,
+      "benignas": 231,
+      "malignas": 147,
+      "VN": 167,
+      "FP": 64,
+      "FN": 73,
+      "VP": 74,
+      "sensibilidad": 0.503,
+      "especificidad": 0.723,
+      "exactitud": 0.638,
+      "auc": 0.651
+    },
+    "C2": {
+      "n": 378,
+      "benignas": 231,
+      "malignas": 147,
+      "VN": 157,
+      "FP": 74,
+      "FN": 71,
+      "VP": 76,
+      "sensibilidad": 0.517,
+      "especificidad": 0.68,
+      "exactitud": 0.616,
+      "auc": 0.641
+    },
+    "C3": {
+      "n": 378,
+      "benignas": 231,
+      "malignas": 147,
+      "VN": 154,
+      "FP": 77,
+      "FN": 72,
+      "VP": 75,
+      "sensibilidad": 0.51,
+      "especificidad": 0.667,
+      "exactitud": 0.606,
+      "auc": 0.646
+    },
+    "C4": {
+      "n": 378,
+      "benignas": 231,
+      "malignas": 147,
+      "VN": 144,
+      "FP": 87,
+      "FN": 91,
+      "VP": 56,
+      "sensibilidad": 0.381,
+      "especificidad": 0.623,
+      "exactitud": 0.529,
+      "auc": 0.53
+    },
+    "C5": {
+      "n": 378,
+      "benignas": 231,
+      "malignas": 147,
+      "VN": 148,
+      "FP": 83,
+      "FN": 79,
+      "VP": 68,
+      "sensibilidad": 0.463,
+      "especificidad": 0.641,
+      "exactitud": 0.571,
+      "auc": 0.581
+    }
+  }
+}

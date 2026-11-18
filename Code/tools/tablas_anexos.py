@@ -1,4 +1,4 @@
-"""Genera tablas LaTeX para los Anexos B, D y E a partir de los CSV de resultados,
+"""Genera tablas LaTeX para los Anexos B, D, E y F a partir de los CSV de resultados,
 la bitacora de decisiones y las listas de paquetes conda.
 
 Uso:
@@ -312,6 +312,42 @@ def tabla_x8_gradiente():
     )
 
 
+def tabla_m7_confusion():
+    """Matrices de confusión del MLP del M7 en prueba (umbral 0.5); CSV de Code/tools/matrices_confusion.py (H-063)."""
+    df = pd.read_csv(RES / '8_matrices_confusion.csv')
+    body = []
+    for k, (ft, nombre) in enumerate(SUBSETS):
+        sub = df[df.finding_type == ft]
+        r0 = sub.iloc[0]
+        if k:
+            body.append(r'\midrule')
+        body.append(f"\\multicolumn{{8}}{{l}}{{\\textit{{{nombre}}} ({int(r0.benign)} benignas, "
+                    f"{int(r0.malignant)} malignas)}} \\\\")
+        for _, r in sub.iterrows():
+            pct = lambda a, b: f"{int(a)} ({100 * a / b:.0f}\\%)"
+            body.append(f"{r.condition} & {pct(r.tn, r.benign)} & {pct(r.fp, r.benign)} & "
+                        f"{pct(r.fn, r.malignant)} & {pct(r.tp, r.malignant)} & "
+                        f"{r.sensitivity:.3f} & {r.specificity:.3f} & {r.accuracy:.3f} \\\\")
+    header = (r'Condición & VN & FP & FN & VP & Sensibilidad & Especificidad & Exactitud')
+    note = (
+        r'VN y FP se cuentan sobre las lesiones benignas; FN y VP, sobre las malignas. Entre paréntesis, el '
+        r'porcentaje de la clase real. Sensibilidad $=$ VP$/$(VP$+$FN); especificidad $=$ VN$/$(VN$+$FP). '
+        r'Umbral de 0.5 para las cinco condiciones. Se obtienen de las predicciones guardadas del Módulo 7, sin volver '
+        r'a evaluar el conjunto de prueba, y de ellas salen la exactitud, la precisión, la sensibilidad y el F1 de la '
+        r'Tabla~\ref{tab:m7_clasificacion}.'
+    )
+    write_table(
+        'anexo_f_m7_confusion',
+        '8_matrices_confusion.csv',
+        'Matrices de confusión del perceptrón multicapa en el conjunto de prueba oficial (Módulo 7).',
+        'tab:anexo_m7_confusion',
+        'l r r r r r r r',
+        header,
+        body,
+        note
+    )
+
+
 def tabla_verificaciones():
     v5a = pd.read_csv(RES / '5a_verificaciones.csv')
     v5b = pd.read_csv(RES / '5b_verificaciones.csv')
@@ -581,6 +617,7 @@ def main():
     tabla_m5_tiempos()
     tabla_m8_oe6_qubits()
     tabla_x8_gradiente()
+    tabla_m7_confusion()
     tabla_verificaciones()
     tabla_x5_auditoria()
     tabla_d_paquetes()

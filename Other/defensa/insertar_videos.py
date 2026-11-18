@@ -18,6 +18,8 @@
 #   Google Fonts, para que el diseño no cambie si el día de la defensa no hay internet.
 # - Cambia los caracteres «❶ ❷» del hilo de la pregunta (que la fuente del deck no trae y se ven con una
 #   fuente del sistema) por un círculo dibujado con CSS, del alto de la minúscula, solo en el texto visible.
+# - Pone arriba a la derecha de las diapositivas principales el mapa del proceso en SVG, con la estación actual
+#   en azul (ronda 16; ESTACIONES_POR_TITULO), y quita las miniaturas PNG que deje Claude Design.
 # - Ajustes puntuales de composición (AJUSTES): cada uno localiza un bloque por su texto y solo se aplica si
 #   el estilo sigue siendo el esperado; si Claude Design cambió esa diapositiva, avisa y no toca nada.
 import base64
@@ -276,6 +278,7 @@ def main(entrada, salida):
     s, ajustes = aplicar_ajustes(s)
     s, nav = insertar_navegacion(s)
     s, agenda = insertar_agenda_y_secciones(s)
+    s, mapa = insertar_mapa_proceso(s)
     s, salto = parchar_salto_final(s)
     s = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">\s*', '', s)
     fuentes = '<style id="tt-fuentes">' + FUENTES.read_text(encoding='utf-8') + '</style>'
@@ -293,6 +296,8 @@ def main(entrada, salida):
     print(f'Clips en marcos de anexo: {marcos}')
     print(f'Agenda: {agenda["enlaces"]} bloques enlazados; botón de sección en {agenda["botones"]} diapositivas; '
           f'secciones {agenda["inicio"]}')
+    print(f'Mapa del proceso: {len(mapa["puestos"])} diapositivas {mapa["puestos"]}; '
+          f'{mapa["quitadas"]} miniaturas PNG quitadas')
     print('Salto a la diapositiva completa (#Nf): ' + ('activado' if salto else 'NO activado (cambió el motor del deck)'))
     print(f'{salida}: {Path(salida).stat().st_size / 1e6:.1f} MB')
 
@@ -668,31 +673,164 @@ def insertar_agenda_y_secciones(s):
     return s, cuenta
 
 
+# ── Mapa del proceso («usted está aquí»), ronda 16 ─────────────────────────────────────────────────────────
+# Arriba a la derecha de cada diapositiva principal desde la de datos: el camino del trabajo en tinta y, en azul,
+# la estación en la que va la exposición. Sustituye las miniaturas PNG de Manim (360 × 50 px, gris claro, ilegibles).
+# Se asigna por el comienzo del data-label, no por número, para que sobreviva a cambios de orden.
+TINTA_MAPA, AZUL_MAPA, HALO_MAPA = '#00002E', '#2D4DF2', '#DCE3FD'
+ESTACIONES_POR_TITULO = [
+    ('Con qué se trabajó', {1, 2}),
+    ('Cinco representaciones', {5}),
+    ('Un qubit es una flecha', {5}),
+    ('El circuito:', {5}),
+    ('Un circuito convierte 12 números', {5}),
+    ('❶ El kernel cuántico se concentra', {'sep'}),
+    ('Los kernels cuánticos no separan', {'sep'}),
+    ('Las representaciones que recibe', {'sep'}),
+    ('Las mismas representaciones vistas', {'sep'}),
+    ('Cómo se lee una curva ROC', {'cla'}),
+    ('El mismo MLP clasifica peor', {'cla'}),
+    ('Con árboles, bosques', {'cla'}),
+    ('La pérdida está en la lectura', {'cla'}),
+    ('❷ ¿Y si se entrenan', {'cla'}),
+    ('Resumen:', {'sep', 'cla'}),
+    ('La ventaja cuántica sí existe', {'sep', 'cla'}),
+    ('La ventaja cuántica aparece', {'sep', 'cla'}),
+    ('Costos computacionales', {7}),
+    ('Hallazgos', {7}),
+    ('Los seis objetivos', {7}),
+    ('Lo que sigue', {7}),
+    ('Respuesta: la codificación cuántica', {7}),   # Anexo 24: ya llevaba la miniatura PNG
+]
+ANCHO_MAPA, ALTO_MAPA = 744, 88
+CSS_MAPA = """<style id="tt-mapa-css">
+.tt-mapa{position:absolute;right:120px;top:12px;width:744px;height:88px;z-index:2;pointer-events:none;
+-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tt-mapa svg{display:block;width:100%;height:100%;overflow:visible}
+</style>"""
+
+
+def svg_mapa(activas):
+    """SVG del camino: 5 estaciones en línea, bifurcación en separabilidad / clasificación y unión en comparación."""
+    y0 = 48
+    xs = [44, 134, 236, 340, 458]
+    x6, y_sep, y_cla, x7 = 596, 26, 70, 696
+    partes = []
+
+    def curva(xa, ya, xb, yb):
+        xm = (xa + xb) / 2
+        return (f'<path d="M{xa},{ya} C{xm},{ya} {xm},{yb} {xb},{yb}" fill="none" stroke="{TINTA_MAPA}" '
+                f'stroke-width="1.6"/>')
+
+    partes.append(f'<line x1="{xs[0]}" y1="{y0}" x2="{xs[4]}" y2="{y0}" stroke="{TINTA_MAPA}" stroke-width="1.6"/>')
+    for ya in (y_sep, y_cla):
+        partes.append(curva(xs[4], y0, x6, ya))
+        partes.append(curva(x6, ya, x7, y0))
+
+    def estacion(x, y, nombre, activa, abajo=False):
+        dy = 22 if abajo else -13
+        if activa:
+            partes.append(f'<circle cx="{x}" cy="{y}" r="11" fill="{HALO_MAPA}"/>')
+            partes.append(f'<circle cx="{x}" cy="{y}" r="6.5" fill="{AZUL_MAPA}"/>')
+            estilo = f'fill="{AZUL_MAPA}" font-weight="700" font-size="16"'
+            dy = 25 if abajo else -16
+        else:
+            partes.append(f'<circle cx="{x}" cy="{y}" r="4.5" fill="{TINTA_MAPA}"/>')
+            estilo = f'fill="{TINTA_MAPA}" font-weight="500" font-size="14.5"'
+        partes.append(f'<text x="{x}" y="{y + dy}" text-anchor="middle" font-family="Inter, sans-serif" '
+                      f'{estilo}>{nombre}</text>')
+
+    nombres = ['CBIS-DDSM', 'Recorte', 'Características', 'Ángulos', '5 representaciones']
+    for i, (x, nombre) in enumerate(zip(xs, nombres), start=1):
+        estacion(x, y0, nombre, i in activas)
+    estacion(x6, y_sep, 'Separabilidad', 'sep' in activas)
+    estacion(x6, y_cla, 'Clasificación', 'cla' in activas, abajo=True)
+    estacion(x7, y0, 'Comparación', 7 in activas)
+    return (f'<svg viewBox="0 0 {ANCHO_MAPA} {ALTO_MAPA}" xmlns="http://www.w3.org/2000/svg" role="img">'
+            + ''.join(partes) + '</svg>')
+
+
+def describir_estaciones(activas):
+    n = {1: 'CBIS-DDSM', 2: 'recorte', 3: 'características', 4: 'ángulos', 5: '5 representaciones',
+         'sep': 'separabilidad', 'cla': 'clasificación', 7: 'comparación'}
+    orden = [1, 2, 3, 4, 5, 'sep', 'cla', 7]
+    return ', '.join(n[k] for k in orden if k in activas)
+
+
+def insertar_mapa_proceso(s):
+    """Quita las miniaturas PNG «Mapa del proceso…» que deje Claude Design y pone el mapa SVG en cada diapositiva
+    principal de ESTACIONES_POR_TITULO."""
+    quitadas = 0
+    puestos = []
+    usados = set()
+
+    def procesar(m):
+        nonlocal quitadas
+        sec = m.group(0)
+        sec, n = re.subn(r'<div data-frame-id="[^"]*" style="[^"]*"><img[^>]*alt="Mapa del proceso[^"]*"[^>]*></div>',
+                         '', sec)
+        quitadas += n
+        label = html.unescape((re.search(r'\bdata-label="([^"]*)"', sec) or [None, ''])[1])
+        activas = next((a for pref, a in ESTACIONES_POR_TITULO if label.startswith(pref)), None)
+        if activas is None or not sec.endswith(CIERRE):
+            return sec
+        pref = next(p for p, _ in ESTACIONES_POR_TITULO if label.startswith(p))
+        if pref in usados:
+            return sec                              # solo la diapositiva principal, no un anexo homónimo
+        usados.add(pref)
+        sid = re.search(r'\bid="([^"]+)"', sec).group(1)
+        puestos.append(sid)
+        alt = html.escape(f'Mapa del proceso; aquí: {describir_estaciones(activas)}')
+        mapa = f'<div class="tt-mapa" aria-label="{alt}">{svg_mapa(activas)}</div>'
+        return sec[:-len(CIERRE)] + mapa + CIERRE
+
+    s = re.sub(r'<section class="deck-slide".*?</section>', procesar, s, flags=re.S)
+    faltan = [p for p, _ in ESTACIONES_POR_TITULO if p not in usados]
+    if faltan:
+        print('Aviso: sin diapositiva para el mapa del proceso:', faltan)
+    s = s.replace('</head>', CSS_MAPA + '</head>', 1)
+    return s, {'quitadas': quitadas, 'puestos': puestos}
+
+
 # El motor del deck navega con #N (siempre al paso 0). Se añade #Nf: ir a la diapositiva N ya completa, con su
-# último paso, para la ronda de preguntas. Usa las funciones internas del motor (j, M, g, a, f); si el código del
-# motor cambió, no se toca y se avisa.
-_HASH_ORIGINAL = ('window.addEventListener("hashchange",function(){var de=/^#(\\d+)$/.exec(window.location.hash);'
-                  'if(de!==null&&Number(de[1])-1!==u.index)ae(Number(de[1])-1)});')
-_HASH_NUEVO = ('window.addEventListener("hashchange",function(){var df=/^#(\\d+)f$/.exec(window.location.hash);'
-               'if(df!==null){var ix=Math.max(0,Math.min(a-1,Number(df[1])-1));'
-               'if(f){if(g!==null)g.cleanup();j({index:ix,step:M(ix)},{});}else{P(ix);}return}'
-               'var de=/^#(\\d+)$/.exec(window.location.hash);'
-               'if(de!==null&&Number(de[1])-1!==u.index)ae(Number(de[1])-1)});')
-
-
-_CARGA_ORIGINAL = 'var he=/^#(\\d+)$/.exec(window.location.hash)'
-_CARGA_NUEVA = 'var he=/^#(\\d+)f?$/.exec(window.location.hash)'   # al abrir con #Nf, al menos llega a la diapositiva N
+# último paso, para la ronda de preguntas. Usa funciones internas del motor: ir a (índice, paso) con animación,
+# número de pasos de una diapositiva, la animación en curso (con cleanup), la bandera de modo animado, ir sin
+# animación y el número de diapositivas. Sus nombres minificados cambian en cada export (ronda 16: D_n → Rg), así
+# que se detectan por patrón; si el código del motor cambió de forma, no se toca y se avisa.
+_RE_HASH = re.compile(r'window\.addEventListener\("hashchange",function\(\)\{var (\w+)=/\^#\(\\d\+\)\$/\.exec\(window\.location\.hash\);'
+                      r'if\(\1!==null&&Number\(\1\[1\]\)-1!==(\w+)\.index\)(\w+)\(Number\(\1\[1\]\)-1\)\}\);')
+_RE_PASOS = re.compile(r'function (\w+)\((\w+)\)\{return e\.slides\[\2\]\?e\.slides\[\2\]\.steps\.length-1:0\}')
+_RE_SIN_ANIM = re.compile(r'\}function (\w+)\((\w+)\)\{\2=Math\.max\(0,Math\.min\((\w+)-1,\2\)\),(\w+)=\{')
+_RE_IR = re.compile(r'cleanup:\w+\}\}function (\w+)\(\w+,\w+\)\{')
+_RE_ESTADO = re.compile(r'(\w+)=\{index:0,step:0\},(\w+)=!1,\w+=\[\],\w+=0,\w+=0,\w+=0,(\w+)=null')
+_RE_CARGA = re.compile(r'var (\w+)=/\^#\(\\d\+\)\$/\.exec\(window\.location\.hash\)')
 
 
 def parchar_salto_final(s):
-    if s.count(_HASH_ORIGINAL) != 1:
-        print('Aviso: no se encontró el manejador de #N del motor del deck; los enlaces #Nf irán al paso 0')
+    m_hash = _RE_HASH.search(s)
+    partes = [m_hash, _RE_PASOS.search(s), _RE_SIN_ANIM.search(s), _RE_IR.search(s), _RE_ESTADO.search(s)]
+    if not all(partes) or len(_RE_HASH.findall(s)) != 1:
+        print('Aviso: no se reconoció el motor del deck; los enlaces #Nf irán al paso 0')
         return s, False
-    s = s.replace(_HASH_ORIGINAL, _HASH_NUEVO)
-    if s.count(_CARGA_ORIGINAL) == 1:
-        s = s.replace(_CARGA_ORIGINAL, _CARGA_NUEVA)
+    v, estado, ir_hash = m_hash.groups()
+    pasos = partes[1].group(1)
+    sin_anim, n_slides = partes[2].group(1), partes[2].group(3)
+    ir = partes[3].group(1)
+    estado2, animado, anim = partes[4].groups()
+    if estado2 != estado or partes[2].group(4) != estado:
+        print('Aviso: el estado del motor no coincide entre funciones; los enlaces #Nf irán al paso 0')
+        return s, False
+    nuevo = ('window.addEventListener("hashchange",function(){var df=/^#(\\d+)f$/.exec(window.location.hash);'
+             f'if(df!==null){{var ix=Math.max(0,Math.min({n_slides}-1,Number(df[1])-1));'
+             f'if({animado}){{if({anim}!==null){anim}.cleanup();{ir}({{index:ix,step:{pasos}(ix)}},{{}});}}'
+             f'else{{{sin_anim}(ix);}}return}}'
+             f'var {v}=/^#(\\d+)$/.exec(window.location.hash);'
+             f'if({v}!==null&&Number({v}[1])-1!=={estado}.index){ir_hash}(Number({v}[1])-1)}});')
+    s = s[:m_hash.start()] + nuevo + s[m_hash.end():]
+    m_carga = _RE_CARGA.search(s, m_hash.start() + len(nuevo))    # la de la carga inicial, después del manejador
+    if m_carga:                                   # al abrir con #Nf, al menos llega a la diapositiva N
+        s = s[:m_carga.start()] + f'var {m_carga.group(1)}=/^#(\\d+)f?$/.exec(window.location.hash)' + s[m_carga.end():]
     return s, True
-
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
