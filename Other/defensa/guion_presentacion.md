@@ -71,7 +71,7 @@ Presentación: martes 24 de noviembre de 2026, 16:00. Duración objetivo: **no m
 
 > **[CLIC]** Esta es la pregunta de investigación. *(Pausa de dos o tres segundos para que la lean.)*
 >
-> **[CLIC]** Tiene dos partes, y las voy a marcar con estos números durante los resultados. La uno: si la transformación cuántica cambia qué tan separables son las lesiones benignas y malignas. La dos: si ese cambio se nota cuando la misma red neuronal clasifica sobre cada representación. Todo parte del mismo vector de características, para que la única diferencia sea la transformación. El objetivo es evaluar viabilidad, no superar a una red convolucional, y todo se hizo en simulación ideal. ✂ Digo “con capa de parámetros fijos” y no “variacional” porque esos parámetros no se entrenan: se sortean una vez.
+> Tiene dos partes; en los resultados las verán marcadas con un uno y un dos. La uno: si la transformación cuántica cambia qué tan separables son las lesiones benignas y malignas. La dos: si ese cambio se nota cuando la misma red neuronal clasifica sobre cada representación. Todo parte del mismo vector de características, para que la única diferencia sea la transformación. El objetivo es evaluar viabilidad, no superar a una red convolucional, y todo se hizo en simulación ideal. ✂ Digo “con capa de parámetros fijos” y no “variacional” porque esos parámetros no se entrenan: se sortean una vez.
 
 ### 7 · Objetivos · 0:20 (4:15)
 
@@ -171,7 +171,7 @@ Presentación: martes 24 de noviembre de 2026, 16:00. Duración objetivo: **no m
 >
 > **[CLIC]** Ahora las cuánticas. C4 y C5 quedan por debajo en los dos subconjuntos: de **0.07 a 0.14** de AUC menos que C1. En masas, C4 va casi sobre la diagonal. Las cuatro diferencias contra C1 son significativas; la de C2 contra C1 no lo es, como debe ser en un control nulo.
 
-### 20 · ② Con árboles, bosques y boosting, tampoco · 0:45 (14:40)
+### 20 · ② Con árboles, bosques y boosting, tampoco · 0:45 (14:45)
 
 > ¿Y si el problema fuera la red neuronal? Probamos cinco clasificadores de árboles sobre las mismas cinco representaciones, comparando siempre con el mismo clasificador.
 >

@@ -281,6 +281,7 @@ def main(entrada, salida):
         print('Aviso: no se encontró imagen para', faltan)
     s, marcos = insertar_clips_en_marcos(s)       # antes que las figuras: un marco con nombre de clip es para el clip
     s, figuras = insertar_figuras(s)
+    s, _ = simplificar_pregunta(s)               # antes de los círculos: quita ❶ ❷ de la pregunta
     s, circulos = insertar_circulos(s)
     s, ajustes = aplicar_ajustes(s)
     s, nav = insertar_navegacion(s)
@@ -678,6 +679,62 @@ def insertar_agenda_y_secciones(s):
     s = re.sub(r'<section class="deck-slide".*?</section>', procesar, s, flags=re.S)
     cuenta['inicio'] = inicio
     return s, cuenta
+
+
+# ── Diapositiva de la pregunta, ronda 18 ─────────────────────────────────────────────────────────────────
+# El autor menciona las dos partes de la pregunta en voz alta, pero no las quiere en pantalla: se quitan los números
+# ❶ ❷ del texto de la pregunta y se ocultan los dos rótulos de abajo («❶ Separabilidad · …», «❷ Clasificación · …»),
+# y se elimina del deck-motion el clic que los mostraba, para que no quede un clic vacío. Si la diapositiva cambió, avisa.
+ETIQUETA_PREGUNTA = 'La pregunta de investigación'
+ROTULOS_PREGUNTA = ('<b>Separabilidad</b>', '<b>Clasificación</b>')
+
+
+def simplificar_pregunta(s):
+    secciones = list(re.finditer(r'<section class="deck-slide".*?</section>', s, flags=re.S))
+    idx = next((i for i, m in enumerate(secciones)
+                if html.unescape((re.search(r'\bdata-label="([^"]*)"', m.group(0)) or [None, ''])[1]) == ETIQUETA_PREGUNTA),
+               None)
+    if idx is None:
+        print('Aviso: no hay diapositiva «La pregunta de investigación»; no se simplifica')
+        return s, False
+    m = secciones[idx]
+    sec = m.group(0)
+    # 1. Números ❶ ❷ dentro del texto de la pregunta (solo en el marco que contiene «¿En qué medida»)
+    k = sec.find('¿En qué medida')
+    ini = sec.rfind('<div data-frame-id="', 0, k)
+    fin = sec.find('<div data-frame-id="', k)
+    marco = sec[ini:fin]
+    marco_nuevo, n_num = re.subn(r'<font color="#00002e"[^>]*>[❶❷]</font> ?', '', marco)
+    sec = sec[:ini] + marco_nuevo + sec[fin:]
+    # 2. Rótulos de abajo: se ocultan (display:none) y se anotan sus ids para el deck-motion
+    ids = []
+    for rotulo in ROTULOS_PREGUNTA:
+        k = sec.find(rotulo)
+        ini = sec.rfind('<div data-frame-id="', 0, k) if k >= 0 else -1
+        mm = re.match(r'<div data-frame-id="([^"]+)" style="', sec[ini:]) if ini >= 0 else None
+        if not mm:
+            print(f'Aviso: no se encontró el rótulo «{rotulo}» en la pregunta')
+            continue
+        ids.append(mm.group(1))
+        sec = sec[:ini + mm.end()] + 'display: none; ' + sec[ini + mm.end():]
+    s = s[:m.start()] + sec + s[m.end():]
+    # 3. deck-motion: quitar esos ids y los pasos que solo los mostraban
+    mo_m = re.search(r'(<script type="application/json" id="deck-motion">)(.*?)(</script>)', s, flags=re.S)
+    mo = json.loads(mo_m.group(2))
+    pasos = mo['slides'][idx]['steps']
+    nuevos = []
+    for paso in pasos:
+        paso['hidden'] = [h for h in paso['hidden'] if h not in ids]
+        eventos = [e for e in paso['events'] if e.get('id') not in ids]
+        if paso['events'] and not eventos:
+            continue                                    # el clic solo mostraba los rótulos
+        paso['events'] = eventos
+        nuevos.append(paso)
+    quitados = len(pasos) - len(nuevos)
+    mo['slides'][idx]['steps'] = nuevos
+    s = s[:mo_m.start(2)] + json.dumps(mo, ensure_ascii=False, separators=(',', ':')) + s[mo_m.end(2):]
+    print(f'Pregunta: {n_num} números quitados, {len(ids)} rótulos ocultos, {quitados} clic(s) eliminados')
+    return s, (n_num == 2 and len(ids) == 2 and quitados == 1)
 
 
 # ── Mapa del proceso («usted está aquí»), ronda 16 ─────────────────────────────────────────────────────────
