@@ -16,8 +16,8 @@
 #   en base64, con texto alternativo «Figura del reporte X.Y.Z». Claude Design deja esos marcos vacíos.
 # - Incrusta las fuentes del deck (Other/defensa/fuentes/fuentes_incrustadas.css) y quita los enlaces a
 #   Google Fonts, para que el diseño no cambie si el día de la defensa no hay internet.
-# - Cambia los caracteres «❶ ❷» del hilo de la pregunta (que la fuente del deck no trae y se ven con una
-#   fuente del sistema) por un círculo dibujado con CSS, del alto de la minúscula, solo en el texto visible.
+# - Quita los números «❶ ❷» del hilo de la pregunta del texto visible y de los títulos (ronda 18: el autor los dice
+#   en voz alta); hasta la ronda 17 se dibujaban como círculos con CSS.
 # - Pone arriba a la derecha de las diapositivas principales el mapa del proceso en SVG, con la estación actual
 #   en azul (ronda 16; ESTACIONES_POR_TITULO), y quita las miniaturas PNG que deje Claude Design.
 # - Ajustes puntuales de composición (AJUSTES): cada uno localiza un bloque por su texto y solo se aplica si
@@ -282,7 +282,7 @@ def main(entrada, salida):
     s, marcos = insertar_clips_en_marcos(s)       # antes que las figuras: un marco con nombre de clip es para el clip
     s, figuras = insertar_figuras(s)
     s, _ = simplificar_pregunta(s)               # antes de los círculos: quita ❶ ❷ de la pregunta
-    s, circulos = insertar_circulos(s)
+    s, circulos = quitar_circulos(s)
     s, ajustes = aplicar_ajustes(s)
     s, nav = insertar_navegacion(s)
     s, agenda = insertar_agenda_y_secciones(s)
@@ -296,7 +296,7 @@ def main(entrada, salida):
     Path(salida).write_text(s, encoding='utf-8')
     print(f'{len(usados)} videos insertados: {usados}')
     print(f"{sum(1 for f in figuras if not f.startswith('C') or '-' not in f)} figuras y {sum(1 for f in figuras if f.startswith('C') and '-' in f)} diapositivas de cuadros insertadas")
-    print(f'{circulos} círculos ❶ ❷ redibujados')
+    print(f'{circulos} números ❶ ❷ quitados')
     print(f'{len(ajustes)} de {len(AJUSTES) + len(SUSTITUCIONES)} ajustes de composición aplicados')
     print(f'Navegación: entradas enlazadas por índice={nav["enlazadas"]}, '
           f'anexos con botón={nav["con_boton"]}, '
@@ -504,18 +504,20 @@ def aplicar_ajustes(s):
     return s, hechos
 
 
-def insertar_circulos(s):
-    """Sustituye ❶ y ❷ por <span class="tt-num">, solo en el texto entre etiquetas (no en atributos ni notas)."""
-    n = 0
+def quitar_circulos(s):
+    """Ronda 18: el autor ya no quiere los números ❶ ❷ en pantalla (los dice en voz alta). Los quita del texto
+    visible, con el espacio que los sigue, y del data-label (títulos de las diapositivas 14 y 22). Las insignias
+    «Separabilidad» y «Clasificación» se quedan, sin número. Las notas no se tocan."""
+    n = len(re.findall(r'<font[^>]*>[❶❷]</font>', s))
+    s = re.sub(r'<font[^>]*>[❶❷]</font>[ \t]*', '', s)
     def texto(m):
         nonlocal n
         t = m.group(0)
-        for car, num in (('❶', '1'), ('❷', '2')):
-            n += t.count(car)
-            t = t.replace(car, f'<span class="tt-num">{num}</span>')
-        return t
-    return re.sub(r'>[^<]*<', texto, s), n
-
+        n += len(re.findall('[❶❷]', t))
+        return re.sub(r'[❶❷][ \t]*', '', t)
+    s = re.sub(r'>[^<]*<', texto, s)
+    s = re.sub(r'(data-label="|aria-label="[^"]*?)[❶❷] ', r'\1', s)
+    return s, n
 
 def insertar_figuras(s):
     archivos = {f.name.split('_')[1]: f for f in FIGURAS.glob('Fig_*.png')}
@@ -748,7 +750,7 @@ ESTACIONES_POR_TITULO = [
     ('Un qubit es una flecha', {5}),
     ('El circuito:', {5}),
     ('Un circuito convierte 12 números', {5}),
-    ('❶ El kernel cuántico se concentra', {'sep'}),
+    ('El kernel cuántico se concentra', {'sep'}),
     ('Los kernels cuánticos no separan', {'sep'}),
     ('Las representaciones que recibe', {'sep'}),
     ('Las mismas representaciones vistas', {'sep'}),
@@ -756,7 +758,7 @@ ESTACIONES_POR_TITULO = [
     ('El mismo MLP clasifica peor', {'cla'}),
     ('Con árboles, bosques', {'cla'}),
     ('La pérdida está en la lectura', {'cla'}),
-    ('❷ ¿Y si se entrenan', {'cla'}),
+    ('¿Y si se entrenan', {'cla'}),
     ('Resumen:', {'sep', 'cla'}),
     ('La ventaja cuántica sí existe', {'sep', 'cla'}),
     ('La ventaja cuántica aparece', {'sep', 'cla'}),
