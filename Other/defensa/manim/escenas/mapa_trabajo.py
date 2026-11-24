@@ -172,7 +172,7 @@ def _etiqueta_fase(numero, texto, fs=19.5, ancho_min=0.0):
 
 
 def _leyenda_crisp_dm():
-    """Leyenda superior en una línea con las 6 fases y renglón aclaratorio debajo para las fases 1 y 6."""
+    """Leyenda superior en una línea con las 6 fases; la 1 y la 6, sin estación, en gris."""
     fs = 15.0
     titulo = Text(
         "Metodología CRISP-DM",
@@ -228,13 +228,8 @@ def _leyenda_crisp_dm():
     linea_fases = VGroup(*elementos)
     linea_fases.scale_to_fit_width(13.62)
 
-    aclaracion = Text(
-        "1 y 6 quedan fuera del camino: la pregunta antes, el reporte después",
-        font=estilo.FUENTE,
-        font_size=17.5,
-        color=estilo.TEXTO,
-    )
-    textos = VGroup(linea_fases, aclaracion).arrange(DOWN, buff=0.11)
+    # Ronda 17: sin el renglón aclaratorio de las fases 1 y 6 (lo pidió el autor); siguen en gris en la leyenda
+    textos = VGroup(linea_fases)
     fondo = RoundedRectangle(
         width=13.90,
         height=textos.height + 0.24,
