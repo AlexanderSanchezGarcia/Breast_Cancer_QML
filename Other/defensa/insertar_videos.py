@@ -36,6 +36,9 @@ CUADROS = Path(__file__).resolve().parent / 'tablas_anexos' / 'deck'
 # Palabra clave del texto alternativo → clip
 # Clips cuyo primer fotograma está casi vacío: hasta reproducirlos se ve la imagen fija de debajo
 CLIPS_CON_POSTER = {'entrelazar.mp4'}
+# Clips rehechos después de la imagen fija que tiene Claude Design: la imagen de debajo (la que sale en el PDF) se
+# sustituye por el último fotograma del clip nuevo, manim/revision/<clip>_final.png (ronda 17: fases de CRISP-DM)
+FIJA_DESDE_REVISION = {'mapa_trabajo.mp4'}
 MAPA = [
     ('entrelazamiento', 'entrelazar.mp4'),      # ronda 12, diapositiva 15 (va primero: su texto dice «esfera»)
     ('proceso', 'mapa_trabajo.mp4'),
@@ -263,6 +266,10 @@ def main(entrada, salida):
             return img
         datos = base64.b64encode((CLIPS / clip).read_bytes()).decode()
         usados.append(clip)
+        fija = Path(__file__).resolve().parent / 'manim' / 'revision' / clip.replace('.mp4', '_final.png')
+        if clip in FIJA_DESDE_REVISION and fija.exists():
+            nueva = base64.b64encode(fija.read_bytes()).decode()
+            img = re.sub(r'src="data:image/[a-z+]+;base64,[^"]*"', f'src="data:image/png;base64,{nueva}"', img, count=1)
         clase = 'tt-video tt-poster' if clip in CLIPS_CON_POSTER else 'tt-video'
         video = (f'<video class="{clase}" muted playsinline preload="auto" '
                  f'src="data:video/mp4;base64,{datos}"></video>')

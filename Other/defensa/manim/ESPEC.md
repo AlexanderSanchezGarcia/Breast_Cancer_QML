@@ -157,3 +157,27 @@ Datos: `L = datos.bloch_lectura()`: `nube12` (200, 12, 3), `indice_a`, `indice_b
 3. **La distancia que usa el kernel proyectado** (~5 s). Los segmentos se convierten en 12 barritas cuyo alto es `d2_qubit[k]` (con su propia escala), que se apilan en una sola barra con la etiqueta «d² = Σ distancias² = » `d2_total` (3 decimales). Rótulo: «kernel proyectado: el parecido entre A y B depende de esta distancia».
 4. **Contraste** (~3 s). Una tarjeta, en `CLASICO`: «el kernel de fidelidad compara los estados completos (4,096 fases), no estas flechas».
 5. **Final:** las 12 esferas con A y B, la barra apilada y la tarjeta. `self.wait(2)`.
+
+## Ronda 17 · `mapa_trabajo` con las fases de CRISP-DM (diapositiva 8)
+
+El trabajo siguió la metodología **CRISP-DM**, y el clip del proceso no lo dice. Se añade al final de `MapaTrabajo` (en `escenas/mapa_trabajo.py`) un último momento que marca a qué fase de CRISP-DM pertenece cada estación. La correspondencia es **exactamente** la de la Tabla 8 del reporte (`Docs/capitulos/5_Metodologia/5.2_requerimientos.tex`, `tab:crisp_modulos`); no la cambies:
+
+| Estación del clip | Fase CRISP-DM | Módulos |
+|---|---|---|
+| CBIS-DDSM | 2 · Comprensión de los datos | M1 |
+| Recorte, Características, Ángulos | 3 · Preparación de los datos | M2, M3, M4 |
+| 5 representaciones | 4 · Modelado | M5 |
+| Clasificación | 4 · Modelado | M7 |
+| Separabilidad | 5 · Evaluación | M6 |
+| Comparación | 5 · Evaluación | M8 |
+| (sin estación) | 1 · Comprensión del negocio: la pregunta de investigación | — |
+| (sin estación) | 6 · Despliegue: reporte técnico e INDAUTOR | — |
+
+Requisitos:
+1. **Todo lo que ya hace el clip se queda igual** (camino, estaciones, íconos, cifras de `datos.pipeline()`, punto viajero, franja «masas y calcificaciones, por separado»). Solo se añade el momento CRISP-DM después de «Comparación», y se puede reacomodar un poco la franja o el camino si hace falta espacio.
+2. **Marca de fase por estación.** Junto a cada estación (o grupo de estaciones), una etiqueta pequeña con el número y el nombre corto de la fase: «2 · Datos», «3 · Preparación», «4 · Modelado», «5 · Evaluación». Para Recorte, Características y Ángulos usa **una sola** llave o banda que abarque las tres, con «3 · Preparación de los datos». Las de la bifurcación van pegadas a su estación: «5 · Evaluación» junto a Separabilidad (arriba) y junto a Comparación; «4 · Modelado» junto a Clasificación (abajo) y junto a 5 representaciones.
+3. **Leyenda arriba**, en una línea: «Metodología CRISP-DM» seguida de las seis fases numeradas: «1 Comprensión del negocio · 2 Comprensión de los datos · 3 Preparación de los datos · 4 Modelado · 5 Evaluación · 6 Despliegue». Las fases 1 y 6 no tienen estación: márcalas en `TEXTO` (gris) con una aclaración corta, «1 … (la pregunta)» y «6 … (reporte)», o un renglón aparte debajo de la leyenda: «1 y 6 quedan fuera del camino: la pregunta antes, el reporte después».
+4. **Colores.** No uses azul, naranja ni verde para las fases: ya significan clásico, C4 y C5. Etiquetas en `TINTA` con fondo `TARJETA` y borde `LINEA`, número en un círculo `TINTA` con texto blanco. Nada de colores nuevos.
+5. **Ritmo.** El momento CRISP-DM dura unos 3 a 4 s: primero la leyenda y después las marcas, de izquierda a derecha. Termina con `self.wait(2)`. Duración total del clip: 22 a 26 s.
+6. **Último fotograma:** todo visible a la vez (camino, estaciones, detalles, marcas de fase, leyenda y franja), sin nada encimado ni tocando bordes; texto de al menos 26 px de alto a 1080p.
+7. **No cambies** el nombre de la clase (`MapaTrabajo`) ni las escenas `MapaMini*`. Antes de sobrescribir, copia el clip actual a `revision/mapa_trabajo_v1.mp4`. El nuevo va a `clips/mapa_trabajo.mp4`, con evidencia en `revision/mapa_trabajo_final.png` y `revision/mapa_trabajo_t1.png` … `_t4.png` (regla 9).

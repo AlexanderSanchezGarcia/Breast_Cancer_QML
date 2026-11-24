@@ -126,16 +126,138 @@ def _curva_bifurcacion(p_ini, p_fin):
     )
 
 
+def _etiqueta_fase(numero, texto, fs=19.5, ancho_min=0.0):
+    """Etiqueta de fase CRISP-DM: fondo TARJETA, borde LINEA, número en círculo TINTA con texto blanco."""
+    circ = Circle(
+        radius=0.15,
+        fill_color=estilo.TINTA,
+        fill_opacity=1.0,
+        stroke_width=0,
+    )
+    txt_num = Text(
+        str(numero),
+        font=estilo.FUENTE,
+        font_size=fs - 1.0,
+        weight="BOLD",
+        color=estilo.FONDO,
+    ).move_to(circ)
+    insignia = VGroup(circ, txt_num)
+    txt_fase = Text(
+        f"· {texto}",
+        font=estilo.FUENTE,
+        font_size=fs,
+        weight="BOLD",
+        color=estilo.TINTA,
+    )
+    txt_fase.next_to(insignia, RIGHT, buff=0.08)
+    # Alinear el centro de la primera letra mayúscula con el centro del círculo para que los descendentes (p, g) no desplacen la línea base
+    txt_fase.shift(UP * (circ.get_center()[1] - txt_fase[1].get_center()[1]))
+
+    contenido = VGroup(insignia, txt_fase)
+    ancho = max(contenido.width + 0.30, ancho_min)
+    alto = 0.48
+    tarjeta = RoundedRectangle(
+        width=ancho,
+        height=alto,
+        corner_radius=0.13,
+        fill_color=estilo.TARJETA,
+        fill_opacity=1.0,
+        stroke_color=estilo.LINEA,
+        stroke_width=2.0,
+    )
+    # Centrar horizontalmente y alinear verticalmente el círculo con el centro de la tarjeta
+    contenido.move_to(tarjeta)
+    contenido.shift(UP * (tarjeta.get_center()[1] - circ.get_center()[1]))
+    return VGroup(tarjeta, contenido)
+
+
+def _leyenda_crisp_dm():
+    """Leyenda superior en una línea con las 6 fases y renglón aclaratorio debajo para las fases 1 y 6."""
+    fs = 15.0
+    titulo = Text(
+        "Metodología CRISP-DM",
+        font=estilo.FUENTE,
+        font_size=fs,
+        weight="BOLD",
+        color=estilo.TINTA,
+    )
+    y_ref = titulo[0].get_center()[1]
+
+    fases_espec = [
+        ("1", "Comprensión del negocio", False),
+        ("2", "Comprensión de los datos", True),
+        ("3", "Preparación de los datos", True),
+        ("4", "Modelado", True),
+        ("5", "Evaluación", True),
+        ("6", "Despliegue", False),
+    ]
+    elementos = [titulo]
+    for idx, (num, nombre, activa) in enumerate(fases_espec):
+        col = estilo.TINTA if activa else estilo.TEXTO
+        circ = Circle(radius=0.095, fill_color=col, fill_opacity=1.0, stroke_width=0)
+        t_num = Text(
+            num,
+            font=estilo.FUENTE,
+            font_size=fs - 2.0,
+            weight="BOLD",
+            color=estilo.FONDO,
+        ).move_to(circ)
+        insignia = VGroup(circ, t_num)
+        t_nom = Text(nombre, font=estilo.FUENTE, font_size=fs, color=col)
+        t_nom.next_to(insignia, RIGHT, buff=0.045)
+        t_nom.shift(UP * (circ.get_center()[1] - t_nom[0].get_center()[1]))
+        item = VGroup(insignia, t_nom)
+        if idx > 0:
+            sep = Text("·", font=estilo.FUENTE, font_size=fs, color=estilo.TEXTO)
+            elementos.append(sep)
+        elementos.append(item)
+
+    # Acomodar horizontalmente manteniendo la misma línea base en todos los elementos
+    x_cursor = 0.0
+    for i, elem in enumerate(elementos):
+        if i == 0:
+            dy = y_ref - elem[0].get_center()[1]
+        elif len(elem) == 2 and isinstance(elem[0], VGroup):
+            dy = y_ref - elem[0][0].get_center()[1]
+        else:
+            dy = y_ref - elem.get_center()[1]
+        elem.shift(RIGHT * (x_cursor - elem.get_left()[0]) + UP * dy)
+        gap = 0.11 if i == 0 else 0.048
+        x_cursor = elem.get_right()[0] + gap
+
+    linea_fases = VGroup(*elementos)
+    linea_fases.scale_to_fit_width(13.62)
+
+    aclaracion = Text(
+        "1 y 6 quedan fuera del camino: la pregunta antes, el reporte después",
+        font=estilo.FUENTE,
+        font_size=17.5,
+        color=estilo.TEXTO,
+    )
+    textos = VGroup(linea_fases, aclaracion).arrange(DOWN, buff=0.11)
+    fondo = RoundedRectangle(
+        width=13.90,
+        height=textos.height + 0.24,
+        corner_radius=0.13,
+        fill_color=estilo.TARJETA,
+        fill_opacity=1.0,
+        stroke_color=estilo.LINEA,
+        stroke_width=2.0,
+    ).to_edge(UP, buff=0.18)
+    textos.move_to(fondo)
+    return VGroup(fondo, textos)
+
+
 class MapaTrabajo(Scene):
     def construct(self):
         estilo.configurar()
         p = datos.pipeline()
 
-        # Regla 10: sin título en el clip. Centramos el camino en vertical y usamos todo el ancho.
-        xs = [-6.10, -4.45, -2.80, -1.15, 0.80, 3.45, 4.65]
+        # Regla 10: sin título en el clip. Acomodamos el camino dejando espacio arriba para la leyenda CRISP-DM.
+        xs = [-6.05, -4.45, -2.80, -1.15, 0.80, 3.45, 4.55]
         x_bif = 2.20
-        y_camino = 0.25
-        dy_bif = 1.35
+        y_camino = 0.08
+        dy_bif = 1.22
 
         pts_base = [RIGHT * x + UP * y_camino for x in xs[:5]]
         pt_bif = RIGHT * x_bif + UP * y_camino
@@ -156,7 +278,7 @@ class MapaTrabajo(Scene):
         )
         self.add(tramos_guia)
 
-        def _bloque_estacion(x, icono, nombre, lineas_detalle, offset_detalle=0.42):
+        def _bloque_estacion(x, icono, nombre, lineas_detalle, offset_detalle=0.38):
             """Nombres e íconos arriba del camino (sin tocarse) y detalles cortos debajo."""
             pos = RIGHT * x + UP * y_camino
             nodo = Circle(
@@ -169,13 +291,13 @@ class MapaTrabajo(Scene):
 
             lbl_nombre = Text(
                 nombre, font=estilo.FUENTE, font_size=20, weight="BOLD", color=estilo.TINTA
-            ).next_to(nodo, UP, buff=0.22)
+            ).next_to(nodo, UP, buff=0.20)
 
-            icono.next_to(lbl_nombre, UP, buff=0.26)
+            icono.next_to(lbl_nombre, UP, buff=0.22)
 
             detalles = VGroup(
                 *[
-                    Text(linea, font=estilo.FUENTE, font_size=19, color=estilo.TEXTO)
+                    Text(linea, font=estilo.FUENTE, font_size=19.5, color=estilo.TEXTO)
                     for linea in lineas_detalle
                 ]
             ).arrange(DOWN, buff=0.07)
@@ -187,42 +309,42 @@ class MapaTrabajo(Scene):
                 stroke_width=1.8,
             )
 
-            return nodo, VGroup(icono, lbl_nombre, guia_det, detalles)
+            return nodo, VGroup(icono, lbl_nombre, guia_det, detalles), detalles
 
-        est1_nodo, est1_info = _bloque_estacion(
+        est1_nodo, est1_info, det1 = _bloque_estacion(
             xs[0],
             _icono_mamografia(),
             "CBIS-DDSM",
             [f"{p['lesiones']:,} lesiones", f"{p['pacientes']:,} pacientes"],
-            offset_detalle=0.42,
+            offset_detalle=0.38,
         )
-        est2_nodo, est2_info = _bloque_estacion(
+        est2_nodo, est2_info, det2 = _bloque_estacion(
             xs[1],
             _icono_recorte(),
             "Recorte",
             ["resolución original"],
-            offset_detalle=1.05,
+            offset_detalle=0.96,
         )
-        est3_nodo, est3_info = _bloque_estacion(
+        est3_nodo, est3_info, det3 = _bloque_estacion(
             xs[2],
             _icono_caracteristicas(),
             "Características",
             [f"{p['caracteristicas']} radiómicas"],
-            offset_detalle=0.42,
+            offset_detalle=0.38,
         )
-        est4_nodo, est4_info = _bloque_estacion(
+        est4_nodo, est4_info, det4 = _bloque_estacion(
             xs[3],
             _icono_angulos(),
             "Ángulos",
             [f"{p['seleccionadas']} ángulos en [0, π]"],
-            offset_detalle=1.05,
+            offset_detalle=0.96,
         )
-        est5_nodo, est5_info = _bloque_estacion(
+        est5_nodo, est5_info, det5 = _bloque_estacion(
             xs[4],
             _icono_cinco_rep(),
             "5 representaciones",
             ["C1–C3 clásicas", "C4, C5 cuánticas"],
-            offset_detalle=0.42,
+            offset_detalle=0.38,
         )
 
         # Estación 6: Separabilidad (arriba) y Clasificación (abajo) — texto en negritas sin cajas
@@ -232,7 +354,7 @@ class MapaTrabajo(Scene):
         ).move_to(pt_sep)
         txt_sep = Text(
             "Separabilidad", font=estilo.FUENTE, font_size=22, weight="BOLD", color=estilo.TINTA
-        ).next_to(nodo_sep, UP, buff=0.24)
+        ).next_to(nodo_sep, UP, buff=0.20)
 
         nodo_cla = Circle(
             radius=0.12, stroke_color=estilo.TINTA, stroke_width=3.0,
@@ -240,7 +362,7 @@ class MapaTrabajo(Scene):
         ).move_to(pt_cla)
         txt_cla = Text(
             "Clasificación", font=estilo.FUENTE, font_size=22, weight="BOLD", color=estilo.TINTA
-        ).next_to(nodo_cla, DOWN, buff=0.24)
+        ).next_to(nodo_cla, DOWN, buff=0.20)
 
         # Estación 7: Comparación a la derecha del nodo final para no tocar la curva
         nodo_cmp = Circle(
@@ -249,7 +371,7 @@ class MapaTrabajo(Scene):
         ).move_to(pt_cmp)
         txt_cmp = Text(
             "Comparación", font=estilo.FUENTE, font_size=22, weight="BOLD", color=estilo.TINTA
-        ).next_to(nodo_cmp, RIGHT, buff=0.22)
+        ).next_to(nodo_cmp, RIGHT, buff=0.20)
 
         # Punto viajero ("una lesión")
         lesion_dot = Dot(point=pts_base[0], radius=0.13, color=estilo.C4)
@@ -263,9 +385,9 @@ class MapaTrabajo(Scene):
             FadeIn(est1_nodo),
             FadeIn(est1_info, shift=UP * 0.12),
             FadeIn(viajero, scale=0.7),
-            run_time=1.4,
+            run_time=1.35,
         )
-        self.wait(0.6)
+        self.wait(0.55)
 
         # 2..5
         estaciones = [
@@ -279,15 +401,15 @@ class MapaTrabajo(Scene):
             self.play(
                 Create(tramo),
                 viajero.animate.move_to(p_b),
-                run_time=0.95,
+                run_time=0.92,
                 rate_func=rate_functions.ease_in_out_sine,
             )
             self.play(
                 FadeIn(nodo),
                 FadeIn(info, shift=UP * 0.10),
-                run_time=0.95,
+                run_time=0.92,
             )
-            self.wait(0.45)
+            self.wait(0.42)
 
         # 6. Avance hasta el inicio de la bifurcación (a la derecha de '5 representaciones') y división
         tramo_pre_bif = Line(pts_base[4], pt_bif, stroke_color=estilo.TINTA, stroke_width=3.4)
@@ -308,7 +430,7 @@ class MapaTrabajo(Scene):
             Create(curva_a_cla),
             MoveAlongPath(viajero, curva_a_sep),
             MoveAlongPath(viajero_inf, curva_a_cla),
-            run_time=1.05,
+            run_time=1.0,
             rate_func=rate_functions.ease_in_out_sine,
         )
         self.play(
@@ -316,9 +438,9 @@ class MapaTrabajo(Scene):
             FadeIn(txt_sep),
             FadeIn(nodo_cla),
             FadeIn(txt_cla),
-            run_time=0.95,
+            run_time=0.9,
         )
-        self.wait(0.4)
+        self.wait(0.38)
 
         # 7. Reunión en Comparación
         curva_de_sep = _curva_bifurcacion(pt_sep, pt_cmp)
@@ -328,31 +450,112 @@ class MapaTrabajo(Scene):
             Create(curva_de_cla),
             MoveAlongPath(viajero, curva_de_sep),
             MoveAlongPath(viajero_inf, curva_de_cla),
-            run_time=1.1,
+            run_time=1.05,
             rate_func=rate_functions.ease_in_out_sine,
         )
         self.remove(viajero_inf)
         self.play(
             FadeIn(nodo_cmp),
             FadeIn(txt_cmp),
-            run_time=0.9,
+            run_time=0.85,
         )
-        self.wait(0.35)
+        self.wait(0.32)
 
         # Franja discreta bajo el camino
         franja_fondo = RoundedRectangle(
-            width=7.8, height=0.58, corner_radius=0.12,
+            width=7.8, height=0.54, corner_radius=0.12,
             stroke_color=estilo.LINEA, stroke_width=2.0,
             fill_color=estilo.TARJETA, fill_opacity=1.0
-        ).to_edge(DOWN, buff=0.42)
+        ).to_edge(DOWN, buff=0.30)
         franja_txt = Text(
             "masas y calcificaciones, por separado",
             font=estilo.FUENTE,
             font_size=22,
             color=estilo.TINTA,
         ).move_to(franja_fondo)
-        self.play(FadeIn(franja_fondo), FadeIn(franja_txt), run_time=1.0)
-        self.wait(2.0)
+        self.play(FadeIn(franja_fondo), FadeIn(franja_txt), run_time=0.90)
+        self.wait(0.35)
+
+        # 8. Momento CRISP-DM: leyenda arriba y marcas de fase de izquierda a derecha
+        leyenda_crisp = _leyenda_crisp_dm()
+
+        y_marcas_izq = -1.86
+
+        # Fase 2: CBIS-DDSM -> 2 · Datos
+        etq_f2 = _etiqueta_fase(2, "Datos").move_to(RIGHT * xs[0] + UP * y_marcas_izq)
+        guia_f2 = Line(
+            det1.get_bottom() + DOWN * 0.06,
+            etq_f2.get_top() + UP * 0.04,
+            stroke_color=estilo.LINEA,
+            stroke_width=2.0,
+        )
+        marca_f2 = VGroup(guia_f2, etq_f2)
+
+        # Fase 3: Recorte, Características y Ángulos -> una sola llave/banda con 3 · Preparación de los datos
+        y_llave = -1.43
+        x_llave_izq = xs[1] - 0.35
+        x_llave_der = xs[3] + 0.35
+        etq_f3 = _etiqueta_fase(3, "Preparación de los datos", ancho_min=4.05).move_to(
+            RIGHT * xs[2] + UP * y_marcas_izq
+        )
+        llave_f3 = VGroup(
+            Line(
+                RIGHT * x_llave_izq + UP * (y_llave + 0.13),
+                RIGHT * x_llave_izq + UP * y_llave,
+                stroke_color=estilo.TINTA,
+                stroke_width=2.2,
+            ),
+            Line(
+                RIGHT * x_llave_der + UP * (y_llave + 0.13),
+                RIGHT * x_llave_der + UP * y_llave,
+                stroke_color=estilo.TINTA,
+                stroke_width=2.2,
+            ),
+            Line(
+                RIGHT * x_llave_izq + UP * y_llave,
+                RIGHT * x_llave_der + UP * y_llave,
+                stroke_color=estilo.TINTA,
+                stroke_width=2.2,
+            ),
+            Line(
+                RIGHT * xs[2] + UP * y_llave,
+                etq_f3.get_top() + UP * 0.04,
+                stroke_color=estilo.TINTA,
+                stroke_width=2.2,
+            ),
+        )
+        marca_f3 = VGroup(llave_f3, etq_f3)
+
+        # Fase 4 en 5 representaciones -> 4 · Modelado
+        etq_f4_rep = _etiqueta_fase(4, "Modelado").move_to(RIGHT * xs[4] + UP * y_marcas_izq)
+        guia_f4_rep = Line(
+            det5.get_bottom() + DOWN * 0.06,
+            etq_f4_rep.get_top() + UP * 0.04,
+            stroke_color=estilo.LINEA,
+            stroke_width=2.0,
+        )
+        marca_f4_rep = VGroup(guia_f4_rep, etq_f4_rep)
+
+        # Bifurcación: 5 · Evaluación junto a Separabilidad (arriba) y 4 · Modelado junto a Clasificación (abajo)
+        marca_f5_sep = _etiqueta_fase(5, "Evaluación").next_to(txt_sep, UP, buff=0.14)
+        marca_f4_cla = _etiqueta_fase(4, "Modelado").next_to(txt_cla, DOWN, buff=0.14)
+
+        # Comparación -> 5 · Evaluación
+        marca_f5_cmp = _etiqueta_fase(5, "Evaluación").next_to(txt_cmp, DOWN, buff=0.16)
+        marca_f5_cmp.align_to(txt_cmp, RIGHT)
+
+        self.play(FadeIn(leyenda_crisp, shift=DOWN * 0.08), run_time=0.85)
+        self.wait(0.20)
+        self.play(FadeIn(marca_f2, shift=UP * 0.08), run_time=0.50)
+        self.play(FadeIn(marca_f3, shift=UP * 0.08), run_time=0.60)
+        self.play(FadeIn(marca_f4_rep, shift=UP * 0.08), run_time=0.50)
+        self.play(
+            FadeIn(marca_f5_sep, shift=DOWN * 0.08),
+            FadeIn(marca_f4_cla, shift=UP * 0.08),
+            run_time=0.55,
+        )
+        self.play(FadeIn(marca_f5_cmp, shift=UP * 0.08), run_time=0.50)
+        self.wait(2.40)
 
 
 def _construir_mini(scene, estacion_activa):

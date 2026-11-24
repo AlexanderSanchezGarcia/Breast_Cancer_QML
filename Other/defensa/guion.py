@@ -17,7 +17,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 MD = RAIZ / 'guion_presentacion.md'
 PDF = RAIZ / 'guion_presentacion.pdf'
-CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+# Cualquier navegador Chromium sirve para imprimir; se usa el primero que exista
+NAVEGADORES = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+               '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser']
+CHROME = next((n for n in NAVEGADORES if Path(n).exists()), NAVEGADORES[0])
 PPM = 130
 
 CSS = """
