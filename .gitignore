@@ -54,3 +54,9 @@ Other/defensa/manim/revision/
 Other/defensa/tablas_anexos/revision/
 Other/defensa/anexos/revision/
 Other/defensa/__pycache__/
+
+# Copias del PDF del reporte (zip y versión comprimida para envío)
+Docs/Technical_Report.pdf.zip
+Docs/Technical_Report_comprimido.pdf
+# Borradores de correos (datos personales)
+Other/defensa/correo_sinodales.md
