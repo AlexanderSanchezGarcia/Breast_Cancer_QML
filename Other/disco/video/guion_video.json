@@ -1,0 +1,218 @@
+{
+  "_nota": "Texto del video, verificado contra la bitácora (H-031, H-039, H-042, H-051, H-057, D-041). construir_video.py lo usa tal cual: 'subtitulo' se quema en pantalla y 'narracion' es lo que lee la voz (números escritos con letra para que se pronuncien bien). La escena 10 usa los valores de masas que muestra el clip de concentración (RBF 0.6016, C4 0.00216).",
+  "formato": {
+    "resolucion": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "voz": "Paulina",
+    "velocidad_voz_ppm": 165,
+    "pausa_final_escena_s": 0.6,
+    "duracion_minima_escena_s": 4.0,
+    "fondo": "#FFFFFF",
+    "tinta": "#00002E",
+    "acento": "#0A5BD3",
+    "fuente": "/System/Library/Fonts/HelveticaNeue.ttc"
+  },
+  "escenas": [
+    {
+      "id": "00_portada",
+      "visual": {
+        "tipo": "tarjeta_portada"
+      },
+      "subtitulo": "Trabajo Terminal 2026-B039 · Escuela Superior de Cómputo, IPN",
+      "narracion": "Trabajo Terminal dos mil veintiséis, be cero treinta y nueve. Modelo de transformación cuántica variacional de características de cáncer de mama para un sistema híbrido de prediagnóstico. Escuela Superior de Cómputo del Instituto Politécnico Nacional."
+    },
+    {
+      "id": "01_pregunta",
+      "visual": {
+        "tipo": "clip",
+        "fuente": "Other/defensa/manim/clips/mapa_trabajo.mp4"
+      },
+      "subtitulo": "La pregunta: ¿una transformación cuántica, simulada en una computadora clásica, modifica la separabilidad entre lesiones benignas y malignas? ¿Y se refleja en la clasificación? El objetivo es evaluar su viabilidad, no superar a los métodos clásicos.",
+      "narracion": "La pregunta de investigación es si una transformación cuántica, simulada en una computadora clásica, modifica la separabilidad entre lesiones benignas y malignas, y hasta qué punto eso se refleja en la clasificación. El objetivo es evaluar su viabilidad, no superar a los métodos clásicos."
+    },
+    {
+      "id": "02_datos",
+      "visual": {
+        "tipo": "imagen",
+        "fuente": "Other/disco/video/insumos/capturas/01_M1_mamografias_con_region_de_interes.jpg"
+      },
+      "subtitulo": "Módulo 1 · Datos: el conjunto público CBIS-DDSM, con 3,568 lesiones de 1,566 pacientes. Masas y calcificaciones se analizan como dos problemas independientes.",
+      "narracion": "Módulo uno. Se usó el conjunto público CBIS-DDSM, con tres mil quinientas sesenta y ocho lesiones de mil quinientas sesenta y seis pacientes. Masas y calcificaciones se analizan como dos problemas independientes."
+    },
+    {
+      "id": "03_preprocesamiento",
+      "visual": {
+        "tipo": "imagen",
+        "fuente": "Other/disco/video/insumos/capturas/02_M2_recorte_de_la_region_de_interes.jpg"
+      },
+      "subtitulo": "Módulo 2 · Preprocesamiento: se recorta la región de la lesión con la máscara del radiólogo, a resolución original, para conservar las medidas de tamaño.",
+      "narracion": "Módulo dos. Se recorta la región de la lesión con la máscara del radiólogo, a resolución original y sin redimensionar, para conservar las medidas de tamaño."
+    },
+    {
+      "id": "04_caracteristicas",
+      "visual": {
+        "tipo": "imagen",
+        "fuente": "Other/disco/video/insumos/capturas/03_M3_poder_discriminativo_de_las_caracteristicas.jpg"
+      },
+      "subtitulo": "Módulo 3 · Características: de cada recorte se extraen 67 características radiómicas con PyRadiomics: intensidad, forma y textura.",
+      "narracion": "Módulo tres. De cada recorte se extraen sesenta y siete características radiómicas con PyRadiomics, que describen la intensidad, la forma y la textura de la lesión."
+    },
+    {
+      "id": "05_seleccion",
+      "visual": {
+        "tipo": "imagen",
+        "fuente": "Other/disco/video/insumos/capturas/04_M4_seleccion_y_escalado_angular.jpg"
+      },
+      "subtitulo": "Módulo 4 · Selección: se eligen las 12 más informativas y cada una se convierte en un ángulo entre 0 y π. Cada característica ocupa un qubit.",
+      "narracion": "Módulo cuatro. Se eligen las doce características más informativas y cada una se convierte en un ángulo entre cero y pi. Cada característica ocupa un qubit del circuito."
+    },
+    {
+      "id": "06_grabacion_opcional",
+      "visual": {
+        "tipo": "grabacion_opcional",
+        "fuente": "Other/disco/video/insumos/grabacion_pantalla.mov"
+      },
+      "subtitulo": "El pipeline se ejecuta en notebooks de Jupyter dentro de VSCode, con Qiskit y PyTorch.",
+      "narracion": "Todo el pipeline se ejecuta en notebooks de Jupyter dentro de VSCode, con Qiskit para la parte cuántica y PyTorch para la clasificación.",
+      "_regla": "Si el archivo NO existe, esta escena se omite completa (sin error). Si existe: se recorta a 60 s como máximo, se escala a 1920x1080 con barras si hace falta, sin audio original, y la escena dura lo que dure el clip (o la narración, lo que sea mayor, congelando el último cuadro)."
+    },
+    {
+      "id": "07_notebook_m5",
+      "visual": {
+        "tipo": "notebook",
+        "fuente": "Code/5a_Embeddings.ipynb",
+        "segundos_desplazamiento": 14
+      },
+      "subtitulo": "Módulo 5 · El notebook de las representaciones, con el código en Qiskit y sus resultados.",
+      "narracion": "Módulo cinco. Este es el notebook que construye las representaciones, con el código en Qiskit y sus resultados."
+    },
+    {
+      "id": "08_circuito",
+      "visual": {
+        "tipo": "imagen",
+        "fuente": "Other/disco/video/insumos/capturas/05_M5_circuito_cuantico_12_qubits.jpg",
+        "ajuste": "alto_completo_con_desplazamiento"
+      },
+      "subtitulo": "El circuito codifica las 12 características con un mapa ZZ, que entrelaza los qubits, seguido de una capa de parámetros fijos. Se comparan cinco representaciones: tres clásicas y dos cuánticas.",
+      "narracion": "El circuito codifica las doce características con un mapa zeta zeta, que entrelaza los qubits, seguido de una capa de parámetros fijos. Se comparan cinco representaciones del mismo vector: tres clásicas y dos cuánticas."
+    },
+    {
+      "id": "09_bloch",
+      "visual": {
+        "tipo": "clip",
+        "fuente": "Other/defensa/manim/clips/entrelazar.mp4"
+      },
+      "subtitulo": "En la esfera de Bloch, al entrelazarse, el vector de cada qubit se acorta, mucho más en C4 que en C5: la información pasa a las correlaciones entre qubits, no a cada qubit por separado.",
+      "narracion": "En la esfera de Bloch se ve el efecto del entrelazamiento: el vector de cada qubit se acorta, mucho más en la representación ce cuatro que en la ce cinco. La información pasa a las correlaciones entre qubits, y no a cada qubit por separado."
+    },
+    {
+      "id": "10_concentracion",
+      "visual": {
+        "tipo": "clip",
+        "fuente": "Other/defensa/manim/clips/concentracion.mp4"
+      },
+      "subtitulo": "Módulo 6 · El kernel cuántico está concentrado: casi todas las parejas de lesiones parecen igual de distintas. En masas, su similitud mediana es 0.0022, frente a 0.60 del kernel clásico RBF.",
+      "narracion": "Módulo seis. El kernel cuántico está concentrado: casi todas las parejas de lesiones parecen igual de distintas. En masas, su similitud mediana es de cero punto cero cero veintidós, frente a cero punto sesenta del kernel clásico."
+    },
+    {
+      "id": "11_separabilidad",
+      "visual": {
+        "tipo": "imagen",
+        "fuente": "Other/disco/video/insumos/capturas/09_M6_tSNE_de_las_cinco_representaciones.jpg"
+      },
+      "subtitulo": "En separabilidad, ninguna métrica muestra una ventaja cuántica: las representaciones clásicas van por delante.",
+      "narracion": "En las métricas de separabilidad, ninguna muestra una ventaja cuántica: las representaciones clásicas van por delante."
+    },
+    {
+      "id": "12_notebook_m7",
+      "visual": {
+        "tipo": "notebook",
+        "fuente": "Code/7_Classification.ipynb",
+        "segundos_desplazamiento": 12
+      },
+      "subtitulo": "Módulo 7 · La misma red neuronal en PyTorch se entrena sobre las cinco representaciones, con validación cruzada.",
+      "narracion": "Módulo siete. La misma red neuronal en PyTorch se entrena sobre las cinco representaciones, con el mismo protocolo y validación cruzada."
+    },
+    {
+      "id": "13_roc",
+      "visual": {
+        "tipo": "clip",
+        "fuente": "Other/defensa/manim/clips/roc_umbral.mp4"
+      },
+      "subtitulo": "En el conjunto de prueba, el AUC-ROC es 0.651 en masas y 0.769 en calcificaciones con las características originales; las representaciones cuánticas quedan entre 0.07 y 0.14 por debajo.",
+      "narracion": "En el conjunto de prueba, el área bajo la curva ROC es de cero punto sesenta y cinco en masas y cero punto setenta y siete en calcificaciones con las características originales. Las representaciones cuánticas quedan entre siete y catorce centésimas por debajo."
+    },
+    {
+      "id": "14_comparacion",
+      "visual": {
+        "tipo": "imagen",
+        "fuente": "Other/disco/video/insumos/capturas/13_M8_comparacion_clasico_vs_cuantico.jpg"
+      },
+      "subtitulo": "Módulo 8 · Ningún modelo cuántico supera significativamente a su referencia clásica.",
+      "narracion": "Módulo ocho. En la comparación final, ningún modelo cuántico supera de forma significativa a su referencia clásica."
+    },
+    {
+      "id": "15_simulador",
+      "visual": {
+        "tipo": "imagen",
+        "fuente": "Other/disco/video/insumos/capturas/14_M8_limites_del_simulador_qubits.jpg"
+      },
+      "subtitulo": "Límites del simulador: en esta computadora, el circuito se calcula en un día hasta con unos 25 qubits; el cuello de botella fue el costo de entrenar los parámetros, no el número de qubits.",
+      "narracion": "También se midieron los límites del simulador. En esta computadora, el circuito se calcula en un día hasta con unos veinticinco qubits; el cuello de botella fue el costo de entrenar los parámetros, no el número de qubits."
+    },
+    {
+      "id": "16_conclusion",
+      "visual": {
+        "tipo": "tarjeta_texto",
+        "titulo": "Conclusión",
+        "lineas": [
+          "Con estas características y estas etiquetas, la transformación cuántica no aumenta la separabilidad ni la clasificación.",
+          "La ventaja solo aparece cuando las etiquetas siguen la geometría del kernel cuántico, algo que no ocurre en el diagnóstico real.",
+          "Las restricciones del simulador quedan medidas y documentadas."
+        ]
+      },
+      "subtitulo": "Una evaluación cuantitativa de la viabilidad, con sus límites documentados.",
+      "narracion": "En conclusión, con estas características y estas etiquetas, la transformación cuántica no aumenta la separabilidad ni la clasificación. La ventaja solo aparece cuando las etiquetas siguen la geometría del kernel cuántico, algo que no ocurre en el diagnóstico real. Las restricciones del simulador quedan medidas y documentadas."
+    },
+    {
+      "id": "17_cierre",
+      "visual": {
+        "tipo": "tarjeta_cierre"
+      },
+      "subtitulo": "Código, resultados y reporte completo en el disco del Trabajo Terminal.",
+      "narracion": "El código, los resultados y el reporte técnico completo están en el disco del Trabajo Terminal."
+    }
+  ],
+  "tarjetas": {
+    "logos": {
+      "izquierda": "Docs/Logos/IPN_logo_color.png",
+      "derecha": "Docs/Logos/ESCOM_logo_color.png"
+    },
+    "portada": {
+      "lineas": [
+        "Instituto Politécnico Nacional",
+        "Escuela Superior de Cómputo",
+        "",
+        "Modelo de transformación cuántica variacional de características de cáncer de mama para un sistema híbrido de prediagnóstico",
+        "",
+        "Trabajo Terminal 2026-B039"
+      ]
+    },
+    "cierre": {
+      "lineas": [
+        "Trabajo Terminal 2026-B039",
+        "",
+        "Presenta: Sánchez García Miguel Alexander",
+        "",
+        "Directores:",
+        "Dra. Ana María Winfield Reyes",
+        "Dr. Jesús Yaljá Montiel Pérez",
+        "",
+        "Escuela Superior de Cómputo, IPN · Noviembre de 2026"
+      ]
+    }
+  }
+}

@@ -60,3 +60,10 @@ Docs/Technical_Report.pdf.zip
 Docs/Technical_Report_comprimido.pdf
 # Borradores de correos (datos personales)
 Other/defensa/correo_sinodales.md
+
+# Video del disco: salidas, copias de capturas y notas de trabajo
+Other/disco/video/salida/
+Other/disco/video/insumos/
+Other/disco/video/ESPEC_VIDEO.md
+Other/disco/video/LANZAR.md
+Other/disco/video/__pycache__/
