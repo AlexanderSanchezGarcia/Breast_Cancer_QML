@@ -325,14 +325,18 @@
 % ============================================================
 \newpage
 \pdfbookmark[1]{Carta responsiva}{carta_responsiva}
-\thispagestyle{empty}
-\vspace*{\fill}
-\begin{center}
-  \fbox{\parbox{0.8\textwidth}{\centering\vspace{1em}
-    \textbf{CARTA RESPONSIVA}\\[0.5em]
-    Aquí se integra escaneada, con las firmas de los directores.\vspace{1em}}}
-\end{center}
-\vspace*{\fill}
+\IfFileExists{preliminares/carta_responsiva.pdf}{%
+  \includepdf[pages=-]{preliminares/carta_responsiva.pdf}%
+}{%
+  \thispagestyle{empty}
+  \vspace*{\fill}
+  \begin{center}
+    \fbox{\parbox{0.8\textwidth}{\centering\vspace{1em}
+      \textbf{CARTA RESPONSIVA}\\[0.5em]
+      Aquí se integra escaneada, con las firmas de los directores.\vspace{1em}}}
+  \end{center}
+  \vspace*{\fill}
+}
 
 % ============================================================
 % ADVERTENCIA
