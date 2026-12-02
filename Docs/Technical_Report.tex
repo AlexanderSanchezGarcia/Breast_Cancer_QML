@@ -251,9 +251,20 @@
   % Directores: primero la directora de ESCOM; el director externo va a la
   % derecha (formato CATT; observación de los directores, nov. 2026).
   {\fontsize{12}{14}\selectfont \textit{Directores}}\\[0.6em]
+  % Firmas de los directores (recortadas de la carta responsiva escaneada). Viven en
+  % preliminares/firmas/, fuera de git: sin ellas, la portada sale sin firmas.
+  \IfFileExists{preliminares/firmas/winfield.png}{%
+  \begin{tabular}{@{}c@{\hspace{2em}}c@{}}
+    \parbox[b][1.5cm][b]{6.6cm}{\centering\includegraphics[width=4.6cm]{preliminares/firmas/winfield.png}} &
+    \parbox[b][1.5cm][b]{6.6cm}{\centering\includegraphics[height=1.45cm]{preliminares/firmas/yalja.png}}\\[-1pt]
+    {\fontsize{12}{14}\selectfont \textbf{\textit{Dra. Ana María Winfield Reyes}}} &
+    {\fontsize{12}{14}\selectfont \textbf{\textit{Dr. Jesús Yaljá Montiel Pérez}}}
+  \end{tabular}%
+  }{%
   {\fontsize{12}{14}\selectfont \textbf{\textit{Dra. Ana María Winfield Reyes}}
   \hspace{2em}
-  \textbf{\textit{Dr. Jesús Yaljá Montiel Pérez}}}
+  \textbf{\textit{Dr. Jesús Yaljá Montiel Pérez}}}%
+  }
 \end{center}
 
 \vfill
