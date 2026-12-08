@@ -1,0 +1,4 @@
+# Keep the language bar on the code: the report, defense slides (a 60 MB HTML) and
+# reading notes are documentation, not source.
+Docs/** linguist-documentation
+Other/** linguist-documentation

@@ -20,6 +20,28 @@ for Screening Mammography), publicly available at The Cancer Imaging Archive (TC
 > ⚠️ This project is an academic research prototype.
 > It does not constitute a certified medical diagnostic device.
 
+**Defended in November 2026 (grade 10/10).** Full report: [Docs/Technical_Report.pdf](Docs/Technical_Report.pdf) (in Spanish).
+
+---
+
+## Key findings
+
+This is a **feasibility study**: the goal was to measure whether quantum embeddings make the
+classes more separable and to document the simulator's limits, not to beat classical models.
+
+- **No quantum advantage on these data.** No quantum embedding improved class separability
+  over the classical baselines (kernel-target alignment, geometric difference, Davies-Bouldin,
+  Fisher); the classical RBF kernel stayed ahead in all 20 subsamples. The same MLP scored
+  0.07–0.14 lower test AUC on the quantum features, and no quantum model was significantly ahead.
+- **The quantum kernel is concentrated.** Its median off-diagonal value is ~0.003, against 0.61
+  for the RBF kernel; with 1,024 shots, 16–74 % of the kernel entries would read exactly 0.
+- **The loss is in the readout, not the encoding.** A quantum-kernel SVM on the same circuit matches
+  the classical SVM and beats the MLP on ⟨Z⟩ expectation values by 0.10–0.13 AUC.
+- **The absence of advantage belongs to these labels.** On labels constructed to favor the quantum
+  geometry, the projected quantum kernel reaches 0.99 AUC against 0.80–0.82 for classical kernels.
+
+![Kernel concentration](Docs/Figures/M5_kernel_concentration.png)
+
 ---
 
 ## Repository Structure
